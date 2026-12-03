@@ -92,7 +92,7 @@
           "type": "_header-menu",
           "static": true,
           "settings": {
-            "menu": "menuhorizantal",
+            "menu": "artsofindia-menu",
             "menu_style": "featured_collections",
             "featured_products_aspect_ratio": "4 / 5",
             "featured_collections_aspect_ratio": "16 / 9",
