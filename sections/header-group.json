@@ -144,19 +144,10 @@
         "enable_transparent_header_collection": false,
         "collection_color_scheme": "default"
       }
-    },
-    "categories_menu_7dgfLh": {
-      "type": "categories-menu",
-      "name": "Categories menu",
-      "settings": {
-        "title": "CATEGORIES",
-        "menu": "main-menu"
-      }
     }
   },
   "order": [
     "header_announcements_pbXTDf",
-    "header_section",
-    "categories_menu_7dgfLh"
+    "header_section"
   ]
 }
