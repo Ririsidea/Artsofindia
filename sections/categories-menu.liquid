@@ -1,0 +1,115 @@
+{%- assign menu = linklists[section.settings.menu] -%}
+
+<div class="aoi-bar" id="aoi-{{ section.id }}">
+  <div class="aoi-wrap">
+    <button type="button" class="aoi-btn" aria-expanded="false">
+      <span>&#9776;&nbsp; {{ section.settings.title }}</span>
+      <span>&#9662;</span>
+    </button>
+
+    <ul class="aoi-panel" hidden>
+      {%- for link in menu.links -%}
+        <li class="aoi-item">
+          <a href="{{ link.url }}">{{ link.title }}</a>
+          {%- if link.links.size > 0 -%}
+            <button type="button" class="aoi-arrow" aria-expanded="false" aria-label="{{ link.title | escape }} submenu">&#8250;</button>
+            <ul class="aoi-sub">
+              {%- for child in link.links -%}
+                <li>
+                  <a href="{{ child.url }}">{{ child.title }}</a>
+                  {%- if child.links.size > 0 -%}
+                    <ul class="aoi-third">
+                      {%- for grand in child.links -%}
+                        <li><a href="{{ grand.url }}">{{ grand.title }}</a></li>
+                      {%- endfor -%}
+                    </ul>
+                  {%- endif -%}
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+<style>
+  .aoi-bar { background: #000; padding: 0 20px; position: relative; z-index: 20; }
+  .aoi-wrap { position: relative; width: 260px; max-width: 100%; }
+  .aoi-btn { display: flex; justify-content: space-between; width: 100%; padding: 16px 20px; background: #ff9d00; color: #fff; border: 0; font-weight: 700; font-size: 14px; cursor: pointer; }
+  .aoi-panel, .aoi-sub, .aoi-third { list-style: none; margin: 0; padding: 0; }
+  .aoi-panel { position: absolute; top: 100%; left: 0; width: 100%; background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.15); }
+  .aoi-panel[hidden] { display: none; }
+  .aoi-item { display: flex; flex-wrap: wrap; align-items: center; }
+  .aoi-panel a { display: block; padding: 8px 18px; color: #333; text-decoration: none; font-size: 14px; }
+  .aoi-item > a { flex: 1; }
+  .aoi-panel a:hover { color: #ff9d00; }
+  .aoi-arrow { background: none; border: 0; padding: 8px 16px; font-size: 20px; color: #333; cursor: pointer; }
+  .aoi-sub { display: none; width: 100%; padding-left: 16px; }
+  .aoi-third { padding-left: 14px; }
+  .aoi-item.is-open > .aoi-sub { display: block; }
+
+  @media (min-width: 990px) {
+    .aoi-sub { position: absolute; top: 0; left: 100%; width: 270px; min-height: 100%; padding: 8px 0; background: #fff; box-shadow: 8px 8px 24px rgba(0,0,0,.12); }
+    .aoi-item:hover > .aoi-sub { display: block; z-index: 2; }
+  }
+
+  @media (max-width: 989px) {
+    .aoi-panel { max-height: 70vh; overflow-y: auto; }
+  }
+</style>
+
+<script>
+  (function () {
+    var root = document.getElementById('aoi-{{ section.id }}');
+    var btn = root.querySelector('.aoi-btn');
+    var panel = root.querySelector('.aoi-panel');
+
+    function closeSubs() {
+      root.querySelectorAll('.aoi-item.is-open').forEach(function (item) {
+        item.classList.remove('is-open');
+        item.querySelector('.aoi-arrow').setAttribute('aria-expanded', 'false');
+      });
+    }
+
+    function setOpen(open) {
+      panel.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+      if (!open) closeSubs();
+    }
+
+    btn.addEventListener('click', function () { setOpen(panel.hidden); });
+
+    root.querySelectorAll('.aoi-arrow').forEach(function (arrow) {
+      arrow.addEventListener('click', function () {
+        var item = arrow.parentElement;
+        var wasOpen = item.classList.contains('is-open');
+        closeSubs();
+        if (!wasOpen) {
+          item.classList.add('is-open');
+          arrow.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!root.contains(e.target)) setOpen(false);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') setOpen(false);
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Categories menu",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Button text", "default": "CATEGORIES" },
+    { "type": "link_list", "id": "menu", "label": "Menu" }
+  ],
+  "presets": [{ "name": "Categories menu" }]
+}
+{% endschema %}
