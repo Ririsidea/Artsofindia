@@ -90,6 +90,7 @@
         },
         "header-menu": {
           "type": "_header-menu",
+          "disabled": true,
           "static": true,
           "settings": {
             "menu": "artsofindia-menu",
@@ -144,10 +145,21 @@
         "enable_transparent_header_collection": false,
         "collection_color_scheme": "default"
       }
+    },
+    "categories_menu_DqJN9D": {
+      "type": "categories-menu",
+      "name": "Categories menu",
+      "settings": {
+        "title": "CATEGORIES",
+        "menu": "artsofindia-menu",
+        "main_menu": "menuhorizantal",
+        "hide_theme_menu": true
+      }
     }
   },
   "order": [
     "header_announcements_pbXTDf",
-    "header_section"
+    "header_section",
+    "categories_menu_DqJN9D"
   ]
 }
