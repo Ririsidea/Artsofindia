@@ -1,7 +1,8 @@
 {%- assign menu = linklists[section.settings.menu] -%}
 
-<div class="aoi-bar" id="aoi-{{ section.id }}">
-  <div class="aoi-wrap">
+<div class="aoi-bar">
+ <div class="aoi-row">
+  <div class="aoi-wrap" id="aoi-{{ section.id }}">
     <button type="button" class="aoi-btn" aria-expanded="false">
       <span>&#9776;&nbsp; {{ section.settings.title }}</span>
       <span>&#9662;</span>
@@ -32,11 +33,52 @@
       {%- endfor -%}
     </ul>
   </div>
+
+  <ul class="aoi-nav">
+    {%- for link in linklists[section.settings.main_menu].links -%}
+      <li>
+        <a href="{{ link.url }}">{{ link.title }}{% if link.links.size > 0 %} &#9662;{% endif %}</a>
+        {%- if link.links.size > 0 -%}
+          <ul class="aoi-drop">
+            {%- for child in link.links -%}
+              <li>
+                <a href="{{ child.url }}">{{ child.title }}</a>
+                {%- if child.links.size > 0 -%}
+                  <ul>
+                    {%- for grand in child.links -%}
+                      <li><a href="{{ grand.url }}">{{ grand.title }}</a></li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+ </div>
 </div>
 
 <style>
+  .aoi-row { display: flex; max-width: 1200px; margin: 0 auto; }
+  .aoi-nav, .aoi-nav ul { list-style: none; margin: 0; padding: 0; }
+  .aoi-nav { display: flex; flex: 1; justify-content: space-around; align-items: stretch; }
+  .aoi-nav > li { position: relative; display: flex; align-items: center; }
+  .aoi-nav a { display: block; padding: 8px 10px; text-decoration: none; font-size: 14px; color: #333; }
+  .aoi-nav > li > a { color: #fff; }
+  .aoi-nav a:hover { color: #ff9d00; }
+  .aoi-drop { display: none; position: absolute; top: 100%; left: 0; width: 250px; max-height: 70vh; overflow-y: auto; background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.15); }
+  .aoi-nav > li:nth-last-child(-n+2) > .aoi-drop { left: auto; right: 0; }
+  .aoi-nav .aoi-drop ul { padding-left: 14px; }
+  .aoi-nav > li:hover > .aoi-drop, .aoi-nav > li:focus-within > .aoi-drop { display: block; }
+  @media (max-width: 989px) { .aoi-nav a { font-size: 12px; padding: 8px 4px; } .aoi-wrap { width: 200px !important; } }
+  @media (max-width: 749px) { .aoi-nav { display: none; } }
+  {% if section.settings.hide_theme_menu %}
+  @media (min-width: 750px) { header-component header-menu { display: none !important; } }
+  {% endif %}
   .aoi-bar { background: #000; padding: 0 20px; position: relative; z-index: 20; }
-  .aoi-wrap { position: relative; width: 260px; max-width: 100%; }
+  .aoi-wrap { position: relative; flex: none; width: 260px; max-width: 100%; }
   .aoi-btn { display: flex; justify-content: space-between; width: 100%; padding: 16px 20px; background: #ff9d00; color: #fff; border: 0; font-weight: 700; font-size: 14px; cursor: pointer; }
   .aoi-panel, .aoi-sub, .aoi-third { list-style: none; margin: 0; padding: 0; }
   .aoi-panel { position: absolute; top: 100%; left: 0; width: 100%; background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.15); }
@@ -50,12 +92,12 @@
   .aoi-third { padding-left: 14px; }
   .aoi-item.is-open > .aoi-sub { display: block; }
 
-  @media (min-width: 990px) {
+  @media (min-width: 750px) {
     .aoi-sub { position: absolute; top: 0; left: 100%; width: 270px; min-height: 100%; padding: 8px 0; background: #fff; box-shadow: 8px 8px 24px rgba(0,0,0,.12); }
     .aoi-item:hover > .aoi-sub { display: block; z-index: 2; }
   }
 
-  @media (max-width: 989px) {
+  @media (max-width: 749px) {
     .aoi-panel { max-height: 70vh; overflow-y: auto; }
   }
 </style>
@@ -108,7 +150,9 @@
   "name": "Categories menu",
   "settings": [
     { "type": "text", "id": "title", "label": "Button text", "default": "CATEGORIES" },
-    { "type": "link_list", "id": "menu", "label": "Menu" }
+    { "type": "link_list", "id": "menu", "label": "Categories menu" },
+    { "type": "link_list", "id": "main_menu", "label": "Bar links menu", "default": "main-menu" },
+    { "type": "checkbox", "id": "hide_theme_menu", "label": "Theme ka desktop menu chhupao", "default": true }
   ],
   "presets": [{ "name": "Categories menu" }]
 }
