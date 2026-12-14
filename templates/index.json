@@ -6107,6 +6107,7 @@
               "settings": {
                 "background_media": "image",
                 "video_position": "cover",
+                "background_image": "shopify://shop_images/hand-painted-indian-blue-pottery-on-a-wooden-table.png",
                 "background_image_position": "cover",
                 "background_color": "#00312d",
                 "hide_on_mobile": false,
