@@ -6753,6 +6753,7 @@
               "settings": {
                 "background_media": "image",
                 "video_position": "cover",
+                "background_image": "shopify://shop_images/home-and-living-collection-image.png",
                 "background_image_position": "cover",
                 "background_color": "#00312d",
                 "hide_on_mobile": false,
@@ -7186,6 +7187,7 @@
               "settings": {
                 "background_media": "image",
                 "video_position": "cover",
+                "background_image": "shopify://shop_images/cosy-indian-living-room.png",
                 "background_image_position": "cover",
                 "background_color": "#00312d",
                 "hide_on_mobile": false,
