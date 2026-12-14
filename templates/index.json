@@ -11307,7 +11307,7 @@
               "type": "_card-article-group-media",
               "static": true,
               "settings": {
-                "article": "{{ closest.article }}"
+                "article": "arts-of-india-blog/art-and-craft-of-meghalaya"
               },
               "blocks": {
                 "image": {
