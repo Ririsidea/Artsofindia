@@ -4985,6 +4985,7 @@
               "type": "_lookbook-item",
               "name": "Lookbook banner",
               "settings": {
+                "background_image": "shopify://shop_images/cosy-indian-living-room.png",
                 "background_image_position": "cover",
                 "link": "",
                 "hide_on_mobile": false,
@@ -5043,6 +5044,7 @@
                 "lookbook_dot_gJAhLA": {
                   "type": "_lookbook-dot",
                   "name": "t:names.lookbook_dot",
+                  "disabled": true,
                   "settings": {
                     "dot_inner_color": "#ffffff",
                     "dot_outer_color": "#2d2d2d",
@@ -5064,6 +5066,7 @@
                 "lookbook_dot_Kca6F6": {
                   "type": "_lookbook-dot",
                   "name": "t:names.lookbook_dot",
+                  "disabled": true,
                   "settings": {
                     "dot_inner_color": "#ffffff",
                     "dot_outer_color": "#2d2d2d",
@@ -5085,6 +5088,7 @@
                 "lookbook_dot_HEd4UM": {
                   "type": "_lookbook-dot",
                   "name": "Lookbook dot",
+                  "disabled": true,
                   "settings": {
                     "dot_inner_color": "#ffffff",
                     "dot_outer_color": "#2d2d2d",
@@ -5106,6 +5110,7 @@
                 "lookbook_dot_WkKzDx": {
                   "type": "_lookbook-dot",
                   "name": "Lookbook dot",
+                  "disabled": true,
                   "settings": {
                     "dot_inner_color": "#ffffff",
                     "dot_outer_color": "#2d2d2d",
@@ -5136,6 +5141,7 @@
               "type": "_lookbook-item",
               "name": "Lookbook banner",
               "settings": {
+                "background_image": "shopify://shop_images/modern-indian-dining-space-with-grass-pendant-lamps.png",
                 "background_image_position": "cover",
                 "link": "",
                 "hide_on_mobile": false,
