@@ -4367,7 +4367,7 @@
           "name": "Product card",
           "static": true,
           "settings": {
-            "product": "{{ closest.product }}",
+            "product": "",
             "inherit_color_scheme": true,
             "scheme_background": "#ffffff",
             "scheme_background_gradient": "",
@@ -4401,7 +4401,7 @@
               "type": "_card-product-media-flex",
               "name": "Group: Product media",
               "settings": {
-                "product": "{{ closest.product }}",
+                "product": "",
                 "image_ratio": "adapt",
                 "show_secondary_image": true,
                 "show_badges": true,
@@ -4533,7 +4533,7 @@
         "collection": "",
         "layout_type": "carousel",
         "widget_layout": "default",
-        "products_to_show": 8,
+        "products_to_show": 6,
         "columns_desktop": 3.7,
         "columns_mobile": "1.3",
         "columns_desktop_widget": "1",
