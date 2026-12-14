@@ -5905,7 +5905,7 @@
             "autoplay_speed": 5,
             "navigation": "arrows",
             "pagination_type": "bullets",
-            "always_show_swiper_button": false,
+            "always_show_swiper_button": true,
             "show_fraction_on_arrow": false,
             "height": "fit",
             "custom_height": 100,
