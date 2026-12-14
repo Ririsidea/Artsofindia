@@ -3083,7 +3083,7 @@
               "type": "text",
               "name": "t:names.heading",
               "settings": {
-                "text": "<p>Popular Category</p>",
+                "text": "<p><em><strong>Popular Categories</strong></em></p>",
                 "collection_description_only": false,
                 "collapse_text": false,
                 "typing_text": false,
@@ -3165,7 +3165,7 @@
               "type": "text",
               "name": "t:names.text",
               "settings": {
-                "text": "<p>Browse customer favorites, from everyday bras to elegant lingerie crafted for the perfect fit and feel.</p>",
+                "text": "<p><em>Explore thoughtfully crafted pieces that bring natural materials, Indian artistry and everyday beauty into your home.</em></p>",
                 "collection_description_only": false,
                 "collapse_text": false,
                 "typing_text": false,
