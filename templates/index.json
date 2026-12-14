@@ -3820,7 +3820,7 @@
                   "type": "button",
                   "name": "t:names.button",
                   "settings": {
-                    "label": "Chairs",
+                    "label": "Home and Living",
                     "link": "",
                     "open_in_new_tab": false,
                     "show_icon_button": false,
