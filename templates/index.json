@@ -4970,7 +4970,6 @@
             "scheme_shadow": "#000000",
             "background_media": "image",
             "video_position": "cover",
-            "background_image": "shopify://shop_images/cosy-indian-living-room.png",
             "background_image_position": "cover",
             "toggle_overlay": false,
             "overlay_color": "#00000026",
