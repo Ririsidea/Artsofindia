@@ -685,7 +685,7 @@
             "section_height": "custom",
             "section_height_custom": 0,
             "inherit_color_scheme": false,
-            "scheme_background": "#FFF8F8",
+            "scheme_background": "#fff8f8",
             "scheme_background_gradient": "",
             "scheme_foreground_heading": "#ffffff",
             "scheme_foreground": "#ffffff",
@@ -4530,7 +4530,7 @@
       },
       "name": "t:names.product_list_carousel",
       "settings": {
-        "collection": "",
+        "collection": "art-craft",
         "layout_type": "carousel",
         "widget_layout": "default",
         "products_to_show": 6,
