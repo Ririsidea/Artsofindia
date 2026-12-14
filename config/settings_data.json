@@ -9,7 +9,7 @@
  */
 {
   "current": {
-    "logo": "",
+    "logo": "shopify://shop_images/banner-2-1064x192.webp",
     "sale_badge_color": "#ffffff",
     "sale_badge_background": "#F42B23",
     "sold_out_badge_color": "#FFFFFF",
