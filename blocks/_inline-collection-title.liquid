@@ -1,7 +1,4 @@
 
-{% doc %}
-  @param {string} [suffix] - The suffix to add to the collection title
-{% enddoc %}
 
 {% if block.settings.collection == blank and request.design_mode %}
   {% assign collection_title = 'placeholders.collection_title' | t %}
@@ -57,10 +54,6 @@
         {
           "value": "var(--font-heading--family)",
           "label": "t:options.heading"
-        },
-        {
-          "value": "var(--font-accent--family)",
-          "label": "t:options.accent"
         }
       ],
       "default": "var(--font-body--family)"
@@ -75,20 +68,8 @@
           "label": "t:options.default"
         },
         {
-          "value": "100",
-          "label": "t:options.thin"
-        },
-        {
-          "value": "300",
-          "label": "t:options.light"
-        },
-        {
           "value": "400",
           "label": "t:options.regular"
-        },
-        {
-          "value": "500",
-          "label": "t:options.medium"
         },
         {
           "value": "600",
@@ -97,10 +78,6 @@
         {
           "value": "700",
           "label": "t:options.bold"
-        },
-        {
-          "value": "900",
-          "label": "t:options.black"
         }
       ],
       "default": ""
@@ -157,6 +134,10 @@
         {
           "value": "uppercase",
           "label": "t:options.uppercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "t:options.capitalize"
         }
       ],
       "default": "none"

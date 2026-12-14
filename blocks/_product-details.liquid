@@ -1,12 +1,18 @@
-
-
 <div
   id="ProductInformation-{{ section.id }}"
-  class="product-details{% if block.settings.sticky_details_desktop %} sticky-content--desktop{% endif %}"
+  class="product-details{% if block.settings.inherit_color_scheme == false %} color-scheme-custom{% endif %}"
   data-testid="product-information-details"
   {% if settings.transition_to_main_product %}
     data-view-transition-type="product-details"
   {% endif %}
+  style="
+    --font-size-heading: {{ block.settings.font_size_heading }};
+    {% if block.settings.inherit_color_scheme == false %}
+      {% render 'color-scheme-style', settings: block.settings %}
+    {% else %}
+      --bg-color: var(--color-background);
+    {% endif %}
+  "
 >
   <div class="view-product-title">
     <a
@@ -16,38 +22,13 @@
       {{- product.title }}
     </a>
   </div>
+
   {% capture children %}
     {% content_for 'blocks' %}
   {% endcapture %}
 
   {% render 'group', children: children, settings: block.settings, shopify_attributes: block.shopify_attributes %}
 </div>
-
-{% stylesheet %}
-  /* Clear padding on mobile, if not full-width */
-  @media screen and (width < 750px) {
-    .product-information.section--page-width .product-details > .group-block {
-      padding-inline: 0;
-    }
-  }
-
-  .view-product-title {
-    display: none;
-  }
-
-  /* Container styles */
-  .product-details {
-    display: flex;
-    align-self: start;
-    justify-content: center;
-  }
-
-  @media screen and (width >= 750px) {
-    .product-details > .group-block {
-      height: min-content;
-    }
-  }
-{% endstylesheet %}
 
 {% schema %}
 {
@@ -58,6 +39,9 @@
     },
     {
       "type": "@app"
+    },
+    {
+      "type": "_breadcrumb"
     },
     {
       "type": "text"
@@ -96,7 +80,10 @@
       "type": "buy-buttons"
     },
     {
-      "type": "product-description"
+      "type": "_product-description"
+    },
+    {
+      "type": "product-info"
     },
     {
       "type": "review"
@@ -109,6 +96,39 @@
     },
     {
       "type": "product-inventory"
+    },
+    {
+      "type": "_delivery-time"
+    },
+    {
+      "type": "_customization-option"
+    },
+    {
+      "type": "_product-back-instock-alert"
+    },
+    {
+      "type": "_step-by-step-variant-picker"
+    },
+    {
+      "type": "_perks"
+    },
+    {
+      "type": "_color-comparison"
+    },
+    {
+      "type": "_product-positive-vibes"
+    },
+    {
+      "type": "_product-sold-in-last"
+    },
+    {
+      "type": "_product-customer-viewing"
+    },
+    {
+      "type": "_product-tabs"
+    },
+    {
+      "type": "_social-share-button"
     }
   ],
   "tag": null,
@@ -126,12 +146,6 @@
       "step": 1,
       "unit": "px",
       "default": 12
-    },
-    {
-      "type": "checkbox",
-      "id": "sticky_details_desktop",
-      "label": "t:settings.make_details_sticky_desktop",
-      "default": false
     },
     {
       "type": "header",
@@ -201,6 +215,82 @@
     },
     {
       "type": "header",
+      "content": "t:content.typography"
+    },
+    {
+      "type": "select",
+      "id": "font_size_heading",
+      "label": "t:settings.heading_preset",
+      "options": [
+        {
+          "value": "",
+          "label": "t:options.default"
+        },
+        {
+          "value": "1.0rem",
+          "label": "10px"
+        },
+        {
+          "value": "1.2rem",
+          "label": "12px"
+        },
+        {
+          "value": "1.4rem",
+          "label": "14px"
+        },
+        {
+          "value": "1.6rem",
+          "label": "16px"
+        },
+        {
+          "value": "1.8rem",
+          "label": "18px"
+        },
+        {
+          "value": "2.0rem",
+          "label": "20px"
+        },
+        {
+          "value": "2.2rem",
+          "label": "22px"
+        },
+        {
+          "value": "2.4rem",
+          "label": "24px"
+        },
+        {
+          "value": "2.6rem",
+          "label": "26px"
+        },
+        {
+          "value": "2.8rem",
+          "label": "28px"
+        },
+        {
+          "value": "3.0rem",
+          "label": "30px"
+        },
+        {
+          "value": "3.2rem",
+          "label": "32px"
+        },
+        {
+          "value": "3.4rem",
+          "label": "34px"
+        },
+        {
+          "value": "3.6rem",
+          "label": "36px"
+        },
+        {
+          "value": "4.0rem",
+          "label": "40px"
+        }
+      ],
+      "default": "1.4rem"
+    },
+    {
+      "type": "header",
       "content": "t:content.appearance"
     },
     {
@@ -210,125 +300,67 @@
       "default": true
     },
     {
-      "type": "color_scheme",
-      "id": "color_scheme",
-      "label": "t:settings.color_scheme",
-      "default": "scheme-1",
+      "type": "color",
+      "id": "scheme_background",
+      "label": "t:settings.background",
+      "default": "#FFFFFF",
+      "alpha": true,
       "visible_if": "{{ block.settings.inherit_color_scheme == false }}"
     },
     {
-      "type": "select",
-      "id": "background_media",
-      "label": "t:settings.background_media",
-      "options": [
-        {
-          "value": "none",
-          "label": "t:options.none"
-        },
-        {
-          "value": "image",
-          "label": "t:options.image"
-        },
-        {
-          "value": "video",
-          "label": "t:options.video"
-        }
-      ],
-      "default": "none"
+      "type": "color_background",
+      "id": "scheme_background_gradient",
+      "label": "t:settings.background_gradient",
+      "info": "t:info.background_gradient_info",
+      "visible_if": "{{ block.settings.inherit_color_scheme == false }}"
     },
     {
-      "type": "video",
-      "id": "video",
-      "label": "t:settings.video",
-      "visible_if": "{{ block.settings.background_media == 'video' }}"
+      "type": "color",
+      "id": "scheme_foreground_heading",
+      "label": "t:settings.headings",
+      "default": "#000000",
+      "alpha": true,
+      "visible_if": "{{ block.settings.inherit_color_scheme == false }}"
     },
     {
-      "type": "select",
-      "id": "video_position",
-      "label": "t:settings.video_position",
-      "options": [
-        {
-          "value": "cover",
-          "label": "t:options.cover"
-        },
-        {
-          "value": "contain",
-          "label": "t:options.contain"
-        }
-      ],
-      "default": "cover",
-      "visible_if": "{{ block.settings.background_media == 'video' }}"
+      "type": "color",
+      "id": "scheme_foreground",
+      "label": "t:settings.text",
+      "default": "#000000",
+      "alpha": true,
+      "visible_if": "{{ block.settings.inherit_color_scheme == false }}"
     },
     {
-      "type": "image_picker",
-      "id": "background_image",
-      "label": "t:settings.image",
-      "visible_if": "{{ block.settings.background_media == 'image' }}"
+      "type": "color",
+      "id": "scheme_primary",
+      "label": "t:settings.primary_color",
+      "default": "#000F9F",
+      "alpha": true,
+      "visible_if": "{{ block.settings.inherit_color_scheme == false }}"
     },
     {
-      "type": "select",
-      "id": "background_image_position",
-      "label": "t:settings.image_position",
-      "options": [
-        {
-          "value": "cover",
-          "label": "t:options.cover"
-        },
-        {
-          "value": "fit",
-          "label": "t:options.fit"
-        }
-      ],
-      "default": "cover",
-      "visible_if": "{{ block.settings.background_media == 'image' }}"
+      "type": "color",
+      "id": "scheme_primary_hover",
+      "label": "t:settings.primary_hover_color",
+      "default": "#000000",
+      "alpha": true,
+      "visible_if": "{{ block.settings.inherit_color_scheme == false }}"
     },
     {
-      "type": "select",
-      "id": "border",
+      "type": "color",
+      "id": "scheme_border",
       "label": "t:settings.borders",
-      "options": [
-        {
-          "value": "none",
-          "label": "t:options.none"
-        },
-        {
-          "value": "solid",
-          "label": "t:options.solid"
-        }
-      ],
-      "default": "none"
+      "default": "#E6E6E6",
+      "alpha": true,
+      "visible_if": "{{ block.settings.inherit_color_scheme == false }}"
     },
     {
-      "type": "range",
-      "id": "border_width",
-      "min": 0,
-      "max": 10,
-      "step": 0.5,
-      "unit": "px",
-      "label": "t:settings.border_width",
-      "default": 1,
-      "visible_if": "{{ block.settings.border != 'none' }}"
-    },
-    {
-      "type": "range",
-      "id": "border_opacity",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "%",
-      "label": "t:settings.border_opacity",
-      "default": 100,
-      "visible_if": "{{ block.settings.border != 'none' }}"
-    },
-    {
-      "type": "range",
-      "id": "border_radius",
-      "label": "t:settings.border_radius",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "default": 0
+      "type": "color",
+      "id": "scheme_shadow",
+      "label": "t:settings.shadow_color",
+      "default": "#000000",
+      "alpha": true,
+      "visible_if": "{{ block.settings.inherit_color_scheme == false }}"
     },
     {
       "type": "header",
@@ -386,13 +418,7 @@
         "padding-inline-start": 0,
         "padding-inline-end": 0,
         "gap": 12,
-        "inherit_color_scheme": true,
-        "color_scheme": "",
-        "video_position": "cover",
-        "background_image_position": "cover",
-        "border": "none",
-        "border_width": 1,
-        "border_opacity": 100
+        "inherit_color_scheme": true
       },
       "blocks": {
         "text_TMtYp8": {
@@ -424,7 +450,6 @@
         "price_a7krng": {
           "type": "price",
           "settings": {
-            "product": "{{ closest.product }}",
             "show_tax_info": true,
             "type_preset": "h4",
             "alignment": "left"
@@ -433,7 +458,6 @@
         "variant_picker_R3rGDr": {
           "type": "variant-picker",
           "settings": {
-            "product": "{{ closest.product }}",
             "variant_style": "pills",
             "padding-block-start": 0,
             "padding-block-end": 8,
@@ -444,7 +468,6 @@
         "buy_buttons_eYQEYi": {
           "type": "buy-buttons",
           "settings": {
-            "product": "{{ closest.product }}",
             "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,
@@ -455,16 +478,12 @@
               "type": "add-to-cart",
               "static": true,
               "settings": {
-                "product": "{{ closest.product }}",
                 "style_class": "button-secondary"
               }
             },
             "accelerated-checkout": {
               "type": "accelerated-checkout",
-              "static": true,
-              "settings": {
-                "product": "{{ closest.product }}"
-              }
+              "static": true
             }
           },
           "block_order": []
@@ -484,13 +503,7 @@
             "horizontal_alignment_flex_direction_column": "flex-start",
             "vertical_alignment_flex_direction_column": "center",
             "gap": 8,
-            "inherit_color_scheme": true,
-            "color_scheme": "",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100
+            "inherit_color_scheme": true
           },
           "blocks": {
             "group_Hrq6NU": {
@@ -508,13 +521,7 @@
                 "horizontal_alignment_flex_direction_column": "flex-start",
                 "vertical_alignment_flex_direction_column": "center",
                 "gap": 12,
-                "inherit_color_scheme": true,
-                "color_scheme": "",
-                "video_position": "cover",
-                "background_image_position": "cover",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100
+                "inherit_color_scheme": true
               },
               "blocks": {
                 "icon_bBpnME": {
@@ -553,13 +560,7 @@
                 "horizontal_alignment_flex_direction_column": "flex-start",
                 "vertical_alignment_flex_direction_column": "center",
                 "gap": 12,
-                "inherit_color_scheme": true,
-                "color_scheme": "",
-                "video_position": "cover",
-                "background_image_position": "cover",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100
+                "inherit_color_scheme": true
               },
               "blocks": {
                 "icon_FVd3C4": {
@@ -632,7 +633,6 @@
         "complementary_products": {
           "type": "product-recommendations",
           "settings": {
-            "product": "{{ closest.product }}",
             "recommendation_type": "complementary"
           },
           "blocks": {

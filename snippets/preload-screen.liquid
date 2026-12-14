@@ -1,0 +1,32 @@
+{% if settings.enable_preloading_screen %}
+  {{ 'preload-screen.css' | asset_url | stylesheet_tag }}
+
+  {%- if settings.preloading_screen_style == 'text' -%}
+    {%- liquid
+      assign preload_text = settings.preloading_screen_text | default: shop.name | strip
+      assign preload_length = preload_text | size
+      assign filled_count = settings.preloading_screen_filled_characters | default: 0 | plus: 0
+    -%}
+    <preload-screen
+      class="preload-screen preload-screen--text fixed inset-0 flex items-center justify-center overflow-hidden z-100 no-js-hidden"
+      data-preload-screen-text
+      aria-hidden="true"
+    >
+      <p class="preload__screen-text" style="--preload-chars: {{ preload_length }};">
+        {%- for i in (1..preload_length) -%}
+          {%- assign char = preload_text | slice: forloop.index0, 1 -%}
+          <span
+            class="preload-char{% if forloop.index <= filled_count %} preload-char--fill{% else %} preload-char--outline{% endif %}{% if char == ' ' %} preload-char--space{% endif %}"
+            aria-hidden="true"
+          >{%- if char == ' ' -%}&nbsp;{%- else -%}{{ char | escape }}{%- endif -%}</span>
+        {%- endfor -%}
+      </p>
+    </preload-screen>
+  {%- else -%}
+    <preload-screen class="preload-screen fixed inset-0 flex items-center justify-center overflow-hidden pointer-events-none off--ready z-100 no-js-hidden" data-preload-screen-logo>
+      <div class="preload__screen-logo">
+        {% render 'header-logo', custom_logo: settings.custom_logo, preload_screen: true %}
+      </div>
+    </preload-screen>
+  {%- endif -%}
+{% endif %}

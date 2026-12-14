@@ -1,5 +1,3 @@
-
-
 {% capture video_style %}
   {%  render 'spacing-style', settings: block.settings %}
   {% render 'border-override', settings: block.settings %}
@@ -14,8 +12,8 @@
     video_loop: block.settings.video_loop,
     video_style: video_style,
     video_preview_image: block.settings.video.preview_image,
-    additional_attributes: block.shopify_attributes,
-    section_id: section.id
+    video_layout: block.settings.video_layout,
+    additional_attributes: block.shopify_attributes
   %}
 {% else %}
   {% render 'video',
@@ -26,16 +24,10 @@
     video_style: video_style,
     video_alt: block.settings.alt,
     video_preview_image: block.settings.cover_image,
-    additional_attributes: block.shopify_attributes,
-    section_id: section.id
+    video_layout: block.settings.video_layout,
+    additional_attributes: block.shopify_attributes
   %}
 {% endif %}
-
-{% stylesheet %}
-  .placeholder-video {
-    aspect-ratio: 5 / 3;
-  }
-{% endstylesheet %}
 
 {% schema %}
 {
@@ -84,6 +76,22 @@
       "id": "video_loop",
       "label": "t:settings.video_loop",
       "default": true
+    },
+    {
+      "type": "select",
+      "id": "video_layout",
+      "label": "Video Controls Layout",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default Controls"
+        },
+        {
+          "value": "custom",
+          "label": "Custom Minimal Controls"
+        }
+      ],
+      "default": "default"
     },
     {
       "type": "image_picker",
@@ -180,24 +188,14 @@
     },
     {
       "type": "range",
-      "id": "border_opacity",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "%",
-      "label": "t:settings.opacity",
-      "default": 100,
-      "visible_if": "{{ block.settings.border != 'none' }}"
-    },
-    {
-      "type": "range",
       "id": "border_radius",
       "label": "t:settings.border_radius",
       "min": 0,
       "max": 100,
       "step": 1,
       "unit": "px",
-      "default": 0
+      "default": 0,
+      "visible_if": "{{ block.settings.border != 'none' }}"
     },
     {
       "type": "header",

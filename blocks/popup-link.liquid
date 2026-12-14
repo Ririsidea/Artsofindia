@@ -1,109 +1,71 @@
+{% assign bl_stts = block.settings %}
 
+{% liquid
+  capture text_block_classes
+  if bl_stts.type_preset == 'custom'
+    echo ' custom-typography '
+    if bl_stts.font_size != ''
+      echo ' custom-font-size '
+    endif
+  endif
+  if bl_stts.color != ''
+    echo ' custom-color '
+  endif
+  endcapture
+%}
 
-<script
-  src="{{ 'dialog.js' | asset_url }}"
-  type="module"
-></script>
-
-<dialog-component
-  class="popup-link"
+<side-drawer-opener
+  class="popup"
   {{ block.shopify_attributes }}
+  data-side-drawer="#PopupModal-{{ block.id }}"
 >
   <button
-    on:click="/showDialog"
-    class="button button-unstyled popup-link__button text-left spacing-style {{ block.settings.type_preset }}"
-    style="{% render 'spacing-style', settings: block.settings %}"
+    id="PopupModalButton-{{ block.id }}"
+    class="button button-unstyled popup__button left spacing-style"
+    type="button"
+    style="
+      {% render 'spacing-style', settings: bl_stts %}
+    "
   >
-    {{- block.settings.heading }}
+    <span
+      class="{{ bl_stts.type_preset }} {{ text_block_classes }}" style="{% render 'typography-style', settings: bl_stts, weight: bl_stts.font_weight %}"
+    >
+      {{ bl_stts.heading }}
+    </span>
     {{- 'icon-external.svg' | inline_asset_content -}}
   </button>
+</side-drawer-opener>
 
-  <dialog
-    ref="dialog"
-    class="popup-link__content dialog-modal color-{{ settings.popover_color_scheme }}{% if block.settings.behavior == 'drawer' %} popup-link__content--drawer dialog-drawer{% endif %}"
-    scroll-lock
+<side-drawer
+    class="popup__content{% if bl_stts.behavior == 'drawer' %} popup__content--drawer dialog-drawer{% endif %} drawer fixed top-0 left-0 z-9 w-screen h-full flex-center no-js-hidden"
+    element-s-popup
+    id="PopupModal-{{ block.id }}"
+    data-drawer-direction="center"
+>
+  <div id="Drawer-Overlay-{{ block.id }}" class="drawer__overlay fixed inset-0 cursor-pointer"></div>
+  <div
+    class="popup__inner w-auto h-full flex flex-column color-{{ settings.popover_color_scheme }} global-settings-popup"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Popup link"
+    tabindex="-1"
+    style="--modal-max-width: 72rem;"
+    data-drawer-content
   >
-    <div class="popup-link__inner">
+    <div class="popup__inner--content relative w-full h-full overflow-auto cus-scrollbar">
       {% content_for 'blocks' %}
+      <button
+        onclick="this.closest('side-drawer').close()"
+        class="button button-unstyled close-button popup__close drawer__close block t-button bor-none rounded-full cursor-pointer absolute button-close-circle minimum-touch-target-before"
+        type="button"
+        aria-label="{{ 'accessibility.close_dialog' | t }}"
+        style="--top: 1rem; --right: 1rem;"
+      >
+        {{- 'icon-close.svg' | inline_asset_content -}}
+      </button>
     </div>
-    <button
-      ref="closeButton"
-      on:click="/closeDialog"
-      class="button popup-link__close"
-      aria-label="{{ 'accessibility.close_dialog' | t }}"
-    >
-      {{- 'icon-close.svg' | inline_asset_content -}}
-    </button>
-  </dialog>
-</dialog-component>
-
-{% stylesheet %}
-  .popup-link__button svg {
-    display: inline-block;
-    position: relative;
-    top: var(--margin-2xs);
-  }
-
-  .popup-link__content {
-    box-shadow: var(--shadow-popover);
-    border: var(--style-border-popover);
-    border-radius: var(--style-border-radius-popover);
-    background-color: var(--color-background);
-    padding: var(--padding-4xl) var(--padding-xl) var(--padding-xl);
-    max-width: var(--normal-content-width);
-    max-height: var(--modal-max-height);
-
-    @media screen and (min-width: 750px) {
-      padding: var(--padding-5xl);
-    }
-  }
-
-  .popup-link__content[open] {
-    animation: modalSlideInTop var(--animation-speed) var(--animation-easing) forwards;
-  }
-
-  .popup-link__content.dialog-closing {
-    animation: modalSlideOutTop var(--animation-speed) var(--animation-easing) forwards;
-  }
-
-  .popup-link__content--drawer {
-    position: fixed;
-    border-radius: 0;
-    width: var(--sidebar-width);
-    max-width: 95vw;
-    height: 100%;
-    margin: 0 0 0 auto;
-  }
-
-  /* Needed to ensure the drawer is full height */
-  .popup-link__content--drawer:modal {
-    max-height: 100dvh;
-  }
-
-  .popup-link__close {
-    position: absolute;
-    top: var(--margin-2xs);
-    right: var(--margin-2xs);
-    width: var(--minimum-touch-target);
-    height: var(--minimum-touch-target);
-    color: var(--color-foreground);
-    background-color: transparent;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-  }
-
-  .popup-link__close {
-    background-color: transparent;
-    opacity: 0.8;
-  }
-
-  .popup-link__close svg {
-    width: var(--icon-size-xs);
-    height: var(--icon-size-xs);
-  }
-{% endstylesheet %}
+  </div>
+</side-drawer>
 
 {% schema %}
 {
@@ -184,10 +146,252 @@
         {
           "value": "h6",
           "label": "t:options.h6"
+        },
+        {
+          "value": "custom",
+          "label": "t:options.custom"
         }
       ],
       "default": "",
       "info": "t:info.edit_presets_in_theme_settings"
+    },
+    {
+      "type": "select",
+      "id": "font",
+      "label": "t:settings.font",
+      "options": [
+        {
+          "value": "var(--font-body--family)",
+          "label": "t:options.body"
+        },
+        {
+          "value": "var(--font-subheading--family)",
+          "label": "t:options.subheading"
+        },
+        {
+          "value": "var(--font-heading--family)",
+          "label": "t:options.heading"
+        }
+      ],
+      "default": "var(--font-body--family)",
+      "visible_if": "{{ block.settings.type_preset == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "font_size",
+      "label": "t:settings.size",
+      "options": [
+        {
+          "value": "",
+          "label": "t:options.default"
+        },
+        {
+          "value": "1.0rem",
+          "label": "10px"
+        },
+        {
+          "value": "1.2rem",
+          "label": "12px"
+        },
+        {
+          "value": "1.4rem",
+          "label": "14px"
+        },
+        {
+          "value": "1.6rem",
+          "label": "16px"
+        },
+        {
+          "value": "1.8rem",
+          "label": "18px"
+        },
+        {
+          "value": "2.0rem",
+          "label": "20px"
+        },
+        {
+          "value": "2.2rem",
+          "label": "22px"
+        },
+        {
+          "value": "2.4rem",
+          "label": "24px"
+        },
+        {
+          "value": "2.6rem",
+          "label": "26px"
+        },
+        {
+          "value": "2.8rem",
+          "label": "28px"
+        },
+        {
+          "value": "3.0rem",
+          "label": "30px"
+        },
+        {
+          "value": "3.2rem",
+          "label": "32px"
+        },
+        {
+          "value": "3.4rem",
+          "label": "34px"
+        },
+        {
+          "value": "3.6rem",
+          "label": "36px"
+        },
+        {
+          "value": "4.0rem",
+          "label": "40px"
+        },
+        {
+          "value": "5.0rem",
+          "label": "50px"
+        },
+        {
+          "value": "6.0rem",
+          "label": "60px"
+        },
+        {
+          "value": "7.0rem",
+          "label": "70px"
+        },
+        {
+          "value": "8.0rem",
+          "label": "80px"
+        },
+        {
+          "value": "9.0rem",
+          "label": "90px"
+        },
+        {
+          "value": "10.0rem",
+          "label": "100px"
+        },
+        {
+          "value": "12.0rem",
+          "label": "120px"
+        }
+      ],
+      "default": "1.6rem",
+      "visible_if": "{{ block.settings.type_preset == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "font_weight",
+      "label": "t:settings.weight",
+      "options": [
+        { "value": "default", "label": "t:options.default" },
+        { "value": "400", "label": "t:options.regular" },
+        { "value": "600", "label": "t:options.semibold" },
+        { "value": "700", "label": "t:options.bold" }
+      ],
+      "default": "default",
+      "visible_if": "{{ block.settings.type_preset == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "line_height",
+      "label": "t:settings.line_height",
+      "options": [
+        {
+          "value": "tight",
+          "label": "t:options.tight"
+        },
+        {
+          "value": "normal",
+          "label": "t:options.normal"
+        },
+        {
+          "value": "loose",
+          "label": "t:options.loose"
+        }
+      ],
+      "default": "normal",
+      "visible_if": "{{ block.settings.type_preset == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "letter_spacing",
+      "label": "t:settings.letter_spacing",
+      "options": [
+        {
+          "value": "tight",
+          "label": "t:options.tight"
+        },
+        {
+          "value": "normal",
+          "label": "t:options.normal"
+        },
+        {
+          "value": "loose",
+          "label": "t:options.loose"
+        }
+      ],
+      "default": "normal",
+      "visible_if": "{{ block.settings.type_preset == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "case",
+      "label": "t:settings.case",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:options.default"
+        },
+        {
+          "value": "uppercase",
+          "label": "t:options.uppercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "t:options.capitalize"
+        }
+      ],
+      "default": "none",
+      "visible_if": "{{ block.settings.type_preset == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "wrap",
+      "label": "t:settings.wrap",
+      "options": [
+        {
+          "value": "pretty",
+          "label": "t:options.pretty"
+        },
+        {
+          "value": "balance",
+          "label": "t:options.balance"
+        },
+        {
+          "value": "nowrap",
+          "label": "t:options.none"
+        }
+      ],
+      "visible_if": "{{ block.settings.type_preset == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "color",
+      "label": "t:settings.color",
+      "options": [
+        {
+          "value": "var(--color-foreground)",
+          "label": "t:options.text"
+        },
+        {
+          "value": "var(--color-foreground-heading)",
+          "label": "t:options.heading"
+        },
+        {
+          "value": "var(--color-primary)",
+          "label": "t:options.link"
+        }
+      ],
+      "default": "var(--color-foreground)"
     },
     {
       "type": "header",

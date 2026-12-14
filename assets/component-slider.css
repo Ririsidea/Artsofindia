@@ -1,0 +1,314 @@
+swiper-component {
+  display: block;
+  width: 100%;
+}
+
+@media screen and (min-width: 750px) {
+  .swiper-component-mobile .swiper-wrapper.md\:block {
+    display: block;
+  }
+
+  .swiper-component-mobile .swiper-wrapper.md\:grid {
+    display: grid;
+  }
+}
+
+.swiper-initialized .swiper-slide {
+  max-width: 100%;
+}
+
+.swiper:not(.swiper-vertical):not(:has(.swiper-actions--bottom_right)):has(.swiper-pagination:not(.swiper-pagination-pos--inside):not(.swiper-pagination-lock)) {
+  padding-bottom: var(--progress-margin-bottom, 4rem);
+}
+
+.product-information__grid .swiper:not(.swiper-vertical):not(:has(.swiper-actions--bottom_right)):has(.swiper-pagination:not(.swiper-pagination-pos--inside):not(.swiper-pagination-lock)),
+.has-variant-image-grouped .swiper:not(.swiper-vertical):not(:has(.swiper-actions--bottom_right)) {
+  padding-bottom: 1rem;
+}
+
+.product-information__grid swiper-component[data-thumbnail-direction="vertical"] .swiper:not(:has(.swiper-actions--bottom_right)):has(.swiper-pagination:not(.swiper-pagination-pos--inside):not(.swiper-pagination-lock)) {
+  padding-bottom: 0;
+}
+
+.swiper:has(.swiper-pagination) .swiper-btns-wrap:not(.swiper-btns-wrap--bottom):not(.swiper-btns-wrap--bottom_right):not(.swiper-btns-wrap--bottom_left):not(.swiper-btns-wrap--bottom_inside) {
+  top: calc(50% - 2rem);
+}
+
+.swiper-button::after {
+  display: none;
+}
+
+.swiper-button-next .icon {
+  &.icon-caret {
+    transform: rotate(-90deg);
+  }
+}
+
+.swiper-button-prev .icon {
+  &.icon-caret {
+    transform: rotate(90deg);
+  }
+
+  &.icon-arrow {
+    transform: scaleX(-1);
+  }
+}
+
+.swiper-pagination-progressbar {
+  top: unset !important;
+  bottom: 0;
+}
+
+/* always show swiper button style */
+.always_show_swiper_button .swiper-button {
+  opacity: var(--opacity-100);
+  transform: translateX(0);
+}
+
+
+.always_show_swiper_button .swiper-button.swiper-button-disabled {
+  opacity: var(--opacity-0);
+}
+
+.swiper-component-product-grid:has(> .swiper-btns-wrap--outside) {
+  position: relative;
+  overflow: visible;
+
+  .swiper {
+    overflow: hidden;
+  }
+}
+
+.collection-carousel-swiper-component:has(.swiper-btns-wrap--outside) .swiper {
+  overflow: visible;
+}
+
+.group-block:has(.swiper-component-product-grid):has(.swiper-btns-wrap--outside),
+.section-content-wrapper:has(.swiper-btns-wrap--outside) {
+  overflow: visible;
+}
+
+.swiper-btns-wrap--outside .swiper-button {
+  position: relative;
+  margin: 0;
+  transform: none;
+
+  &.swiper-button-next {
+    right: 0;
+  }
+
+  &.swiper-button-prev {
+    left: 0;
+  }
+}
+
+.swiper-btns-wrap.swiper-btns-wrap--outside {
+  display: flex;
+  justify-content: space-between;
+  position: absolute;
+  width: calc(100% + var(--arrow-position-outside) * 2);
+  left: calc(var(--arrow-position-outside) * -1);
+  right: calc(var(--arrow-position-outside) * -1);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 100;
+  pointer-events: none;
+}
+
+.swiper-btns-wrap.swiper-btns-wrap--outside .swiper-button {
+  pointer-events: auto;
+}
+
+@media screen and (max-width: 1279px) {
+  .swiper-btns-wrap.swiper-btns-wrap--outside {
+    left: -40px;
+    right: -40px;
+    width: calc(100% + 80px);
+    padding-inline: 1.6rem;
+    box-sizing: border-box;
+  }
+}
+
+@media screen and (min-width: 1025px) {
+  .swiper-component-product-grid:hover > .swiper-btns-wrap--outside:not(.always_show_swiper_button) .swiper-button:not(.swiper-button-disabled) {
+    opacity: var(--opacity-100);
+    transform: none;
+  }
+}
+
+.swiper-btns-wrap--bottom_right,
+.swiper-btns-wrap--bottom_left,
+.swiper-btns-wrap--bottom_inside {
+  --arrow-offset-scale: 1;
+  position: absolute;
+  bottom: calc(var(--arrow-bottom-offset, 20px) * var(--arrow-offset-scale));
+  top: auto !important;
+  display: flex;
+  align-items: center;
+  gap: var(--arrow-gap, 10px);
+  z-index: 10;
+  width: auto;
+  pointer-events: none;
+}
+
+@media screen and (max-width: 1279px) {
+  .swiper-btns-wrap--bottom_right,
+  .swiper-btns-wrap--bottom_left,
+  .swiper-btns-wrap--bottom_inside {
+    --arrow-offset-scale: 0.75;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .swiper-btns-wrap--bottom_right,
+  .swiper-btns-wrap--bottom_left,
+  .swiper-btns-wrap--bottom_inside {
+    --arrow-offset-scale: 0.5;
+  }
+}
+
+.swiper-btns-wrap--bottom_right,
+.swiper-btns-wrap--bottom_inside {
+  right: calc(var(--arrow-side-offset, 20px) * var(--arrow-offset-scale));
+  left: auto;
+  justify-content: flex-end;
+}
+
+.swiper-btns-wrap--bottom_left {
+  left: calc(var(--arrow-side-offset, 20px) * var(--arrow-offset-scale));
+  right: auto;
+  justify-content: flex-start;
+}
+
+[dir="rtl"] .swiper-btns-wrap--bottom_right,
+[dir="rtl"] .swiper-btns-wrap--bottom_inside {
+  left: calc(var(--arrow-side-offset, 20px) * var(--arrow-offset-scale));
+  right: auto;
+  justify-content: flex-start;
+}
+
+[dir="rtl"] .swiper-btns-wrap--bottom_left {
+  right: calc(var(--arrow-side-offset, 20px) * var(--arrow-offset-scale));
+  left: auto;
+  justify-content: flex-end;
+}
+
+.swiper-btns-wrap--bottom_right .swiper-button,
+.swiper-btns-wrap--bottom_left .swiper-button,
+.swiper-btns-wrap--bottom_inside .swiper-button {
+  position: relative;
+  left: auto;
+  right: auto;
+  top: auto;
+  bottom: auto;
+  margin: 0;
+  transform: none;
+  pointer-events: auto;
+  opacity: var(--opacity-100);
+
+  &.swiper-button-disabled {
+    opacity: var(--opacity-50);
+  }
+}
+
+@media screen and (min-width: 1025px) {
+
+  .swiper-btns-wrap--bottom_right:not(.always_show_swiper_button) .swiper-button,
+  .swiper-btns-wrap--bottom_left:not(.always_show_swiper_button) .swiper-button,
+  .swiper-btns-wrap--bottom_inside:not(.always_show_swiper_button) .swiper-button {
+    opacity: var(--opacity-0);
+  }
+
+  .swiper:hover .swiper-btns-wrap--bottom_right:not(.always_show_swiper_button) .swiper-button:not(.swiper-button-disabled),
+  .swiper:hover .swiper-btns-wrap--bottom_left:not(.always_show_swiper_button) .swiper-button:not(.swiper-button-disabled),
+  .swiper:hover .swiper-btns-wrap--bottom_inside:not(.always_show_swiper_button) .swiper-button:not(.swiper-button-disabled) {
+    opacity: var(--opacity-100);
+  }
+}
+
+/* fraction on arrows */
+.swiper-button-next .svg-wrapper:has(.custom-fraction) {
+  position: relative;
+  overflow: visible;
+  width: auto;
+  height: auto;
+}
+
+.swiper-button-next .svg-wrapper:has(.custom-fraction) > svg {
+  display: block;
+  width: var(--button-icon-size);
+  height: auto;
+}
+
+.swiper-button-next .svg-wrapper > .custom-fraction {
+  position: absolute;
+  top: 0;
+  right: auto;
+  bottom: auto;
+  left: 0;
+  width: max-content;
+  height: auto;
+  margin: 0;
+  font-size: 1.3rem;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  transform: translate(0, calc(-100% - 1rem));
+  pointer-events: none;
+}
+
+.swiper-btns-wrap:has(.swiper-pagination-fraction) .swiper-button [data-fill-bg],
+.swiper-btns-wrap:has(.swiper-pagination-fraction) .swiper-button::before {
+  display: none;
+}
+
+.swiper-btns-wrap:has(.swiper-pagination-fraction) .swiper-button {
+  overflow: visible;
+  background: rgba(var(--arrow-background));
+}
+
+.swiper-btns-wrap:has(.swiper-pagination-fraction) .swiper-button:hover {
+  background: rgba(var(--arrow-background-hover));
+}
+
+/* css for arrrow on popup */
+
+@media screen and (min-width: 1280px) {
+  .modal--popup .swiper-button .svg-wrapper {
+    max-width: 5rem;
+    max-height: 3rem;
+  }
+
+  .details-content .swiper-button {
+    --button-width: calc(var(--arrow-width) / 2);
+    --button-height: calc(var(--arrow-height) / 2);
+    --button-icon-size: calc(var(--arrow-icon-size) / 2);
+  }
+}
+
+swiper-component[data-centered-slides="true"] .swiper-initialized .swiper-slide {
+  opacity: 0.4;
+  transition: opacity 0.35s ease;
+}
+
+swiper-component[data-centered-slides="true"] .swiper-initialized .swiper-slide-active {
+  opacity: 1;
+}
+
+swiper-component[data-centered-slides="true"] .swiper-slide > .group-block {
+  --size-style-width: 100% !important;
+  --size-style-width-tablet: 100% !important;
+  --size-style-width-mobile: 100% !important;
+  --padding-inline-start: 0px !important;
+  --padding-inline-end: 0px !important;
+}
+
+swiper-component[data-centered-slides="true"] .swiper-slide > .group-block > .group-block-content {
+  padding-inline: 3.2rem;
+}
+
+swiper-component[data-centered-slides="true"] .swiper-slide .text-block {
+  width: 100%;
+  max-width: min(72rem, 100%);
+  margin-inline: auto;
+}

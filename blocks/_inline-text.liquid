@@ -1,11 +1,5 @@
 
 
-{% doc %}
-  Renders an inline text block.
-
-  @param {string} suffix
-{% enddoc %}
-
 {% assign plain_text = block.settings.text | strip_newlines | strip_html | strip %}
 
 {% # We need to make sure the wrapper is rendered even if the text element is empty in the theme editor to allow live text editing %}
@@ -54,10 +48,6 @@
         {
           "value": "var(--font-heading--family)",
           "label": "t:options.heading"
-        },
-        {
-          "value": "var(--font-accent--family)",
-          "label": "t:options.accent"
         }
       ],
       "default": "var(--font-body--family)"
@@ -72,20 +62,8 @@
           "label": "t:options.default"
         },
         {
-          "value": "100",
-          "label": "t:options.thin"
-        },
-        {
-          "value": "300",
-          "label": "t:options.light"
-        },
-        {
           "value": "400",
           "label": "t:options.regular"
-        },
-        {
-          "value": "500",
-          "label": "t:options.medium"
         },
         {
           "value": "600",
@@ -94,10 +72,6 @@
         {
           "value": "700",
           "label": "t:options.bold"
-        },
-        {
-          "value": "900",
-          "label": "t:options.black"
         }
       ],
       "default": ""
@@ -154,6 +128,10 @@
         {
           "value": "uppercase",
           "label": "t:options.uppercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "t:options.capitalize"
         }
       ],
       "default": "none"

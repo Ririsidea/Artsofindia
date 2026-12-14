@@ -13,20 +13,36 @@
     assign row_key = item | append: '_row'
     assign item_row = settings[row_key] | default: 'top'
     assign item_column = settings[column_key] | default: 'left'
+    assign output_key = item
 
     case item
-      when 'actions'
+      when 'account', 'actions'
         assign item_column = 'right'
     endcase
+
+    if row == 'top' and item_row == 'bottom'
+      case item
+        when 'account'
+          if account_mobile != blank
+            assign output_key = 'account_mobile'
+            assign item_row = 'top'
+          endif
+        when 'actions'
+          if actions_mobile != blank
+            assign output_key = 'actions_mobile'
+            assign item_row = 'top'
+          endif
+      endcase
+    endif
 
     if item_row == row
       case item_column
         when 'left'
-          assign left = left | append: item | append: ' '
+          assign left = left | append: output_key | append: ' '
         when 'center'
-          assign center = center | append: item | append: ' '
+          assign center = center | append: output_key | append: ' '
         else
-          assign right = right | append: item | append: ' '
+          assign right = right | append: output_key | append: ' '
       endcase
     endif
   endfor
@@ -58,8 +74,12 @@
           {% case key %}
             {% when 'first' %}
               {{ first }}
+            {% when 'multi_tab_menu' %}
+              {{ multi_tab_menu }}
             {% when 'logo' %}
               {{ logo }}
+            {% when 'mobile_logo' %}
+              {{ mobile_logo }}
             {% when 'menu' %}
               {{ menu }}
             {% when 'localization' %}
@@ -68,21 +88,24 @@
               {{ search }}
             {% when 'mobile_search' %}
               {{ mobile_search }}
+            {% when 'account' %}
+              {% if wishlist != blank and row == 'top' %}
+                {{ wishlist }}
+              {% endif %}
+              {{ account }}
+            {% when 'account_mobile' %}
+              {{ account_mobile }}
             {% when 'actions' %}
               {{ actions }}
+            {% when 'actions_mobile' %}
+              {{ actions_mobile }}
+            {% when 'message' %}
+              {{ message }}
+            {% when 'custom_link' %}
+              {{ custom_link }}
           {% endcase %}
         {% endunless %}
       {% endfor %}
     </div>
   {%- endif -%}
 {%- endfor -%}
-{% comment %}
-
-This file has been rewritten to preserve the original behavior.
-
----
-Changes:
-- from: "      when 'actions':"
-  to: "      when 'actions'"
-  position: 414..434
-{% endcomment %}

@@ -1,0 +1,1120 @@
+{{ 'section-scroll-columns.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'scroll-columns.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign column_count = section.blocks.size | at_least: 1
+  assign heading_lift = section.settings.heading_lift | divided_by: 100.0
+  assign heading_weight = section.settings.heading_weight
+  if heading_weight == 'default'
+    assign heading_weight = blank
+  endif
+  assign widths = '400, 600, 800, 1000, 1200, 1600, 2000, 2400'
+
+  assign content_justify = 'flex-start'
+  if section.settings.content_position == 'center'
+    assign content_justify = 'center'
+  elsif section.settings.content_position == 'bottom'
+    assign content_justify = 'flex-end'
+  endif
+
+  assign content_items = 'center'
+  assign content_align = 'center'
+  if section.settings.content_alignment == 'left'
+    assign content_items = 'flex-start'
+    assign content_align = 'left'
+  elsif section.settings.content_alignment == 'right'
+    assign content_items = 'flex-end'
+    assign content_align = 'right'
+  endif
+-%}
+
+<div
+  class="section section--{{ section.settings.section_width }} spacing-style color-{{ section.settings.color_scheme }}"
+  style="
+    {%- if section.settings.section_width == 'custom' -%}
+      --page-content-width: {{ section.settings.page_width_custom | divided_by: 10 }}rem;
+      --page-width: calc(var(--page-content-width) + var(--page-margin) * 2);
+    {%- endif -%}
+    {% render 'spacing-style', settings: section.settings, type: 'section' %}
+  "
+>
+  <scroll-columns
+    class="scroll-columns"
+    {% if request.visual_preview_mode %}
+      data-preview
+    {% endif %}
+    data-animate="{% if section.settings.enable_scroll_animation %}true{% else %}false{% endif %}"
+    data-mobile-animate="{% if section.settings.animate_on_mobile %}true{% else %}false{% endif %}"
+    data-description="{{ section.settings.description_visibility }}"
+    data-zoom="{% if section.settings.zoom_image %}true{% else %}false{% endif %}"
+    data-mobile-layout="{{ section.settings.mobile_layout }}"
+    style="
+      --scroll-track: {{ section.settings.scroll_distance }}svh;
+      --panel-height: {{ section.settings.panel_height }}svh;
+      --panel-height-mobile: {{ section.settings.panel_height_mobile }}px;
+      --gap: {{ section.settings.column_gap }}px;
+      --row-inset: {{ section.settings.row_inset }}px;
+      --stagger: {{ section.settings.stagger }}%;
+      --rise: {{ section.settings.start_offset }}%;
+      --heading-lift: {{ heading_lift }};
+      --sticky-offset: {{ section.settings.sticky_offset }}px;
+      --columns: {{ column_count }};
+      --columns-mobile: {{ section.settings.mobile_columns }};
+      --intro-width: {{ section.settings.intro_width }}px;
+      --title-size: {{ section.settings.title_size }};
+      --description-size: {{ section.settings.description_size }};
+      --title-tracking: var(--letter-spacing--body-{{ section.settings.title_letter_spacing }});
+      --card-case: {{ section.settings.title_case }};
+      --content-pad-top: {{ section.settings.content_media_padding_top }}px;
+      --content-pad-right: {{ section.settings.content_media_padding_right }}px;
+      --content-pad-bottom: {{ section.settings.content_media_padding_bottom }}px;
+      --content-pad-left: {{ section.settings.content_media_padding_left }}px;
+      --description-width: {{ section.settings.description_width }}px;
+      --card-radius: {{ section.settings.card_radius }}px;
+      --card-color: {{ section.settings.card_text_color }};
+      --overlay-color: {{ section.settings.overlay_color }};
+      --overlay: {{ section.settings.overlay_opacity }};
+      --overlay-hover: {{ section.settings.overlay_hover_opacity }};
+      --content-justify: {{ content_justify }};
+      --content-items: {{ content_items }};
+      --content-align: {{ content_align }};
+    "
+  >
+    <div class="scroll-columns__sticky">
+      {%- liquid
+        assign subheading_text = section.settings.subheading | strip_html | strip
+        assign heading_text = section.settings.heading | strip_html | strip
+      -%}
+      {%- if subheading_text != blank or heading_text != blank or section.settings.button_label != blank -%}
+        <div class="scroll-columns__intro">
+          <div class="scroll-columns__intro-inner">
+            {%- if subheading_text != blank -%}
+              <div
+                class="scroll-columns__eyebrow custom-typography custom-font-size spacing-style"
+                style="--margin-block-end: {{ section.settings.subheading_margin_bottom | divided_by: 10.0 }}rem; {% render 'typography-style', preset: 'custom', font: 'var(--font-body--family)', font_size: section.settings.subheading_size, weight: '500', case: section.settings.subheading_case, line_height: 'normal', letter_spacing: section.settings.subheading_letter_spacing, wrap: 'balance' %}"
+              >
+                {{ section.settings.subheading }}
+              </div>
+            {%- endif -%}
+            {%- if heading_text != blank -%}
+              <div
+                class="scroll-columns__heading custom-typography custom-font-size spacing-style"
+                role="heading"
+                aria-level="2"
+                style="--margin-block-end: {{ section.settings.heading_margin_bottom | divided_by: 10.0 }}rem; {% render 'typography-style', preset: 'custom', font: section.settings.heading_font, font_size: section.settings.heading_size, weight: heading_weight, case: section.settings.heading_case, line_height: section.settings.heading_line_height, letter_spacing: section.settings.heading_letter_spacing, wrap: 'balance' %}"
+              >
+                {{ section.settings.heading }}
+              </div>
+            {%- endif -%}
+            {%- if section.settings.button_label != blank -%}
+              <a
+                class="scroll-columns__link link{% if section.settings.link_reveal %} link--reveal{% endif %}{% if section.settings.link_underline %} link--underline{% endif %}{% if section.settings.link_hover_underline and section.settings.link_underline == false %} link--hover-underline{% endif %}"
+                {% if section.settings.link != blank %}
+                  href="{{ section.settings.link }}"
+                {% else %}
+                  role="link"
+                  aria-disabled="true"
+                {% endif %}
+                style="
+                  {% render 'button-style', settings: section.settings, style_class: 'link' %}
+                  {% render 'typography-style', settings: section.settings, style_class: 'link', button_link: true %}
+                  --color: {{ section.settings.color }};
+                "
+                {% if section.settings.link_reveal %}
+                  data-text="{{ section.settings.button_label | escape }}"
+                {% endif %}
+              >
+                <span class="text">{{ section.settings.button_label | escape }}</span>
+                {%- if section.settings.link_reveal -%}
+                  <span class="text-mask link{% if section.settings.link_hover_underline and section.settings.link_underline == false %} link--hover-underline{% endif %}" data-text="{{ section.settings.button_label | escape }}">{{ section.settings.button_label | escape }}</span>
+                {%- endif -%}
+              </a>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <div class="scroll-columns__row">
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign card_link = block.settings.link
+              assign card_title = block.settings.title
+              assign card_description = block.settings.description
+              assign stagger_index = forloop.index0
+
+              if section.settings.stagger_direction == 'last'
+                assign stagger_index = section.blocks.size | minus: forloop.index
+              endif
+
+              if section.settings.stagger_direction == 'center'
+                assign stagger_span = section.blocks.size | minus: 1
+                assign stagger_middle = stagger_span | divided_by: 2.0
+                assign stagger_index = forloop.index0 | minus: stagger_middle
+                if stagger_index < 0
+                  assign stagger_index = stagger_index | times: -1
+                endif
+              endif
+
+              assign placeholder_index = forloop.index0 | modulo: 4
+              if placeholder_index == 0
+                assign placeholder_name = 'collection-apparel-1'
+              elsif placeholder_index == 1
+                assign placeholder_name = 'product-apparel-1'
+              elsif placeholder_index == 2
+                assign placeholder_name = 'collection-apparel-2'
+              else
+                assign placeholder_name = 'product-apparel-2'
+              endif
+
+              assign image_alt = card_title
+              if image_alt == blank and block.settings.image != blank
+                assign image_alt = block.settings.image.alt
+              endif
+
+              assign image_loading = 'lazy'
+              assign image_fetch = 'auto'
+              if section.index == 1 and forloop.index <= 3
+                assign image_loading = 'eager'
+                if forloop.first
+                  assign image_fetch = 'high'
+                endif
+              endif
+
+              assign image_style = ''
+              assign card_ratio = 0.8
+              if block.settings.image != blank
+                if block.settings.image.aspect_ratio != blank
+                  assign card_ratio = block.settings.image.aspect_ratio
+                endif
+                if block.settings.image.presentation.focal_point != blank and block.settings.image.presentation.focal_point != '50.0% 50.0%'
+                  assign image_style = 'object-position: ' | append: block.settings.image.presentation.focal_point | append: ';'
+                endif
+              endif
+
+              if column_count == 1
+                assign sizes = '100vw'
+              elsif column_count == 2
+                assign sizes = '(min-width: 990px) 50vw, 100vw'
+              elsif column_count == 3
+                assign sizes = '(min-width: 990px) 34vw, 100vw'
+              else
+                assign sizes = '(min-width: 990px) 25vw, 80vw'
+              endif
+            -%}
+
+              {%- if card_link != blank -%}
+                <a
+                  class="scroll-columns__card"
+                  href="{{ card_link }}"
+                  style="--index: {{ stagger_index }}; --card-ratio: {{ card_ratio }};"
+                  {{ block.shopify_attributes }}
+                >
+              {%- else -%}
+                <div
+                  class="scroll-columns__card"
+                  style="--index: {{ stagger_index }}; --card-ratio: {{ card_ratio }};"
+                  {{ block.shopify_attributes }}
+                >
+              {%- endif -%}
+                <div class="scroll-columns__frame">
+                  {%- if block.settings.image != blank -%}
+                    {% render 'image',
+                      image: block.settings.image,
+                      class: 'scroll-columns__media',
+                      widths: widths,
+                      sizes: sizes,
+                      loading: image_loading,
+                      fetch_priority: image_fetch,
+                      alt: image_alt,
+                      style: image_style
+                    %}
+                  {%- else -%}
+                    {{ placeholder_name | placeholder_svg_tag: 'scroll-columns__media placeholder-svg' }}
+                  {%- endif -%}
+                  <div class="scroll-columns__shade"></div>
+                  {%- if card_title != blank or card_description != blank -%}
+                    <div class="scroll-columns__content">
+                      {%- if card_title != blank -%}
+                        <p class="scroll-columns__title spacing-style" style="--margin-block-end: {{ section.settings.title_margin_bottom | divided_by: 10.0 }}rem;">{{ card_title | escape }}</p>
+                      {%- endif -%}
+                      {%- if card_description != blank -%}
+                        <div class="scroll-columns__reveal">
+                          <div class="scroll-columns__reveal-inner">
+                            <div class="scroll-columns__description">{{ card_description }}</div>
+                          </div>
+                        </div>
+                      {%- endif -%}
+                    </div>
+                  {%- endif -%}
+                </div>
+              {%- if card_link != blank -%}
+                </a>
+              {%- else -%}
+                </div>
+              {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- elsif request.design_mode -%}
+        <div class="scroll-columns__empty">Add a column</div>
+      {%- endif -%}
+    </div>
+  </scroll-columns>
+</div>
+
+{% schema %}
+{
+  "name": "Scroll columns",
+  "tag": "section",
+  "class": "scroll-columns-section",
+  "disabled_on": {
+    "groups": ["header", "custom.popup", "aside"]
+  },
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Columns rise in at different speeds while the heading stays in view. The description shows on hover."
+    },
+    {
+      "type": "header",
+      "content": "t:content.content"
+    },
+    {
+      "type": "richtext",
+      "id": "subheading",
+      "label": "t:settings.subheading",
+      "default": "<p>Welcome to our store</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "t:settings.heading",
+      "default": "<p>Heading</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:settings.button_label",
+      "default": "t:text_defaults.button_label"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:settings.link"
+    },
+    {
+      "type": "header",
+      "content": "t:content.subheading"
+    },
+    {
+      "type": "select",
+      "id": "subheading_size",
+      "label": "t:settings.size",
+      "options": [
+        { "value": "1.0rem", "label": "10px" },
+        { "value": "1.2rem", "label": "12px" },
+        { "value": "1.4rem", "label": "14px" },
+        { "value": "1.6rem", "label": "16px" },
+        { "value": "1.8rem", "label": "18px" },
+        { "value": "2.0rem", "label": "20px" },
+        { "value": "2.2rem", "label": "22px" },
+        { "value": "2.4rem", "label": "24px" },
+        { "value": "2.6rem", "label": "26px" },
+        { "value": "2.8rem", "label": "28px" },
+        { "value": "3.0rem", "label": "30px" },
+        { "value": "3.2rem", "label": "32px" },
+        { "value": "3.4rem", "label": "34px" },
+        { "value": "3.6rem", "label": "36px" },
+        { "value": "4.0rem", "label": "40px" },
+        { "value": "4.8rem", "label": "48px" },
+        { "value": "5.0rem", "label": "50px" },
+        { "value": "6.0rem", "label": "60px" },
+        { "value": "6.4rem", "label": "64px" },
+        { "value": "7.0rem", "label": "70px" },
+        { "value": "8.0rem", "label": "80px" },
+        { "value": "9.0rem", "label": "90px" },
+        { "value": "10.0rem", "label": "100px" },
+        { "value": "12.0rem", "label": "120px" }
+      ],
+      "default": "1.2rem"
+    },
+    {
+      "type": "select",
+      "id": "subheading_letter_spacing",
+      "label": "t:settings.letter_spacing",
+      "options": [
+        { "value": "tight", "label": "t:options.tight" },
+        { "value": "normal", "label": "t:options.normal" },
+        { "value": "loose", "label": "t:options.loose" }
+      ],
+      "default": "loose"
+    },
+    {
+      "type": "select",
+      "id": "subheading_case",
+      "label": "t:settings.case",
+      "options": [
+        { "value": "none", "label": "t:options.default" },
+        { "value": "uppercase", "label": "t:options.uppercase" },
+        { "value": "capitalize", "label": "t:options.capitalize" }
+      ],
+      "default": "uppercase"
+    },
+    {
+      "type": "range",
+      "id": "subheading_margin_bottom",
+      "label": "t:settings.spacing_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "header",
+      "content": "t:content.heading"
+    },
+    {
+      "type": "select",
+      "id": "heading_font",
+      "label": "t:settings.font",
+      "options": [
+        { "value": "var(--font-body--family)", "label": "t:options.body" },
+        { "value": "var(--font-subheading--family)", "label": "t:options.subheading" },
+        { "value": "var(--font-heading--family)", "label": "t:options.heading" }
+      ],
+      "default": "var(--font-heading--family)"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:settings.size",
+      "options": [
+        { "value": "1.0rem", "label": "10px" },
+        { "value": "1.2rem", "label": "12px" },
+        { "value": "1.4rem", "label": "14px" },
+        { "value": "1.6rem", "label": "16px" },
+        { "value": "1.8rem", "label": "18px" },
+        { "value": "2.0rem", "label": "20px" },
+        { "value": "2.2rem", "label": "22px" },
+        { "value": "2.4rem", "label": "24px" },
+        { "value": "2.6rem", "label": "26px" },
+        { "value": "2.8rem", "label": "28px" },
+        { "value": "3.0rem", "label": "30px" },
+        { "value": "3.2rem", "label": "32px" },
+        { "value": "3.4rem", "label": "34px" },
+        { "value": "3.6rem", "label": "36px" },
+        { "value": "4.0rem", "label": "40px" },
+        { "value": "4.8rem", "label": "48px" },
+        { "value": "5.0rem", "label": "50px" },
+        { "value": "6.0rem", "label": "60px" },
+        { "value": "6.4rem", "label": "64px" },
+        { "value": "7.0rem", "label": "70px" },
+        { "value": "8.0rem", "label": "80px" },
+        { "value": "9.0rem", "label": "90px" },
+        { "value": "10.0rem", "label": "100px" },
+        { "value": "12.0rem", "label": "120px" }
+      ],
+      "default": "7.0rem"
+    },
+    {
+      "type": "select",
+      "id": "heading_line_height",
+      "label": "t:settings.line_height",
+      "options": [
+        { "value": "tight", "label": "t:options.tight" },
+        { "value": "normal", "label": "t:options.normal" },
+        { "value": "loose", "label": "t:options.loose" }
+      ],
+      "default": "tight"
+    },
+    {
+      "type": "select",
+      "id": "heading_letter_spacing",
+      "label": "t:settings.letter_spacing",
+      "options": [
+        { "value": "tight", "label": "t:options.tight" },
+        { "value": "normal", "label": "t:options.normal" },
+        { "value": "loose", "label": "t:options.loose" }
+      ],
+      "default": "tight"
+    },
+    {
+      "type": "select",
+      "id": "heading_weight",
+      "label": "t:settings.weight",
+      "options": [
+        { "value": "default", "label": "t:options.default" },
+        { "value": "400", "label": "t:options.regular" },
+        { "value": "600", "label": "t:options.semibold" },
+        { "value": "700", "label": "t:options.bold" }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "select",
+      "id": "heading_case",
+      "label": "t:settings.case",
+      "options": [
+        { "value": "none", "label": "t:options.default" },
+        { "value": "uppercase", "label": "t:options.uppercase" },
+        { "value": "capitalize", "label": "t:options.capitalize" }
+      ],
+      "default": "uppercase"
+    },
+    {
+      "type": "range",
+      "id": "heading_margin_bottom",
+      "label": "t:settings.spacing_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "intro_width",
+      "label": "t:settings.max_width",
+      "min": 480,
+      "max": 1400,
+      "step": 20,
+      "unit": "px",
+      "default": 980
+    },
+    {
+      "type": "header",
+      "content": "t:content.link"
+    },
+    {
+      "type": "select",
+      "id": "button_type_size_link",
+      "label": "t:settings.size",
+      "options": [
+        { "value": "", "label": "t:options.default" },
+        { "value": "1.0rem", "label": "10px" },
+        { "value": "1.2rem", "label": "12px" },
+        { "value": "1.4rem", "label": "14px" },
+        { "value": "1.6rem", "label": "16px" },
+        { "value": "1.8rem", "label": "18px" },
+        { "value": "2.0rem", "label": "20px" },
+        { "value": "2.2rem", "label": "22px" },
+        { "value": "2.4rem", "label": "24px" },
+        { "value": "2.6rem", "label": "26px" },
+        { "value": "2.8rem", "label": "28px" }
+      ],
+      "default": "1.2rem"
+    },
+    {
+      "type": "select",
+      "id": "button_font_weight_link",
+      "label": "t:settings.button_text_weight",
+      "options": [
+        { "value": "default", "label": "t:options.default" },
+        { "value": "400", "label": "t:options.regular" },
+        { "value": "600", "label": "t:options.semibold" },
+        { "value": "700", "label": "t:options.bold" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "select",
+      "id": "case",
+      "label": "t:settings.case",
+      "options": [
+        { "value": "none", "label": "t:options.default" },
+        { "value": "uppercase", "label": "t:options.uppercase" },
+        { "value": "capitalize", "label": "t:options.capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "select",
+      "id": "wrap",
+      "label": "t:settings.wrap",
+      "options": [
+        { "value": "pretty", "label": "t:options.pretty" },
+        { "value": "balance", "label": "t:options.balance" },
+        { "value": "nowrap", "label": "t:options.none" }
+      ],
+      "default": "pretty"
+    },
+    {
+      "type": "select",
+      "id": "font_style",
+      "label": "t:settings.font_style",
+      "options": [
+        { "value": "normal", "label": "t:options.normal" },
+        { "value": "italic", "label": "t:options.italic" },
+        { "value": "oblique", "label": "t:options.oblique" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "select",
+      "id": "color",
+      "label": "t:settings.color",
+      "options": [
+        { "value": "var(--color-foreground)", "label": "t:options.text" },
+        { "value": "var(--color-foreground-heading)", "label": "t:options.heading" },
+        { "value": "var(--color-primary)", "label": "t:options.link" }
+      ],
+      "default": "var(--color-foreground)"
+    },
+    {
+      "type": "checkbox",
+      "id": "link_underline",
+      "label": "t:options.underline",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "link_hover_underline",
+      "label": "t:options.hover_underline",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "link_reveal",
+      "label": "t:settings.reveal_on_hover",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "t:content.animations"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_scroll_animation",
+      "label": "Enable scroll animation",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "scroll_distance",
+      "label": "Scroll distance",
+      "min": 140,
+      "max": 400,
+      "step": 10,
+      "unit": "vh",
+      "default": 220,
+      "info": "How long the section stays pinned.",
+      "visible_if": "{{ section.settings.enable_scroll_animation }}"
+    },
+    {
+      "type": "range",
+      "id": "stagger",
+      "label": "Stagger",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "%",
+      "default": 34,
+      "info": "Extra distance added to each following column.",
+      "visible_if": "{{ section.settings.enable_scroll_animation }}"
+    },
+    {
+      "type": "select",
+      "id": "stagger_direction",
+      "label": "t:settings.direction",
+      "options": [
+        { "value": "first", "label": "t:options.left" },
+        { "value": "last", "label": "t:options.right" },
+        { "value": "center", "label": "t:options.center" }
+      ],
+      "default": "first",
+      "visible_if": "{{ section.settings.enable_scroll_animation }}"
+    },
+    {
+      "type": "range",
+      "id": "start_offset",
+      "label": "Start position",
+      "min": 60,
+      "max": 140,
+      "step": 2,
+      "unit": "%",
+      "default": 92,
+      "info": "How far the first column sits below the fold. 100 hides it fully.",
+      "visible_if": "{{ section.settings.enable_scroll_animation }}"
+    },
+    {
+      "type": "range",
+      "id": "heading_lift",
+      "label": "Heading lift",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100,
+      "info": "Moves the heading up as the columns rise.",
+      "visible_if": "{{ section.settings.enable_scroll_animation }}"
+    },
+    {
+      "type": "range",
+      "id": "sticky_offset",
+      "label": "Sticky offset",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 0,
+      "info": "Use this when a sticky header covers the section.",
+      "visible_if": "{{ section.settings.enable_scroll_animation }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "animate_on_mobile",
+      "label": "Animate on mobile",
+      "default": false,
+      "info": "Off keeps a stacked or swipe layout without pinning.",
+      "visible_if": "{{ section.settings.enable_scroll_animation }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.content_inside_media"
+    },
+    {
+      "type": "select",
+      "id": "description_visibility",
+      "label": "t:settings.show_description",
+      "options": [
+        { "value": "hover", "label": "On hover" },
+        { "value": "always", "label": "t:options.always" }
+      ],
+      "default": "hover",
+      "info": "The title stays visible. Touch screens always show the description."
+    },
+    {
+      "type": "checkbox",
+      "id": "zoom_image",
+      "label": "Zoom image on hover",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "content_position",
+      "label": "t:settings.position",
+      "options": [
+        { "value": "top", "label": "t:options.top" },
+        { "value": "center", "label": "t:options.center" },
+        { "value": "bottom", "label": "t:options.bottom" }
+      ],
+      "default": "top"
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "label": "t:settings.text_alignment",
+      "options": [
+        { "value": "left", "label": "t:options.left" },
+        { "value": "center", "label": "t:options.center" },
+        { "value": "right", "label": "t:options.right" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "t:settings.title"
+    },
+    {
+      "type": "select",
+      "id": "title_case",
+      "label": "t:settings.case",
+      "options": [
+        { "value": "none", "label": "t:options.default" },
+        { "value": "uppercase", "label": "t:options.uppercase" },
+        { "value": "capitalize", "label": "t:options.capitalize" }
+      ],
+      "default": "uppercase"
+    },
+    {
+      "type": "select",
+      "id": "title_size",
+      "label": "t:settings.size",
+      "options": [
+        { "value": "1.0rem", "label": "10px" },
+        { "value": "1.2rem", "label": "12px" },
+        { "value": "1.4rem", "label": "14px" },
+        { "value": "1.6rem", "label": "16px" },
+        { "value": "1.8rem", "label": "18px" },
+        { "value": "2.0rem", "label": "20px" },
+        { "value": "2.2rem", "label": "22px" },
+        { "value": "2.4rem", "label": "24px" },
+        { "value": "2.6rem", "label": "26px" },
+        { "value": "2.8rem", "label": "28px" },
+        { "value": "3.0rem", "label": "30px" },
+        { "value": "3.2rem", "label": "32px" },
+        { "value": "3.4rem", "label": "34px" },
+        { "value": "3.6rem", "label": "36px" },
+        { "value": "4.0rem", "label": "40px" },
+        { "value": "4.8rem", "label": "48px" },
+        { "value": "5.0rem", "label": "50px" },
+        { "value": "6.0rem", "label": "60px" },
+        { "value": "6.4rem", "label": "64px" },
+        { "value": "7.0rem", "label": "70px" },
+        { "value": "8.0rem", "label": "80px" },
+        { "value": "9.0rem", "label": "90px" },
+        { "value": "10.0rem", "label": "100px" },
+        { "value": "12.0rem", "label": "120px" }
+      ],
+      "default": "1.8rem"
+    },
+    {
+      "type": "select",
+      "id": "title_letter_spacing",
+      "label": "t:settings.letter_spacing",
+      "options": [
+        { "value": "tight", "label": "t:options.tight" },
+        { "value": "normal", "label": "t:options.normal" },
+        { "value": "loose", "label": "t:options.loose" }
+      ],
+      "default": "loose"
+    },
+    {
+      "type": "range",
+      "id": "title_margin_bottom",
+      "label": "t:settings.spacing_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "header",
+      "content": "t:content.description"
+    },
+    {
+      "type": "select",
+      "id": "description_size",
+      "label": "t:settings.size",
+      "options": [
+        { "value": "1.0rem", "label": "10px" },
+        { "value": "1.2rem", "label": "12px" },
+        { "value": "1.4rem", "label": "14px" },
+        { "value": "1.6rem", "label": "16px" },
+        { "value": "1.8rem", "label": "18px" },
+        { "value": "2.0rem", "label": "20px" },
+        { "value": "2.2rem", "label": "22px" },
+        { "value": "2.4rem", "label": "24px" },
+        { "value": "2.6rem", "label": "26px" },
+        { "value": "2.8rem", "label": "28px" },
+        { "value": "3.0rem", "label": "30px" },
+        { "value": "3.2rem", "label": "32px" },
+        { "value": "3.4rem", "label": "34px" },
+        { "value": "3.6rem", "label": "36px" },
+        { "value": "4.0rem", "label": "40px" },
+        { "value": "4.8rem", "label": "48px" },
+        { "value": "5.0rem", "label": "50px" },
+        { "value": "6.0rem", "label": "60px" },
+        { "value": "6.4rem", "label": "64px" },
+        { "value": "7.0rem", "label": "70px" },
+        { "value": "8.0rem", "label": "80px" },
+        { "value": "9.0rem", "label": "90px" },
+        { "value": "10.0rem", "label": "100px" },
+        { "value": "12.0rem", "label": "120px" }
+      ],
+      "default": "1.4rem"
+    },
+    {
+      "type": "range",
+      "id": "description_width",
+      "label": "t:settings.max_width",
+      "min": 180,
+      "max": 560,
+      "step": 10,
+      "unit": "px",
+      "default": 380
+    },
+    {
+      "type": "paragraph",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "content_media_padding_top",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "content_media_padding_bottom",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "content_media_padding_left",
+      "label": "t:settings.left",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "content_media_padding_right",
+      "label": "t:settings.right",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "header",
+      "content": "t:content.colors"
+    },
+    {
+      "type": "color",
+      "id": "card_text_color",
+      "label": "t:settings.text_color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "t:settings.overlay_color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "t:settings.overlay_opacity",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "%",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "overlay_hover_opacity",
+      "label": "t:settings.image_overlay_opacity",
+      "min": 0,
+      "max": 90,
+      "step": 1,
+      "unit": "%",
+      "default": 52
+    },
+    {
+      "type": "header",
+      "content": "t:content.size"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:settings.width",
+      "options": [
+        { "value": "page-width", "label": "t:options.page" },
+        { "value": "full-width", "label": "t:options.full" },
+        { "value": "custom", "label": "t:options.custom" }
+      ],
+      "default": "full-width"
+    },
+    {
+      "type": "range",
+      "id": "page_width_custom",
+      "min": 1000,
+      "max": 2000,
+      "step": 10,
+      "default": 1570,
+      "unit": "px",
+      "label": "t:settings.page_width",
+      "visible_if": "{{ section.settings.section_width == 'custom' }}"
+    },
+    {
+      "type": "range",
+      "id": "column_gap",
+      "label": "t:settings.column_gap",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "row_inset",
+      "label": "t:settings.padding_horizontal",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "panel_height",
+      "label": "t:settings.height",
+      "min": 28,
+      "max": 80,
+      "step": 1,
+      "unit": "vh",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "panel_height_mobile",
+      "label": "t:settings.mobile_height",
+      "min": 220,
+      "max": 640,
+      "step": 10,
+      "unit": "px",
+      "default": 420
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "t:settings.corner_radius",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "mobile_layout",
+      "label": "t:content.mobile_layout",
+      "options": [
+        { "value": "stack", "label": "t:options.stack" },
+        { "value": "swipe", "label": "t:options.scroll" }
+      ],
+      "default": "stack",
+      "info": "Used when mobile animation is off."
+    },
+    {
+      "type": "select",
+      "id": "mobile_columns",
+      "label": "t:settings.mobile_columns",
+      "options": [
+        { "value": "1", "label": "t:options.one_column" },
+        { "value": "2", "label": "t:options.two_columns" }
+      ],
+      "default": "1",
+      "visible_if": "{{ section.settings.mobile_layout == 'stack' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.appearance"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:settings.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-start",
+      "label": "t:settings.left",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-end",
+      "label": "t:settings.right",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "panel",
+      "name": "Column",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:settings.image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:settings.title",
+          "default": "Column"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "t:settings.description",
+          "default": "t:html_defaults.share_information_about_your"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:settings.link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Scroll columns",
+      "category": "t:categories.storytelling",
+      "blocks": [
+        {
+          "type": "panel",
+          "settings": {
+            "title": "Column 1"
+          }
+        },
+        {
+          "type": "panel",
+          "settings": {
+            "title": "Column 2"
+          }
+        },
+        {
+          "type": "panel",
+          "settings": {
+            "title": "Column 3"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -9,12 +9,6 @@
   {{ block.settings.label }}
 </button>
 
-{% stylesheet %}
-  .submit-button {
-    min-width: max-content;
-  }
-{% endstylesheet %}
-
 {% schema %}
 {
   "name": "t:names.submit_button",
@@ -41,6 +35,23 @@
         }
       ],
       "default": "button"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "t:settings.type",
+      "visible_if": "{{ block.settings.style_class == 'button' or block.settings.style_class == 'button-secondary' }}",
+      "options": [
+        {
+          "value": "default",
+          "label": "t:options.default"
+        },
+        {
+          "value": "outline",
+          "label": "t:options.outline"
+        }
+      ],
+      "default": "default"
     },
     {
       "type": "header",

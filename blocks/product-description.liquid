@@ -1,18 +1,27 @@
-
-
 {% liquid
-  assign product = block.settings.product
+  assign bl_stts = block.settings
+  assign product = closest.product
   if request.visual_preview_mode and product == blank
     assign product = collections.all.products.first
-    assign text = product.description
+    if bl_stts.truncate_type == 'words'
+      assign text = product.description | strip_html | truncatewords: bl_stts.truncatewords
+    else
+      assign text = product.description
+    endif
   endif
 %}
 
-{% render 'text', fallback_text: text, block: block %}
+{% if bl_stts.truncate_type == 'words' %}
+  {% assign text = bl_stts.text | strip_html | truncatewords: bl_stts.truncatewords %}
+  {% render 'text', fallback_text: text, block: block %}
+{% else %}
+  {% render 'text', fallback_text: text, block: block %}
+{% endif %}
+
 
 {% schema %}
 {
-  "name": "t:names.text",
+  "name": "t:names.product_short_description",
   "tag": null,
   "settings": [
     {
@@ -47,24 +56,64 @@
       "label": "t:settings.max_width",
       "options": [
         {
+          "value": "none",
+          "label": "t:options.none"
+        },
+        {
           "value": "narrow",
           "label": "t:options.narrow"
         },
         {
           "value": "normal",
           "label": "t:options.normal"
-        },
-        {
-          "value": "none",
-          "label": "t:options.none"
         }
       ],
       "default": "normal"
     },
     {
-      "type": "text_alignment",
+      "type": "select",
+      "id": "truncate_type",
+      "label": "t:settings.truncate_type",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:options.none"
+        },
+        {
+          "value": "words",
+          "label": "t:options.words"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "range",
+      "id": "truncatewords",
+      "min": 10,
+      "max": 200,
+      "step": 2,
+      "default": 30,
+      "label": "t:settings.truncatewords",
+      "visible_if": "{{ block.settings.truncate_type == 'words' }}"
+    },
+    {
+      "type": "select",
       "id": "alignment",
       "label": "t:settings.alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:options.left"
+        },
+        {
+          "value": "center",
+          "label": "t:options.center"
+        },
+        {
+          "value": "right",
+          "label": "t:options.right"
+        }
+      ],
       "default": "left",
       "visible_if": "{{ block.settings.width == '100%' }}"
     },
@@ -133,10 +182,6 @@
         {
           "value": "var(--font-heading--family)",
           "label": "t:options.heading"
-        },
-        {
-          "value": "var(--font-accent--family)",
-          "label": "t:options.accent"
         }
       ],
       "default": "var(--font-body--family)",
@@ -152,71 +197,108 @@
           "label": "t:options.default"
         },
         {
-          "value": "0.625rem",
+          "value": "1.0rem",
           "label": "10px"
         },
         {
-          "value": "0.75rem",
+          "value": "1.2rem",
           "label": "12px"
         },
         {
-          "value": "0.875rem",
+          "value": "1.4rem",
           "label": "14px"
         },
         {
-          "value": "1rem",
+          "value": "1.6rem",
           "label": "16px"
         },
         {
-          "value": "1.125rem",
+          "value": "1.8rem",
           "label": "18px"
         },
         {
-          "value": "1.25rem",
+          "value": "2.0rem",
           "label": "20px"
         },
         {
-          "value": "1.5rem",
+          "value": "2.2rem",
+          "label": "22px"
+        },
+        {
+          "value": "2.4rem",
           "label": "24px"
         },
         {
-          "value": "2rem",
+          "value": "2.6rem",
+          "label": "26px"
+        },
+        {
+          "value": "2.8rem",
+          "label": "28px"
+        },
+        {
+          "value": "3.0rem",
+          "label": "30px"
+        },
+        {
+          "value": "3.2rem",
           "label": "32px"
         },
         {
-          "value": "2.5rem",
+          "value": "3.4rem",
+          "label": "34px"
+        },
+        {
+          "value": "3.6rem",
+          "label": "36px"
+        },
+        {
+          "value": "4.0rem",
           "label": "40px"
         },
         {
-          "value": "3rem",
-          "label": "48px"
+          "value": "5.0rem",
+          "label": "50px"
         },
         {
-          "value": "3.5rem",
-          "label": "56px"
+          "value": "6.0rem",
+          "label": "60px"
         },
         {
-          "value": "4.5rem",
-          "label": "72px"
+          "value": "7.0rem",
+          "label": "70px"
         },
         {
-          "value": "5.5rem",
-          "label": "88px"
+          "value": "8.0rem",
+          "label": "80px"
         },
         {
-          "value": "7.5rem",
+          "value": "9.0rem",
+          "label": "90px"
+        },
+        {
+          "value": "10.0rem",
+          "label": "100px"
+        },
+        {
+          "value": "12.0rem",
           "label": "120px"
-        },
-        {
-          "value": "9.5rem",
-          "label": "152px"
-        },
-        {
-          "value": "11.5rem",
-          "label": "184px"
         }
       ],
-      "default": "1rem",
+      "default": "1.2rem",
+      "visible_if": "{{ block.settings.type_preset == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "font_weight",
+      "label": "t:settings.weight",
+      "options": [
+        { "value": "default", "label": "t:options.default" },
+        { "value": "400", "label": "t:options.regular" },
+        { "value": "600", "label": "t:options.semibold" },
+        { "value": "700", "label": "t:options.bold" }
+      ],
+      "default": "default",
       "visible_if": "{{ block.settings.type_preset == 'custom' }}"
     },
     {
@@ -273,6 +355,10 @@
         {
           "value": "uppercase",
           "label": "t:options.uppercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "t:options.capitalize"
         }
       ],
       "default": "none",
@@ -397,7 +483,16 @@
       "name": "t:names.product_description",
       "category": "t:categories.product",
       "settings": {
-        "text": "{{ closest.product.description }}"
+        "text": "{{ closest.product.description }}",
+        "truncate_type": "none"
+      }
+    },
+    {
+      "name": "t:names.product_short_description",
+      "category": "t:categories.product",
+      "settings": {
+        "text": "{{ closest.product.description }}",
+        "truncate_type": "words"
       }
     }
   ]

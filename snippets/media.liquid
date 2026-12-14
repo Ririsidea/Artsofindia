@@ -1,14 +1,22 @@
 {% doc %}
   Renders media block contents (used in _media and _media-without-appearance blocks)
 
-  @param {string} section_id - The section ID
-  @param {object} [block] - The block object
+  @param {string} [animation_type] - the animation type
   @param {boolean} [unset_image_tag] - if true, ignores the image focal point in the image
+  @param {string} [video_style] - additional styles for the video
+  @param {string} [section] - the section
+  @param {string} [block] - the block
 {% enddoc %}
 
 {% liquid
   assign show_image = false
   assign show_video = false
+
+  if block.settings.image != blank
+    assign aspect_ratio = block.settings.image.aspect_ratio
+  else
+    assign aspect_ratio = '16 / 9'
+  endif
 
   if block.settings.media_type == 'image'
     assign show_image = true
@@ -19,11 +27,21 @@
   endif
 %}
 
-<div
+{% liquid
+  if animation_type == 'parallax'
+    assign animation_element = 'parallax-background'
+    assign image_class = 'media-block__media border-style parallax-image'
+  else
+    assign animation_element = 'div'
+    assign image_class = 'media-block__media border-style'
+  endif
+%}
+
+<{{ animation_element }}
   class="
     media-block
     spacing-style
-    {% if block.settings.inherit_color_scheme == false %} color-{{ block.settings.color_scheme }}{% endif %}
+    {% if block.settings.inherit_color_scheme == false %}color-scheme-custom{% endif %}
     {% if show_image and block.settings.image_position == 'contain' or show_video and block.settings.video_position == 'contain' %}
       media-block--contain
     {% endif %}
@@ -31,8 +49,12 @@
   style="
     {% render 'border-override', settings: block.settings %}
     {% render 'spacing-style', settings: block.settings %}
+    {% if block.settings.inherit_color_scheme == false %}
+      {% render 'color-scheme-style', settings: block.settings %}
+    {% endif %}
     --image-position: {{ block.settings.image_position }};
     --video-position: {{ block.settings.video_position }};
+    --aspect-ratio: {{ aspect_ratio }};
   "
   {{ block.shopify_attributes }}
 >
@@ -41,15 +63,12 @@
       {% if block.settings.image != blank %}
         {% render 'image',
           image: block.settings.image,
-          class: 'media-block__media border-style',
+          class: image_class,
           unset_image_tag: unset_image_tag
         %}
       {% else %}
-        <div class="placeholder-image media-block__media border-style">
-          <placeholder-image
-            data-block-id="{{ section_id }}-{{ block.id }}"
-            data-type="general"
-          ></placeholder-image>
+        <div class="media-block__media border-style placeholder-svg" style="height: 100%;">
+          {{ 'hero-apparel-1' | placeholder_svg_tag }}
         </div>
       {% endif %}
     {% endcapture %}
@@ -67,56 +86,24 @@
   {%- elsif show_video -%}
     {% render 'video',
       video: block.settings.video,
+      video_class: 'media-block__media media-block__media--video spacing-style size-style border-style',
+      video_type: block.settings.video_url.type,
       video_autoplay: block.settings.video_autoplay,
       video_loop: block.settings.video_loop,
-      video_class: 'media-block__media media-block__media--video border-style',
-      section_id: section_id
+      video_style: video_style,
+      video_ratio: ratio,
+      video_alt: block.settings.alt,
+      video_preview_image: block.settings.banner_image,
+      additional_attributes: block.shopify_attributes,
+      section_id: block.id,
+      section: section
     %}
   {%- else -%}
     <div class="placeholder-image media-block__media border-style">
       <placeholder-image
-        data-block-id="{{ section_id }}-{{ block.id }}"
+        data-block-id="{{ section.id }}-{{ block.id }}"
         data-type="general"
       ></placeholder-image>
     </div>
   {%- endif -%}
-</div>
-
-{% stylesheet %}
-  .media-block {
-    overflow: hidden;
-    position: relative;
-
-    @media screen and (width >= 750px) {
-      min-height: var(--media-height);
-    }
-  }
-
-  .media-block__media {
-    height: var(--media-height-mobile, auto);
-    object-fit: var(--image-position, 'cover');
-    object-position: center center;
-    width: 100%;
-
-    @media screen and (width >= 750px) {
-      height: 100%;
-      position: absolute;
-    }
-  }
-
-  deferred-media[class].media-block__media
-    :is(.deferred-media__poster-button img, .deferred-media__poster-button ~ video) {
-    object-fit: var(--video-position, 'cover');
-  }
-
-  /* This is to support corner radius on video and align the video to the center of the block */
-  .media-block__media--video {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    @media screen and (width < 750px) {
-      --media-height-mobile: auto;
-    }
-  }
-{% endstylesheet %}
+</{{ animation_element }}>

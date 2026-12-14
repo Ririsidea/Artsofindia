@@ -6,22 +6,34 @@
    Accepts:
       settings: {settings || section.settings}
 {%- endcomment -%}
-
-{% assign preset = preset | default: settings.type_preset %}
+{%- liquid
+  assign style_class = style_class | default: settings.style_class
+  assign preset = preset | default: settings.type_preset
+  assign font_size = font_size | default: settings.font_size
+  assign font = font | default: settings.font
+  assign weight = weight | default: settings.weight
+  assign case = case | default: settings.case
+  assign wrap = wrap | default: settings.wrap
+  assign line_height = line_height | default: settings.line_height
+  assign letter_spacing = letter_spacing | default: settings.letter_spacing
+  assign color = color | default: settings.color
+  assign button_link = button_link | default: settings.button_link
+  assign font_style = font_style | default: settings.font_style
+-%}
 
 {%- capture variables -%}
-  {%- if preset != 'rte' and settings.color != "" -%}
-    --color: {{ settings.color }};
+  {%- if preset != 'rte' and color != "" and style_class != 'link' -%}
+    --color: {{ color }};
   {%- endif -%}
   {%- if preset == 'custom' -%}
-    {% liquid
+    {%- liquid
       unless type
         comment
           When choosing to customize the font, picking a specific font size
           determines the type of text block.
         endcomment
-        if settings.font_size != ''
-          assign font_size_value = settings.font_size | split: 'rem' | first | times: 1.0
+        if font_size != ''
+          assign font_size_value = font_size | split: 'rem' | first | times: 1.0
 
           if font_size_value > 4.5
             assign type = 'display'
@@ -32,26 +44,55 @@
           endif
         endif
       endunless
-    %}
-    {%- if settings.font_size != blank -%}
-      --font-size: {{ settings.font_size }};
+    -%}
+    {%- if font_size != blank -%}
+      {%- liquid
+        if font_size_value == blank
+          assign font_size_value = font_size | split: 'rem' | first | times: 1.0
+        endif
+      -%}
+      {%- if font_size_value <= 1.6 -%}
+        --font-size: {{ font_size_value }}rem;
+      {%- else -%}
+        {%- liquid
+          assign font_size_cutoff = 4.8
+          assign fluid_size_floor = 1.6
+          if font_size_value < font_size_cutoff
+            assign fluid_size_min_rem = font_size_value | plus: 1 | times: 0.5
+          else
+            assign fluid_size_min_rem = font_size_value | times: 0.5
+          endif
+          if fluid_size_min_rem < fluid_size_floor
+            assign fluid_size_min_rem = fluid_size_floor
+          endif
+          assign fluid_size = font_size_value
+          assign fluid_size_max_rem = font_size_value
+        -%}
+        --font-size: clamp({{fluid_size_min_rem}}rem, {{fluid_size}}vw, {{fluid_size_max_rem}}rem);
+      {%- endif -%}
     {%- endif -%}
-    {%- if settings.weight != blank -%}
-      --font-weight: {{ settings.weight }};
+    {%- if weight != blank -%}
+      --font-weight: {{ weight }};
     {% else %}
-      --font-weight: {{ settings.font | replace: 'family', 'weight' }};
+      --font-weight: {{ font | replace: 'family', 'weight' }};
     {%- endif -%}
-    --font-family: {{ settings.font }};
-    --text-transform: {{ settings.case }};
-    --text-wrap: {{ settings.wrap }};
-    {% if settings.type_preset == 'custom' and settings.font_size == blank %}
-      --line-height--display: var(--line-height--display-{{ settings.line_height }});
-      --line-height--heading: var(--line-height--heading-{{ settings.line_height }});
-      --line-height--body: var(--line-height--body-{{ settings.line_height }});
+    --font-family: {{ font }};
+    --text-transform: {{ case }};
+    --text-wrap: {{ wrap }};
+    {% if preset == 'custom' and font_size == blank %}
+      --line-height--display: var(--line-height--display-{{ line_height }});
+      --line-height--heading: var(--line-height--heading-{{ line_height }});
+      --line-height--body: var(--line-height--body-{{ line_height }});
+      --line-height: var(--line-height--body-{{ line_height }});
     {% else %}
-      --line-height: var(--line-height--{{ type }}-{{ settings.line_height }});
+      --line-height: var(--line-height--{{ type }}-{{ line_height }});
     {% endif %}
-    --letter-spacing: var(--letter-spacing--{{ type }}-{{ settings.letter_spacing }});
+    --letter-spacing: var(--letter-spacing--{{ type }}-{{ letter_spacing }});
+  {%- endif -%}
+  {%- if button_link == true -%}
+    --text-wrap: {{ wrap }};
+    --text-transform: {{ case }};
+    --font-style: {{ font_style }};
   {%- endif -%}
 {%- endcapture -%}
 {{- variables | strip | strip_newlines -}}

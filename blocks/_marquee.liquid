@@ -1,101 +1,72 @@
+{% liquid
+  assign bl_stts = block.settings
+  assign movement_direction = bl_stts.movement_direction
+  assign gap_between_elements = bl_stts.gap_between_elements
 
+  assign is_rtl = false
+  if settings.enable_rtl_layout
+    assign rtl_locales = "ar,ae,arc,fa,he,ur,ps,sd,dv,yi,ug,ha,ckb,ku,ks,pnb,bcc,bqi,azb,mzn,glk,nqo,kwh" | split: ","
+    if rtl_locales contains request.locale.iso_code
+      assign is_rtl = true
+    endif
+  endif
 
-<script
-  src="{{ 'marquee.js' | asset_url }}"
-  type="module"
-></script>
+  assign movement_direction_effective = movement_direction
+  if is_rtl
+    if movement_direction == 'normal'
+      assign movement_direction_effective = 'reverse'
+    else
+      assign movement_direction_effective = 'normal'
+    endif
+  endif
 
-{% assign gap_between_elements = block.settings.gap_between_elements %}
+  assign marquee_type = bl_stts.marquee_type
+  if marquee_type == 'auto'
+    assign element_scroll = 'div'
+  else
+    assign element_scroll = 'marquee-scroll'
+  endif
+%}
+
+{%- capture attr_scroll -%}
+  data-speed="1" data-direction="{{ movement_direction_effective | replace: 'normal', 'left' | replace: 'reverse', 'right' }}" data-parallax="1.5"
+{%- endcapture -%}
 
 <marquee-component
   class="
+    block w-full overflow-hidden
     spacing-style
     gap-style
-    {% if block.settings.inherit_color_scheme == false %}color-{{ block.settings.color_scheme }}{% endif %}
+    {% if bl_stts.border != 'none' %}border-style{% endif %}
+    {% if bl_stts.inherit_color_scheme == false %}color-scheme-custom{% endif %}
+    {% if bl_stts.positions_type == 'floating' %}position-style{% endif %}
+    {% if bl_stts.rotate != 0 %}rotate{% endif %}
   "
   style="
-    {%- render 'spacing-style', settings: block.settings %};
+    --marquee-direction: {{ movement_direction_effective }};
+    font-style: {{ bl_stts.font_style | default: 'normal' }};
+    {%- render 'spacing-style', settings: bl_stts %};
     {% render 'gap-style', value: gap_between_elements, name: 'marquee-gap' %}
-    --marquee-direction: {{ block.settings.movement_direction }};
-    {%- if block.settings.transparent_background == true -%}background-color: transparent;{%- endif -%}
+    {% if bl_stts.inherit_color_scheme == false %}
+      {% render 'color-scheme-style', settings: bl_stts %}
+    {% endif %}
+    {%- if bl_stts.positions_type == 'floating' -%}{%- render 'position-style', settings: bl_stts -%}{%- endif -%}
+    {%- if bl_stts.transparent_background == true -%}background-color: transparent;{%- endif -%}
+    {%- if bl_stts.rotate != 0 -%}--rotate: {{ bl_stts.rotate | append: 'deg' }};{%- endif -%}
+    {%- if bl_stts.border != 'none' -%}{% render 'border-override', settings: bl_stts %}{%- endif -%}
   "
-  data-speed-factor="20"
-  data-movement-direction="{{ block.settings.movement_direction }}"
+  data-speed-factor="{{ bl_stts.speed }}"
+  data-movement-direction="{{ movement_direction_effective }}"
+  {{ block.shopify_attributes }}
 >
-  <div
-    class="marquee__wrapper"
-    ref="wrapper"
-  >
-    <div
-      class="marquee__content"
-      ref="content"
-    >
-      <div class="marquee__repeated-items">
+  <{{element_scroll }} class="marquee__wrapper flex w-fit whitespace-nowrap" {% if marquee_type == 'scroll' %}{{ attr_scroll }}{% endif %} >
+    <div class="marquee__content flex">
+      <div class="marquee__repeated-items flex-center">
         {% content_for 'blocks' %}
       </div>
     </div>
-  </div>
+  </{{element_scroll }}>
 </marquee-component>
-
-{% stylesheet %}
-  marquee-component {
-    display: block;
-    width: 100%;
-    overflow: hidden;
-    background-color: var(--color-background);
-  }
-
-  .marquee__wrapper {
-    display: flex;
-    gap: var(--marquee-gap);
-    width: fit-content;
-    white-space: nowrap;
-  }
-
-  .marquee__content {
-    min-width: max-content;
-    display: flex;
-    gap: var(--marquee-gap);
-  }
-
-  .marquee__content :is(p, h1, h2, h3, h4, h5, h6) {
-    white-space: nowrap;
-  }
-
-  .marquee__content .marquee__repeated-items * {
-    max-width: none;
-  }
-
-  .marquee__repeated-items {
-    min-width: max-content;
-    display: flex;
-    gap: var(--marquee-gap);
-    align-items: center;
-    justify-content: center;
-  }
-
-  .marquee__repeated-items > * {
-    align-content: center;
-  }
-
-  .hero__content-wrapper.layout-panel-flex--column marquee-component {
-    --margin-inline: var(--full-page-margin-inline-offset);
-    width: -webkit-fill-available;
-    min-height: max-content;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    marquee-component:not([data-disabled]) .marquee__wrapper {
-      animation: marquee-motion var(--marquee-speed) linear infinite var(--marquee-direction);
-    }
-  }
-
-  @keyframes marquee-motion {
-    to {
-      transform: translate3d(calc(-50% - (var(--marquee-gap) / 2)), 0, 0);
-    }
-  }
-{% endstylesheet %}
 
 {% schema %}
 {
@@ -107,6 +78,9 @@
     },
     {
       "type": "icon"
+    },
+    {
+      "type": "logo"
     },
     {
       "type": "_divider"
@@ -130,23 +104,247 @@
       "default": "normal"
     },
     {
+      "type": "range",
+      "id": "gap_between_elements",
+      "label": "t:settings.gap",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "select",
+      "id": "font_style",
+      "label": "t:settings.font_style",
+      "options": [
+        {
+          "value": "normal",
+          "label": "t:options.normal"
+        },
+        {
+          "value": "italic",
+          "label": "t:options.italic"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "header",
+      "content": "t:content.appearance"
+    },
+    {
       "type": "checkbox",
       "id": "inherit_color_scheme",
       "label": "t:settings.inherit_color_scheme",
       "default": true
     },
     {
-      "type": "color_scheme",
-      "id": "color_scheme",
-      "label": "t:settings.color_scheme",
-      "default": "scheme-1",
+      "type": "color",
+      "id": "scheme_background",
+      "label": "t:settings.background",
+      "default": "#FFFFFF",
+      "alpha": true,
       "visible_if": "{{ block.settings.inherit_color_scheme == false }}"
+    },
+    {
+      "type": "color_background",
+      "id": "scheme_background_gradient",
+      "label": "t:settings.background_gradient",
+      "info": "t:info.background_gradient_info",
+      "visible_if": "{{ block.settings.inherit_color_scheme == false }}"
+    },
+    {
+      "type": "color",
+      "id": "scheme_foreground_heading",
+      "label": "t:settings.headings",
+      "default": "#000000",
+      "alpha": true,
+      "visible_if": "{{ block.settings.inherit_color_scheme == false }}"
+    },
+    {
+      "type": "color",
+      "id": "scheme_foreground",
+      "label": "t:settings.text",
+      "default": "#000000",
+      "alpha": true,
+      "visible_if": "{{ block.settings.inherit_color_scheme == false }}"
+    },
+    {
+      "type": "color",
+      "id": "scheme_primary",
+      "label": "t:settings.primary_color",
+      "default": "#000F9F",
+      "alpha": true,
+      "visible_if": "{{ block.settings.inherit_color_scheme == false }}"
+    },
+    {
+      "type": "color",
+      "id": "scheme_primary_hover",
+      "label": "t:settings.primary_hover_color",
+      "default": "#000000",
+      "alpha": true,
+      "visible_if": "{{ block.settings.inherit_color_scheme == false }}"
+    },
+    {
+      "type": "color",
+      "id": "scheme_border",
+      "label": "t:settings.borders",
+      "default": "#E6E6E6",
+      "alpha": true,
+      "visible_if": "{{ block.settings.inherit_color_scheme == false }}"
+    },
+    {
+      "type": "color",
+      "id": "scheme_shadow",
+      "label": "t:settings.shadow_color",
+      "default": "#000000",
+      "alpha": true,
+      "visible_if": "{{ block.settings.inherit_color_scheme == false }}"
+    },
+    {
+      "type": "select",
+      "id": "border",
+      "label": "t:settings.borders",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:options.none"
+        },
+        {
+          "value": "solid",
+          "label": "t:options.solid"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "range",
+      "id": "border_width",
+      "min": 0,
+      "max": 10,
+      "step": 0.5,
+      "unit": "px",
+      "label": "t:settings.border_width",
+      "default": 1,
+      "visible_if": "{{ block.settings.border != 'none' }}"
+    },
+    {
+      "type": "range",
+      "id": "border_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "t:settings.border_opacity",
+      "default": 0,
+      "visible_if": "{{ block.settings.border != 'none' }}"
     },
     {
       "type": "checkbox",
       "id": "transparent_background",
       "label": "t:settings.transparent_background",
       "default": true
+    },
+    {
+      "type": "select",
+      "id": "positions_type",
+      "label": "t:settings.positions_type",
+      "options": [
+        {
+          "value": "default",
+          "label": "t:options.default"
+        },
+        {
+          "value": "floating",
+          "label": "t:options.floating"
+        }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "range",
+      "id": "position-horizontal",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "t:settings.horizontal_position",
+      "default": 50,
+      "visible_if": "{{ block.settings.positions_type == 'floating' }}"
+    },
+    {
+      "type": "range",
+      "id": "position-vertical",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "t:settings.vertical_position",
+      "default": 0,
+      "visible_if": "{{ block.settings.positions_type == 'floating' }}"
+    },
+    {
+      "type": "range",
+      "id": "position-horizontal-mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "t:settings.mobile_horizontal_position",
+      "default": 50,
+      "visible_if": "{{ block.settings.positions_type == 'floating' }}"
+    },
+    {
+      "type": "range",
+      "id": "position-vertical-mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "t:settings.mobile_vertical_position",
+      "default": 0,
+      "visible_if": "{{ block.settings.positions_type == 'floating' }}"
+    },
+    {
+      "type": "range",
+      "id": "rotate",
+      "label": "Rotate",
+      "min": -30,
+      "max": 30,
+      "step": 1,
+      "unit": "deg",
+      "default": 0,
+      "visible_if": "{{ block.settings.positions_type == 'floating' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.animations"
+    },
+    {
+      "type": "select",
+      "id": "marquee_type",
+      "label": "t:settings.type",
+      "options": [
+        {
+          "value": "auto",
+          "label": "t:options.auto"
+        },
+        {
+          "value": "scroll",
+          "label": "t:options.scroll"
+        }
+      ],
+      "default": "scroll"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "min": 5,
+      "max": 50,
+      "step": 1,
+      "label": "t:settings.speed",
+      "default": 20
     },
     {
       "type": "header",
@@ -166,16 +364,6 @@
       "type": "range",
       "id": "padding-block-end",
       "label": "t:settings.bottom",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "default": 24
-    },
-    {
-      "type": "range",
-      "id": "gap_between_elements",
-      "label": "t:settings.gap",
       "min": 0,
       "max": 100,
       "step": 1,

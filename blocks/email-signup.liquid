@@ -1,277 +1,450 @@
 
+{% if block.settings.show_subscription or block.settings.auto_responsive %}
+  {{ 'container-block.css' | asset_url | stylesheet_tag }}
+{% endif %}
 
-<div
-  class="email-signup-block size-style spacing-style"
-  style="{% render 'size-style', settings: block.settings %}{% render 'spacing-style', settings: block.settings %}"
+{%- liquid
+  assign container_class = ''
+  if block.settings.show_subscription or block.settings.auto_responsive
+    assign container_class = block.settings.container_max_width | default: 'container-max-500'
+  endif
+-%}
+
+{% capture agree_condition %}
+  {%- if block.settings.agree_condition and block.settings.agree_condition_text != blank -%}
+    {% assign alignment = block.settings.input_alignment | prepend: 'justify-' %}
+    <div class="spacing-style newsletter-form__checkbox"
+      style="--padding-block-start: {{ block.settings.condition-padding-block-start }}px; --padding-block-end:{{- block.settings.condition-padding-block-end -}}px;--padding-inline-start: 0px;--padding-inline-end: 0px;"
+    >
+      {% assign checkbox_id = block.id | prepend: 'agree_condition-' %}
+      {% render 'checkbox', label: block.settings.agree_condition_text, id: checkbox_id, name: checkbox_id, required: true, alignment: alignment %}
+    </div>
+  {%- endif -%}
+{% endcapture %}
+
+{% capture input_description %}
+  {%- if block.settings.show_input_description and block.settings.input_description != blank -%}
+    <div
+      class="spacing-style newsletter-form__description left"
+      style="--text-align: left;--padding-block-start: {{ block.settings.description-padding-block-start }}px; --padding-block-end:{{- block.settings.description-padding-block-end -}}px;"
+    >
+      {% render 'text', fallback_text: block.settings.input_description, block: block %}
+    </div>
+  {%- endif -%}
+{% endcapture %}
+
+{%- liquid
+  if block.settings.input_type_preset == 'custom'
+    assign input_type_preset_class = 'custom-typography'
+    if block.settings.input_font_size != blank
+      assign input_type_preset_class = input_type_preset_class | append: ' custom-font-size'
+    endif
+  else
+    assign input_type_preset_class = block.settings.input_type_preset
+  endif
+
+  assign input_font_weight = block.settings.input_font_weight
+  if input_font_weight == 'default'
+    assign input_font_weight = blank
+  endif
+-%}
+
+{%- capture input_typography_style -%}
+  {%- if block.settings.input_type_preset == 'custom' -%}
+    {%- render 'typography-style',
+      settings: block.settings,
+      preset: 'custom',
+      font: block.settings.input_font,
+      font_size: block.settings.input_font_size,
+      weight: input_font_weight,
+      line_height: block.settings.input_line_height,
+      letter_spacing: block.settings.input_letter_spacing
+    -%}
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- capture submit_class -%}
+email-signup__button--size-{{ block.settings.submit_width }}
+{% if block.settings.button_type_preset == 'custom' %}
+  custom-typography custom-font-size
+{% else %}
+  {{ block.settings.button_type_preset }}
+{% endif %}
+{% if block.settings.button_style == 'outline' %} button--outline{% endif %}
+{% if block.settings.show_icon_button %} button--icon button--icon-{{ block.settings.icon_position | default: 'left' }}{% endif %}
+{% if block.settings.show_icon_button and block.settings.button_style_2 %} button--style-2{% endif %}
+{% if block.settings.style_class != 'button-custom' %} {{ block.settings.style_class }}{% else %}{% if block.settings.hide_submit_border %} bor-none{% endif %} {% endif %} {{ block.settings.style_class }}--{{ block.id }}{% if block.settings.inherit_color_scheme == false %} color-{{ block.settings.color_scheme }}{% endif %}
+  {% if block.settings.custom_button_padding %} email-signup__button-custom-padding {% endif %}
+  {% if block.settings.custom_integrated_button_padding %} email-signup__button-custom-padding {% endif %}
+{%- endcapture -%}
+
+{%- capture submit_button_class -%}
+size-style email-signup__button{% if block.settings.integrated_button %} email-signup__button--integrated {% if block.settings.custom_integrated_button_size %} custom-integrated-button-size {% endif %}{% endif %} email-signup__button--{{ block.settings.display_type }} {{ submit_class }}{% if block.settings.display_type == 'icon' and block.settings.background_button == false %} email-signup__button--icon-fill{% endif %}{% if block.settings.display_type == 'icon' %} submit-icon-size{% endif %}
+{%- endcapture -%}
+
+{%- capture submit_button_style -%}
+  {% if block.settings.display_type == 'icon' %}
+    --icon-size-desktop: {{ block.settings.icon_size_desktop }}px;
+    --icon-size-mobile: {{ block.settings.icon_size_mobile }}px;
+  {% endif %}
+
+  {%- if block.settings.integrated_button -%}
+    --size-style-width: fit-content;
+    --size-style-width-tablet: fit-content;
+    {% if block.settings.custom_integrated_button_size %}
+      --size-style-width-desktop: {{ block.settings.integrated_button_width }}px;
+    {% endif %}
+    {% if block.settings.custom_integrated_button_padding %}
+      {% if block.settings.integrated_button_padding_top != blank %}
+        --integrated-button-padding-top: {{ block.settings.integrated_button_padding_top }}px;
+      {% endif %}
+      {% if block.settings.integrated_button_padding_bottom != blank %}
+        --integrated-button-padding-bottom: {{ block.settings.integrated_button_padding_bottom }}px;
+      {% endif %}
+      {% if block.settings.integrated_button_padding_left != blank %}
+        --integrated-button-padding-left: {{ block.settings.integrated_button_padding_left }}px;
+      {% endif %}
+      {% if block.settings.integrated_button_padding_right != blank %}
+        --integrated-button-padding-right: {{ block.settings.integrated_button_padding_right }}px;
+      {% endif %}
+    {% endif %}
+  {%- else -%}
+    {%- if block.settings.submit_width == 'custom' -%}
+      --size-style-width: {{- block.settings.submit_custom_width }}%;
+      --size-style-width-tablet: {{- block.settings.submit_custom_width }}%;
+    {%- elsif block.settings.submit_width == 'custom_px' -%}
+      --size-style-width: {{ block.settings.submit_custom_width_px }}px;
+      --size-style-width-tablet: {{ block.settings.submit_custom_width_px }}px;
+      flex-shrink: 0;
+    {%- else -%}
+      --size-style-width: {{ block.settings.submit_width }};
+      --size-style-width-tablet: {{ block.settings.submit_width }};
+    {%- endif -%}
+
+    {% if block.settings.submit_width_mobile == 'custom' %}
+      --size-style-width-mobile: {{- block.settings.submit_custom_width_mobile }}%;
+      --size-style-width-mobile-min: {{- block.settings.submit_custom_width_mobile }}%;
+    {%- elsif block.settings.submit_width_mobile == 'fit-content' -%}
+      --size-style-width-mobile: {{ block.settings.submit_width_mobile }};
+      --size-style-width-mobile-min: {{ block.settings.submit_width_mobile }};
+    {%- endif -%}
+  {%- endif -%}
+
+  {% render 'button-style', settings: block.settings %}
+  {% if block.settings.show_icon_button and block.settings.icon_button_size %}
+    --icon-button-size: {{ block.settings.icon_button_size }}px;
+  {% endif %}
+  {% if block.settings.show_icon_button and block.settings.icon_button_offset %}
+    --icon-button-offset: {{ block.settings.icon_button_offset }}px;
+  {% endif %}
+  {% if block.settings.buttons_padding_vertical != blank %}
+    --button-padding-vertical: {{ block.settings.buttons_padding_vertical | divided_by: 10.0 }}rem;
+  {% endif %}
+  {% if block.settings.buttons_padding_horizontal != blank %}
+    --button-padding-horizontal: {{ block.settings.buttons_padding_horizontal | divided_by: 10.0 }}rem;
+  {% endif %}
+
+  {% if block.settings.button_custom_color != blank %}
+    --button-color: {{ block.settings.button_custom_color }};
+    --color-primary-button-text: {{ block.settings.button_custom_color }};
+  {% endif %}
+  {% if block.settings.button_custom_background != blank %}
+    --button-background-color: {{ block.settings.button_custom_background }};
+    --color-primary-button-background: {{ block.settings.button_custom_background }};
+  {% endif %}
+  {% if block.settings.button_custom_border != blank %}
+    --button-border-color: {{ block.settings.button_custom_border }};
+    --color-primary-button-border: {{ block.settings.button_custom_border }};
+  {% endif %}
+  {% if block.settings.button_custom_hover_background != blank %}
+    --color-primary-button-hover-background: {{ block.settings.button_custom_hover_background }};
+    --style-2-badge-bg: {{ block.settings.button_custom_hover_background }};
+  {% endif %}
+  {% if block.settings.button_custom_hover_color != blank %}
+    --color-primary-button-hover-text: {{ block.settings.button_custom_hover_color }};
+    --style-2-badge-color: {{ block.settings.button_custom_hover_color }};
+  {% endif %}
+
+  {% if block.settings.button_type_preset == 'custom' and block.settings.button_style != 'custom' %}
+    {%- liquid
+      assign submit_font_weight = block.settings.font_weight
+      if submit_font_weight == 'default'
+        assign submit_font_weight = blank
+      endif
+    -%}
+    {% render 'typography-style',
+      settings: block.settings,
+      preset: 'custom',
+      weight: submit_font_weight
+    %}
+  {% endif %}
+  {% if block.settings.custom_button_padding %}
+    --submit-padding-vertical: {{ block.settings.vertical_padding }}px;
+    --submit-padding-horizontal: {{ block.settings.horizontal_padding }}px;
+  {% endif %}
+{%- endcapture -%}
+
+{%- capture submit_button_content -%}
+  {%- liquid
+    assign current_button_label = block.settings.label
+    if block.settings.show_subscription and block.settings.subscription_button_label != blank
+      assign current_button_label = block.settings.subscription_button_label
+    endif
+  -%}
+  {% if block.settings.display_type == 'text' %}
+    {%- capture icon_button_content -%}
+      {%- if block.settings.show_icon_button -%}
+        <span class="icon-button">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+            focusable="false"
+            class="icon"
+            fill="none"
+            viewBox="0 0 24 24"
+          >
+            {% render 'icon', icon: block.settings.icon %}
+          </svg>
+        </span>
+      {%- endif -%}
+    {%- endcapture -%}
+
+    {%- if block.settings.show_icon_button and block.settings.icon_position == 'left' -%}
+      {{ icon_button_content }}
+    {%- endif -%}
+
+    {%- if block.settings.style_class == 'button' or block.settings.style_class == blank -%}
+      <span class="button-overflow relative overflow-hidden" data-button-text="{{ current_button_label }}">
+        <span class="button-text-main inline-block relative z-1">{{ current_button_label }}</span>
+      </span>
+    {%- else -%}
+      <span class="text">{{ current_button_label }}</span>
+    {%- endif -%}
+
+    {%- if block.settings.show_icon_button and block.settings.icon_position != 'left' -%}
+      {{ icon_button_content }}
+    {%- endif -%}
+  {% else %}
+    {%- if block.settings.icon_type == 'chevron' -%}
+      {{- 'icon-caret.svg' | inline_asset_content -}}
+    {%- elsif block.settings.icon_type == 'arrow' -%}
+      {{- 'icon-arrow.svg' | inline_asset_content -}}
+    {%- else -%}
+      {{- 'icon-fly.svg' | inline_asset_content -}}
+    {%- endif -%}
+  {% endif %}
+{%- endcapture -%}
+
+<email-signup
+  class="email-signup-block size-style spacing-style{% if block.settings.inherit_color_scheme == false %} color-scheme-custom{% endif %}{% if block.settings.custom_input_height %} custom-input-height{% endif %}{% if block.settings.custom_input_height and block.settings.input_height_all_devices %} input-height-fixed{% endif %}{% if container_class != blank %} {{ container_class }}{% endif %}"
+  style="
+    {% render 'size-style', settings: block.settings %}{% render 'spacing-style', settings: block.settings %}--gap: {{ block.settings.gap }}px;
+    {% if block.settings.inherit_color_scheme == false %}
+      {% render 'color-scheme-style', settings: block.settings %}
+    {% endif %}
+    --input-height: {{ block.settings.input_height }}px;
+  "
   {{ block.shopify_attributes }}
 >
-  {%- form 'customer', class: 'email-signup__form spacing-style' %}
-    <div
-      class="email-signup__input-group {% if block.settings.inherit_color_scheme == false %}color-{{ block.settings.color_scheme }}{% endif %}"
-      style="--border-width: {{ block.settings.border_width }}px; --border-radius: {{ block.settings.border_radius }}px;"
-    >
-      <label
-        for="EmailInput-{{ block.id }}"
-        class="visually-hidden"
-      >
-        {{ 'blocks.email_signup.label' | t }}
-      </label>
-      <input
-        id="EmailInput-{{ block.id }}"
-        class="email-signup__input email-signup__input--{{ block.settings.border_style }} {{ block.settings.input_type_preset }} {{ block.settings.border_variation }}"
-        type="email"
-        name="contact[email]"
-        autocorrect="off"
-        autocapitalize="off"
-        autocomplete="email"
-        placeholder="{{ 'blocks.email_signup.placeholder' | t }}"
-        required
-        {% if form.errors %}
-          autofocus
-          aria-invalid="true"
-          aria-describedby="Email-signup__message-error-{{ block.id }}"
-        {% elsif form.posted_successfully? %}
-          aria-describedby="Email-signup__message-success-{{ block.id }}"
-        {% endif %}
-      >
+  {%- if block.settings.show_subscription -%}
+    <div class="subscription-form email-signup__input-groups
+      {% if block.settings.auto_responsive %} email-signup__auto-responsive {% endif %}
+      {% if block.settings.button_on_new_line and block.settings.integrated_button == false %} email-signup__input-groups--stacked{% endif %}
+      {% if block.settings.show_subscription %} flex flex-row{% endif %}
+      no-js-hidden" style="--lg-gap: 50px;
+    ">
+      {% if block.settings.subscription_text != blank %}
+        {%- liquid
+          assign subscription_type_preset = block.settings.subscription_type_preset | default: 'rte'
+          assign subscription_font_weight = block.settings.subscription_font_weight
+          if subscription_font_weight == 'default'
+            assign subscription_font_weight = blank
+          endif
+
+          assign subscription_text_classes = 'subscription-text email-signup__input ' | append: block.settings.input_alignment
+          if subscription_type_preset == 'custom'
+            assign subscription_text_classes = subscription_text_classes | append: ' custom-typography'
+            if block.settings.subscription_font_size != blank
+              assign subscription_text_classes = subscription_text_classes | append: ' custom-font-size'
+            endif
+          elsif subscription_type_preset != blank
+            assign subscription_text_classes = subscription_text_classes | append: ' ' | append: subscription_type_preset
+          endif
+          if subscription_type_preset == 'rte' or subscription_type_preset == 'paragraph'
+            assign subscription_text_classes = subscription_text_classes | append: ' rte'
+          endif
+          if subscription_type_preset != 'rte' and block.settings.subscription_color != blank
+            assign subscription_text_classes = subscription_text_classes | append: ' custom-color'
+          endif
+        -%}
+        <div
+          class="{{ subscription_text_classes }}"
+          style="
+            {% render 'typography-style',
+              settings: block.settings,
+              preset: subscription_type_preset,
+              font: block.settings.subscription_font,
+              font_size: block.settings.subscription_font_size,
+              weight: subscription_font_weight,
+              line_height: block.settings.subscription_line_height,
+              letter_spacing: block.settings.subscription_letter_spacing,
+              case: block.settings.subscription_case,
+              wrap: block.settings.subscription_wrap,
+              color: block.settings.subscription_color
+            %}
+          "
+        >
+          {{ block.settings.subscription_text }}
+        </div>
+      {% endif %}
       <button
-        class="email-signup__button {% if block.settings.integrated_button or block.settings.border_style == 'underline' %}email-signup__button--integrated{% endif %} email-signup__button--{{ block.settings.display_type }} {{ block.settings.button_type_preset }} {{ block.settings.style_class }} {{ block.settings.style_class }}--{{ block.id }} {% if block.settings.inherit_color_scheme == false %}color-{{ block.settings.color_scheme }}{% endif %}"
+        type="submit"
+        class="{% if block.settings.open_newsletter_popup %} open-newsletter-popup-button{% else %} promo-btn{% endif %} {{ submit_button_class }}"
         {% if block.settings.display_type != 'text' %}
-          aria-label="{{ 'actions.sign_up' | t }}"
+          aria-label="{{ 'content.button_label' | t }}"
         {% endif %}
+        style="{{ submit_button_style }}"
       >
-        {% if block.settings.display_type == 'text' %}
-          {{ block.settings.label }}
-        {% else %}
-          <svg
-            viewBox="0 0 20 20"
-            xmlns="http://www.w3.org/2000/svg"
-            focusable="false"
-            aria-hidden="true"
-            class="email-signup__button-icon"
-          >
-            {% render 'icon', icon: 'arrow' %}
-          </svg>
-        {% endif %}
+        {{ submit_button_content }}
       </button>
     </div>
+  {%- endif -%}
 
-    {%- if form.errors -%}
+  {%- if block.settings.open_newsletter_popup == false -%}
+    {% assign form_id = block.id | prepend: 'EmailSignup-' %}
+
+    {%- form 'customer', id: form_id, class: 'email-signup__form' %}
       <div
-        id="Email-signup__message-error-{{ block.id }}"
-        class="email-signup__message email-signup__message--error"
-        tabindex="-1"
+        class="email-signup__input-groups
+          {% if block.settings.show_subscription %} flex flex-row{% endif %}
+          {% if block.settings.auto_responsive %} email-signup__auto-responsive{% endif %}
+          {% if block.settings.button_on_new_line and block.settings.integrated_button == false %} email-signup__input-groups--stacked{% endif %}
+          {% if block.settings.border != 'none' %}border-style{% endif %}
+          spacing-style
+        "
+        style="
+          {% if block.settings.border != 'none' %}
+            --padding-block-start: {{ block.settings.field-padding-block-start | default: 0 }}px;
+            --padding-block-end:{{- block.settings.field-padding-block-end | default: 0 -}}px;
+            --padding-inline-start:{{ block.settings.field-padding-inline-start | default: 0 }}px;
+            --padding-inline-end:{{- block.settings.field-padding-inline-end | default: 0 -}}px;
+          {% endif %}
+          --input-border-width: {{ block.settings.input_border_width }}px;
+          --input-border-radius: {{ block.settings.input_border_radius }}px;
+          {% if block.settings.integrated_button %}
+            --padding-vertical: 1.6rem;
+            --padding-horizontal: 1.2rem;
+          {% endif %}
+          {% render 'border-override', settings: block.settings %}
+
+          {%- if block.settings.submit_width == 'custom' -%}
+            --size-style-width: {{- block.settings.submit_custom_width }}%;
+          {%- elsif block.settings.submit_width == 'custom_px' -%}
+            --size-style-width: {{ block.settings.submit_custom_width_px }}px;
+          {%- else -%}
+            --size-style-width: {{ block.settings.submit_width }};
+          {%- endif -%}
+        "
       >
-        <svg
-          viewBox="0 0 20 20"
-          xmlns="http://www.w3.org/2000/svg"
-          focusable="false"
-          aria-hidden="true"
-          class="icon-error"
+        <div class="email-signup__input-group" style="--focus-border-color: {{ block.settings.focus_border_color }};{% if block.settings.submit_width == 'custom_px' %} flex: 1; min-width: 0;{% endif %}">
+          <label
+            for="EmailInput-{{ block.id }}"
+            class="visually-hidden"
+          >
+            {% if block.settings.input_label != blank -%}
+              {{- block.settings.input_label -}}
+            {%- else -%}
+              {{- 'content.label' | t -}}
+            {%- endif %}
+          </label>
+          <input
+            id="EmailInput-{{ block.id }}"
+            class="email-signup__input email-signup__input--{{ block.settings.border_style }} {{ block.settings.input_alignment }} {{ input_type_preset_class }}{% if block.settings.input_focus_effect != 'none' %} has-focus-border input-{{ block.settings.input_focus_effect }}{% endif %}"
+            type="email"
+            name="contact[email]"
+            autocorrect="off"
+            autocapitalize="off"
+            autocomplete="email"
+            placeholder="{% if block.settings.input_label != blank %}{{ block.settings.input_label }}{% else %}{{ 'content.label' | t }}{% endif %}"
+            required
+            style="{{ input_typography_style }}{% if block.settings.input_box_shadow != blank %} box-shadow: {{ block.settings.input_box_shadow }};{% endif %}"
+            {% if form.errors %}
+              autofocus
+              aria-invalid="true"
+              aria-describedby="Email-signup__message-error-{{ block.id }}"
+            {% elsif form.posted_successfully? %}
+              aria-describedby="Email-signup__message-success-{{ block.id }}"
+            {% endif %}
+          >
+          {% if block.settings.input_focus_effect != 'none' %}
+            <span class="focus-border">
+              <i></i>
+            </span>
+          {% endif %}
+        </div>
+
+        <button
+          id="EmailSignup-submit-{{ block.id }}"
+          type="submit"
+          class="{{ submit_button_class }}"
+          {% if block.settings.display_type != 'text' %}
+            aria-label="{{ 'content.button_label' | t }}"
+          {% endif %}
+          style="{{ submit_button_style }}"
         >
-          {%- render 'icon', icon: 'error'  -%}
-        </svg>
-        {{- form.errors.translated_fields.email | capitalize }}
-        {{ form.errors.messages.email -}}
+          {{ submit_button_content }}
+        </button>
       </div>
-    {%- endif -%}
+      {%- if block.settings.display_type == 'text' and block.settings.integrated_button == false -%}
+        {{ agree_condition }}
+        {{ input_description }}
+      {%- endif -%}
 
-    {%- if form.posted_successfully? -%}
-      <div
-        id="Email-signup__message-success-{{ block.id }}"
-        class="email-signup__message email-signup__message--success"
-        tabindex="-1"
-      >
-        <span class="svg-wrapper icon-success">
-          {{ 'icon-checkmark.svg' | inline_asset_content }}
-        </span>
-        <p class="email-signup__message-text">{{ 'blocks.email_signup.success' | t }}</p>
-      </div>
-    {%- endif -%}
-  {% endform %}
-</div>
+      {%- if block.settings.display_type != 'text' or block.settings.integrated_button -%}
+        {{ agree_condition }}
+        {{ input_description }}
+      {%- endif -%}
 
-{% stylesheet %}
-  .email-signup-block {
-    @media screen and (width < 750px) {
-      width: 100%;
-    }
-  }
+      {%- if form.errors -%}
+        <div
+          id="Email-signup__message-error-{{ block.id }}"
+          class="email-signup__message email-signup__message--error"
+          tabindex="-1"
+        >
+          <div class="alertBox alertBox--error">
+            <svg
+              class="svg-wrapper icon-error"
+              viewBox="0 0 20 20"
+              xmlns="http://www.w3.org/2000/svg"
+              focusable="false"
+              aria-hidden="true"
+            >
+              {%- render 'icon', icon: 'error'  -%}
+            </svg>
+            {{- form.errors.translated_fields.email | capitalize }}
+            {{ form.errors.messages.email -}}
+          </div>
+        </div>
+      {%- endif -%}
 
-  .email-signup__form {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .email-signup__input-group {
-    position: relative;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    background-color: transparent;
-  }
-
-  .email-signup__input-group:not(:has(.email-signup__button--integrated)) {
-    gap: var(--gap-xs);
-  }
-
-  .email-signup__input-group:not(:has(.email-signup__button--arrow)) {
-    @media screen and (width < 750px) {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .email-signup__input {
-    width: 100%;
-    border-width: var(--border-width);
-    border-radius: var(--border-radius);
-    border-style: solid;
-    border-color: var(--color-input-border);
-  }
-
-  .email-signup__button {
-    white-space: nowrap;
-    padding: 0;
-
-    @media screen and (width < 750px) {
-      width: 100%;
-    }
-  }
-
-  .email-signup__input,
-  .email-signup__button--text {
-    padding: var(--padding-lg) var(--padding-3xl);
-  }
-
-  .email-signup__input-group .email-signup__input--underline {
-    --box-shadow-color: var(--color-input-border);
-    --box-shadow-multiplier: 1;
-    color: var(--color-input-text);
-    background-color: transparent;
-    padding: 12px 0;
-    border: none;
-    border-radius: 0;
-    box-shadow: 0px calc(var(--border-width) * var(--box-shadow-multiplier)) 0px var(--box-shadow-color);
-    transition: box-shadow var(--animation-values);
-
-    &:focus-visible {
-      --box-shadow-multiplier: 1.75;
-      --box-shadow-color: var(--color-input-text);
-      outline: none;
-    }
-  }
-
-  .email-signup__input::placeholder {
-    color: rgb(from var(--color-input-text) r g b / 70%);
-  }
-
-  .email-signup__input-group .email-signup__input--none {
-    color: var(--color-input-text);
-    background-color: var(--color-input-background);
-    border: none;
-  }
-
-  .email-signup__input:has(+ .email-signup__button--arrow),
-  .email-signup__input:has(+ .email-signup__button--integrated) {
-    @media screen and (width < 750px) {
-      text-align: left;
-    }
-  }
-
-  .email-signup__button--arrow {
-    aspect-ratio: 1;
-    padding-inline: var(--padding-xs);
-
-    &:not(.email-signup__button--integrated) {
-      width: auto;
-    }
-  }
-
-  .email-signup__button--integrated {
-    --button-offset: var(--margin-xs);
-    position: absolute;
-    height: calc(100% - (var(--button-offset) * 2) - (var(--border-width) * 2));
-    right: calc(var(--button-offset) + var(--border-width));
-    top: calc(var(--button-offset) + var(--border-width));
-
-    @media screen and (width < 750px) {
-      width: fit-content;
-    }
-
-    &.email-signup__button--text {
-      padding: 0 var(--padding-3xl);
-    }
-
-    &.email-signup__button--text.button-unstyled {
-      padding: 0 var(--padding-xl);
-    }
-
-    &.button-unstyled {
-      border-radius: var(--border-radius);
-    }
-
-    > .email-signup__button-icon {
-      padding: 0;
-    }
-  }
-
-  .email-signup__input--underline + .email-signup__button--integrated {
-    right: 0;
-    --button-offset: calc(10% - var(--border-width));
-
-    &.email-signup__button--text.button-unstyled {
-      padding: 0;
-    }
-
-    &.button-unstyled {
-      border-radius: 0;
-    }
-  }
-
-  .email-signup__button:not(.button-unstyled) {
-    background-color: var(--button-background-color);
-    color: var(--button-color);
-    font-weight: var(--button-font-weight-primary);
-    text-transform: var(--button-text-case-primary);
-  }
-
-  .email-signup__button.button-secondary {
-    font-weight: var(--button-font-weight-secondary);
-    text-transform: var(--button-text-case-secondary);
-  }
-
-  .email-signup__button.button-unstyled {
-    background-color: transparent;
-    color: var(--color-input-text);
-  }
-
-  .email-signup__button.button-unstyled:hover {
-    color: rgb(from var(--color-input-text) r g b / 70%);
-    cursor: pointer;
-  }
-
-  .email-signup__button-icon {
-    fill: currentcolor;
-    padding: 5px;
-
-    @media screen and (width < 750px) {
-      padding: 0;
-      align-self: center;
-      justify-self: center;
-      width: var(--icon-size-lg);
-      height: var(--icon-size-lg);
-    }
-  }
-
-  .email-signup__message {
-    display: flex;
-    align-items: center;
-    gap: var(--gap-xs);
-  }
-
-  .email-signup__message-text {
-    margin: 0;
-  }
-{% endstylesheet %}
+      {%- if form.posted_successfully? -%}
+        <div
+          id="Email-signup__message-success-{{ block.id }}"
+          class="email-signup__message email-signup__message--success"
+          tabindex="-1"
+          style="--mt: 1rem"
+        >
+          <div class="alertBox alertBox--success">
+            <span class="svg-wrapper icon-success">
+              {{ 'icon-checkmark.svg' | inline_asset_content }}
+            </span>
+            <p class="email-signup__message-text m-0">{{ 'content.success' | t }}</p>
+          </div>
+        </div>
+      {%- endif -%}
+    {% endform %}
+  {%- endif -%}
+</email-signup>
 
 {% schema %}
 {
@@ -280,13 +453,971 @@
   "settings": [
     {
       "type": "paragraph",
-      "content": "t:content.email_signups_create_customer_profiles"
+      "content": "t:content.email_signup_create_customer_profiles"
+    },
+    {
+      "type": "header",
+      "content": "Subscription form"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_subscription",
+      "label": "t:settings.show_subscription_form_on_promotion_click",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "open_newsletter_popup",
+      "label": "Open newsletter popup",
+      "default": false,
+      "visible_if": "{{ block.settings.show_subscription }}"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "subscription_text",
+      "label": "t:settings.text",
+      "default": "Sign up to be the first to know when the event is live!",
+      "visible_if": "{{ block.settings.show_subscription }}"
+    },
+    {
+      "type": "select",
+      "id": "subscription_type_preset",
+      "label": "t:settings.preset",
+      "options": [
+        {
+          "value": "rte",
+          "label": "t:options.default"
+        },
+        {
+          "value": "paragraph",
+          "label": "t:options.paragraph"
+        },
+        {
+          "value": "h1",
+          "label": "t:options.h1"
+        },
+        {
+          "value": "h2",
+          "label": "t:options.h2"
+        },
+        {
+          "value": "h3",
+          "label": "t:options.h3"
+        },
+        {
+          "value": "h4",
+          "label": "t:options.h4"
+        },
+        {
+          "value": "h5",
+          "label": "t:options.h5"
+        },
+        {
+          "value": "h6",
+          "label": "t:options.h6"
+        },
+        {
+          "value": "custom",
+          "label": "t:options.custom"
+        }
+      ],
+      "default": "rte",
+      "info": "t:info.edit_presets_in_theme_settings",
+      "visible_if": "{{ block.settings.show_subscription }}"
+    },
+    {
+      "type": "select",
+      "id": "subscription_font",
+      "label": "t:settings.font",
+      "options": [
+        {
+          "value": "var(--font-body--family)",
+          "label": "t:options.body"
+        },
+        {
+          "value": "var(--font-subheading--family)",
+          "label": "t:options.subheading"
+        },
+        {
+          "value": "var(--font-heading--family)",
+          "label": "t:options.heading"
+        }
+      ],
+      "default": "var(--font-body--family)",
+      "visible_if": "{{ block.settings.show_subscription and block.settings.subscription_type_preset == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "subscription_font_size",
+      "label": "t:settings.size",
+      "options": [
+        {
+          "value": "",
+          "label": "t:options.default"
+        },
+        {
+          "value": "1.0rem",
+          "label": "10px"
+        },
+        {
+          "value": "1.2rem",
+          "label": "12px"
+        },
+        {
+          "value": "1.4rem",
+          "label": "14px"
+        },
+        {
+          "value": "1.6rem",
+          "label": "16px"
+        },
+        {
+          "value": "1.8rem",
+          "label": "18px"
+        },
+        {
+          "value": "2.0rem",
+          "label": "20px"
+        },
+        {
+          "value": "2.2rem",
+          "label": "22px"
+        },
+        {
+          "value": "2.4rem",
+          "label": "24px"
+        },
+        {
+          "value": "2.6rem",
+          "label": "26px"
+        },
+        {
+          "value": "2.8rem",
+          "label": "28px"
+        },
+        {
+          "value": "3.0rem",
+          "label": "30px"
+        },
+        {
+          "value": "3.2rem",
+          "label": "32px"
+        },
+        {
+          "value": "3.4rem",
+          "label": "34px"
+        },
+        {
+          "value": "3.6rem",
+          "label": "36px"
+        },
+        {
+          "value": "4.0rem",
+          "label": "40px"
+        },
+        {
+          "value": "5.0rem",
+          "label": "50px"
+        },
+        {
+          "value": "6.0rem",
+          "label": "60px"
+        },
+        {
+          "value": "7.0rem",
+          "label": "70px"
+        },
+        {
+          "value": "8.0rem",
+          "label": "80px"
+        },
+        {
+          "value": "9.0rem",
+          "label": "90px"
+        },
+        {
+          "value": "10.0rem",
+          "label": "100px"
+        },
+        {
+          "value": "12.0rem",
+          "label": "120px"
+        }
+      ],
+      "default": "1.6rem",
+      "visible_if": "{{ block.settings.show_subscription and block.settings.subscription_type_preset == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "subscription_font_weight",
+      "label": "t:settings.weight",
+      "options": [
+        {
+          "value": "default",
+          "label": "t:options.default"
+        },
+        {
+          "value": "400",
+          "label": "t:options.regular"
+        },
+        {
+          "value": "600",
+          "label": "t:options.semibold"
+        },
+        {
+          "value": "700",
+          "label": "t:options.bold"
+        }
+      ],
+      "default": "default",
+      "visible_if": "{{ block.settings.show_subscription and block.settings.subscription_type_preset == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "subscription_line_height",
+      "label": "t:settings.line_height",
+      "options": [
+        {
+          "value": "tight",
+          "label": "t:options.tight"
+        },
+        {
+          "value": "normal",
+          "label": "t:options.normal"
+        },
+        {
+          "value": "loose",
+          "label": "t:options.loose"
+        }
+      ],
+      "default": "normal",
+      "visible_if": "{{ block.settings.show_subscription and block.settings.subscription_type_preset == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "subscription_letter_spacing",
+      "label": "t:settings.letter_spacing",
+      "options": [
+        {
+          "value": "tight",
+          "label": "t:options.tight"
+        },
+        {
+          "value": "normal",
+          "label": "t:options.normal"
+        },
+        {
+          "value": "loose",
+          "label": "t:options.loose"
+        }
+      ],
+      "default": "normal",
+      "visible_if": "{{ block.settings.show_subscription and block.settings.subscription_type_preset == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "subscription_case",
+      "label": "t:settings.case",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:options.default"
+        },
+        {
+          "value": "uppercase",
+          "label": "t:options.uppercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "t:options.capitalize"
+        }
+      ],
+      "default": "none",
+      "visible_if": "{{ block.settings.show_subscription and block.settings.subscription_type_preset == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "subscription_wrap",
+      "label": "t:settings.wrap",
+      "default": "pretty",
+      "options": [
+        {
+          "value": "pretty",
+          "label": "t:options.pretty"
+        },
+        {
+          "value": "balance",
+          "label": "t:options.balance"
+        },
+        {
+          "value": "nowrap",
+          "label": "t:options.none"
+        }
+      ],
+      "visible_if": "{{ block.settings.show_subscription and block.settings.subscription_type_preset == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "subscription_color",
+      "label": "t:settings.color",
+      "options": [
+        {
+          "value": "var(--color-foreground)",
+          "label": "t:options.text"
+        },
+        {
+          "value": "var(--color-foreground-heading)",
+          "label": "t:options.heading"
+        },
+        {
+          "value": "var(--color-primary)",
+          "label": "t:options.link"
+        }
+      ],
+      "default": "var(--color-foreground)",
+      "visible_if": "{{ block.settings.show_subscription and block.settings.subscription_type_preset != 'rte' }}"
+    },
+    {
+      "type": "header",
+      "content": "Subscription button",
+      "visible_if": "{{ block.settings.show_subscription }}"
+    },
+    {
+      "type": "text",
+      "id": "subscription_button_label",
+      "label": "t:settings.label",
+      "default": "t:text_defaults.sign_up",
+      "visible_if": "{{ block.settings.show_subscription }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_icon_button",
+      "label": "Show icon",
+      "default": false,
+      "visible_if": "{{ block.settings.show_subscription }}"
+    },
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "t:settings.icon",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:options.none"
+        },
+        {
+          "value": "security",
+          "label": "t:options.security"
+        },
+        {
+          "value": "alert",
+          "label": "t:options.alert"
+        },
+        {
+          "value": "shopping-bag",
+          "label": "t:options.shopping_bag"
+        },
+        {
+          "value": "cart",
+          "label": "t:options.cart"
+        },
+        {
+          "value": "apple",
+          "label": "t:options.apple"
+        },
+        {
+          "value": "arrow",
+          "label": "t:options.arrow"
+        },
+        {
+          "value": "arrow_long",
+          "label": "Arrow long"
+        },
+        {
+          "value": "arrow_right",
+          "label": "Arrow right"
+        },
+        {
+          "value": "banana",
+          "label": "t:options.banana"
+        },
+        {
+          "value": "bottle",
+          "label": "t:options.bottle"
+        },
+        {
+          "value": "box",
+          "label": "t:options.box"
+        },
+        {
+          "value": "carrot",
+          "label": "t:options.carrot"
+        },
+        {
+          "value": "circle",
+          "label": "t:options.circle"
+        },
+        {
+          "value": "chat_bubble",
+          "label": "t:options.chat_bubble"
+        },
+        {
+          "value": "check_mark",
+          "label": "t:options.check_mark"
+        },
+        {
+          "value": "clipboard",
+          "label": "t:options.clipboard"
+        },
+        {
+          "value": "dairy",
+          "label": "t:options.dairy"
+        },
+        {
+          "value": "dairy_free",
+          "label": "t:options.dairy_free"
+        },
+        {
+          "value": "double_chevron",
+          "label": "Double chevron"
+        },
+        {
+          "value": "dryer",
+          "label": "t:options.dryer"
+        },
+        {
+          "value": "eye",
+          "label": "t:options.eye"
+        },
+        {
+          "value": "facebook",
+          "label": "t:options.facebook"
+        },
+        {
+          "value": "fire",
+          "label": "t:options.fire"
+        },
+        {
+          "value": "gluten_free",
+          "label": "t:options.gluten_free"
+        },
+        {
+          "value": "heart",
+          "label": "t:options.heart"
+        },
+        {
+          "value": "instagram",
+          "label": "t:options.instagram"
+        },
+        {
+          "value": "iron",
+          "label": "t:options.iron"
+        },
+        {
+          "value": "leaf",
+          "label": "t:options.leaf"
+        },
+        {
+          "value": "leather",
+          "label": "t:options.leather"
+        },
+        {
+          "value": "lightning_bolt",
+          "label": "t:options.lightning_bolt"
+        },
+        {
+          "value": "lipstick",
+          "label": "t:options.lipstick"
+        },
+        {
+          "value": "lock",
+          "label": "t:options.lock"
+        },
+        {
+          "value": "map_pin",
+          "label": "t:options.map_pin"
+        },
+        {
+          "value": "nut_free",
+          "label": "t:options.nut_free"
+        },
+        {
+          "value": "pants",
+          "label": "t:options.pants"
+        },
+        {
+          "value": "paw_print",
+          "label": "t:options.paw_print"
+        },
+        {
+          "value": "pepper",
+          "label": "t:options.pepper"
+        },
+        {
+          "value": "perfume",
+          "label": "t:options.perfume"
+        },
+        {
+          "value": "pinterest",
+          "label": "t:options.pinterest"
+        },
+        {
+          "value": "plane",
+          "label": "t:options.plane"
+        },
+        {
+          "value": "plant",
+          "label": "t:options.plant"
+        },
+        {
+          "value": "plus",
+          "label": "Plus"
+        },
+        {
+          "value": "price_tag",
+          "label": "t:options.price_tag"
+        },
+        {
+          "value": "question_mark",
+          "label": "t:options.question_mark"
+        },
+        {
+          "value": "recycle",
+          "label": "t:options.recycle"
+        },
+        {
+          "value": "return",
+          "label": "t:options.return"
+        },
+        {
+          "value": "ruler",
+          "label": "t:options.ruler"
+        },
+        {
+          "value": "serving_dish",
+          "label": "t:options.serving_dish"
+        },
+        {
+          "value": "shirt",
+          "label": "t:options.shirt"
+        },
+        {
+          "value": "shoe",
+          "label": "t:options.shoe"
+        },
+        {
+          "value": "silhouette",
+          "label": "t:options.silhouette"
+        },
+        {
+          "value": "snapchat",
+          "label": "t:options.snapchat"
+        },
+        {
+          "value": "snowflake",
+          "label": "t:options.snowflake"
+        },
+        {
+          "value": "star",
+          "label": "t:options.star"
+        },
+        {
+          "value": "stopwatch",
+          "label": "t:options.stopwatch"
+        },
+        {
+          "value": "tiktok",
+          "label": "t:options.tiktok"
+        },
+        {
+          "value": "truck",
+          "label": "t:options.truck"
+        },
+        {
+          "value": "tumblr",
+          "label": "t:options.tumblr"
+        },
+        {
+          "value": "twitter",
+          "label": "t:options.twitter"
+        },
+        {
+          "value": "vimeo",
+          "label": "t:options.vimeo"
+        },
+        {
+          "value": "washing",
+          "label": "t:options.washing"
+        }
+      ],
+      "default": "arrow",
+      "visible_if": "{{ block.settings.show_subscription and block.settings.show_icon_button }}"
+    },
+    {
+      "type": "select",
+      "id": "icon_position",
+      "label": "Icon position",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:options.left"
+        },
+        {
+          "value": "right",
+          "label": "t:options.right"
+        }
+      ],
+      "default": "left",
+      "visible_if": "{{ block.settings.show_subscription and block.settings.show_icon_button }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "button_style_2",
+      "label": "Style 2",
+      "default": false,
+      "visible_if": "{{ block.settings.show_subscription and block.settings.show_icon_button }}"
+    },
+    {
+      "type": "range",
+      "id": "icon_button_size",
+      "label": "Icon button width",
+      "min": 16,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 34,
+      "visible_if": "{{ block.settings.show_subscription and block.settings.show_icon_button }}"
+    },
+    {
+      "type": "range",
+      "id": "icon_button_offset",
+      "label": "Icon offset (left/right)",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 4,
+      "visible_if": "{{ block.settings.show_subscription and block.settings.show_icon_button }}"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "t:settings.type",
+      "options": [
+        {
+          "value": "default",
+          "label": "t:options.default"
+        },
+        {
+          "value": "outline",
+          "label": "t:options.outline"
+        },
+        {
+          "value": "custom",
+          "label": "t:options.custom"
+        }
+      ],
+      "default": "default",
+      "visible_if": "{{ block.settings.show_subscription }}"
+    },
+    {
+      "type": "range",
+      "id": "button_border_width",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "unit": "px",
+      "label": "t:settings.border_width",
+      "default": 1,
+      "visible_if": "{{ block.settings.show_subscription and block.settings.button_style == 'custom' }}"
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "t:settings.border_radius",
+      "default": 100,
+      "visible_if": "{{ block.settings.show_subscription and block.settings.button_style == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "button_type_font",
+      "label": "t:settings.font",
+      "visible_if": "{{ block.settings.show_subscription and block.settings.button_style == 'custom' }}",
+      "options": [
+        {
+          "value": "var(--font-body--family)",
+          "label": "t:options.body"
+        },
+        {
+          "value": "var(--font-subheading--family)",
+          "label": "t:options.subheading"
+        },
+        {
+          "value": "var(--font-heading--family)",
+          "label": "t:options.heading"
+        }
+      ],
+      "default": "var(--font-body--family)"
+    },
+    {
+      "type": "select",
+      "id": "button_type_size",
+      "label": "t:settings.size",
+      "visible_if": "{{ block.settings.show_subscription and block.settings.button_style == 'custom' }}",
+      "options": [
+        {
+          "value": "",
+          "label": "t:options.default"
+        },
+        {
+          "value": "1.0rem",
+          "label": "10px"
+        },
+        {
+          "value": "1.2rem",
+          "label": "12px"
+        },
+        {
+          "value": "1.4rem",
+          "label": "14px"
+        },
+        {
+          "value": "1.6rem",
+          "label": "16px"
+        },
+        {
+          "value": "1.8rem",
+          "label": "18px"
+        },
+        {
+          "value": "2.0rem",
+          "label": "20px"
+        },
+        {
+          "value": "2.2rem",
+          "label": "22px"
+        },
+        {
+          "value": "2.4rem",
+          "label": "24px"
+        },
+        {
+          "value": "2.6rem",
+          "label": "26px"
+        },
+        {
+          "value": "2.8rem",
+          "label": "28px"
+        },
+        {
+          "value": "3.2rem",
+          "label": "32px"
+        }
+      ],
+      "default": "1.2rem"
+    },
+    {
+      "type": "select",
+      "id": "button_type_line_height",
+      "label": "t:settings.line_height",
+      "options": [
+        {
+          "value": "tight",
+          "label": "t:options.tight"
+        },
+        {
+          "value": "normal",
+          "label": "t:options.normal"
+        },
+        {
+          "value": "loose",
+          "label": "t:options.loose"
+        }
+      ],
+      "default": "normal",
+      "visible_if": "{{ block.settings.show_subscription and block.settings.button_style == 'custom' }}"
+    },
+    {
+      "type": "range",
+      "id": "button_type_letter_spacing",
+      "label": "t:settings.letter_spacing",
+      "step": 0.1,
+      "min": 0,
+      "max": 1,
+      "unit": "px",
+      "default": 1,
+      "visible_if": "{{ block.settings.show_subscription and block.settings.button_style == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "button_font_weight",
+      "label": "t:settings.button_text_weight",
+      "visible_if": "{{ block.settings.show_subscription and block.settings.button_style == 'custom' }}",
+      "options": [
+        {
+          "value": "default",
+          "label": "t:options.default"
+        },
+        {
+          "value": "400",
+          "label": "t:options.regular"
+        },
+        {
+          "value": "600",
+          "label": "t:options.semibold"
+        },
+        {
+          "value": "700",
+          "label": "t:options.bold"
+        }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "select",
+      "id": "button_text_case",
+      "label": "t:settings.button_text_case",
+      "visible_if": "{{ block.settings.show_subscription and block.settings.button_style == 'custom' }}",
+      "options": [
+        {
+          "value": "default",
+          "label": "t:options.default"
+        },
+        {
+          "value": "uppercase",
+          "label": "t:options.uppercase"
+        }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "select",
+      "id": "button_type_alignment",
+      "label": "t:settings.alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:options.left"
+        },
+        {
+          "value": "center",
+          "label": "t:options.center"
+        },
+        {
+          "value": "right",
+          "label": "t:options.right"
+        }
+      ],
+      "default": "center",
+      "visible_if": "{{ block.settings.show_subscription and block.settings.button_style == 'custom' }}"
+    },
+    {
+      "type": "range",
+      "id": "buttons_shadow_horizontal_offset",
+      "min": -12,
+      "max": 12,
+      "step": 1,
+      "unit": "px",
+      "label": "t:settings.shadow_horizontal_offset",
+      "default": 0,
+      "visible_if": "{{ block.settings.show_subscription and block.settings.button_style == 'custom' }}"
+    },
+    {
+      "type": "range",
+      "id": "buttons_shadow_vertical_offset",
+      "min": -12,
+      "max": 12,
+      "step": 1,
+      "unit": "px",
+      "label": "t:settings.shadow_vertical_offset",
+      "default": 0,
+      "visible_if": "{{ block.settings.show_subscription and block.settings.button_style == 'custom' }}"
+    },
+    {
+      "type": "range",
+      "id": "buttons_shadow_blur",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "t:settings.shadow_blur",
+      "default": 0,
+      "visible_if": "{{ block.settings.show_subscription and block.settings.button_style == 'custom' }}"
+    },
+    {
+      "type": "range",
+      "id": "buttons_padding_vertical",
+      "label": "t:settings.vertical_padding",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 10,
+      "visible_if": "{{ block.settings.show_subscription }}"
+    },
+    {
+      "type": "range",
+      "id": "buttons_padding_horizontal",
+      "label": "t:settings.horizontal_padding",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 20,
+      "visible_if": "{{ block.settings.show_subscription }}"
+    },
+    {
+      "type": "color",
+      "id": "button_custom_background",
+      "label": "t:settings.background",
+      "alpha": true,
+      "visible_if": "{{ block.settings.show_subscription }}"
+    },
+    {
+      "type": "color",
+      "id": "button_custom_color",
+      "label": "t:settings.text",
+      "alpha": true,
+      "visible_if": "{{ block.settings.show_subscription }}"
+    },
+    {
+      "type": "color",
+      "id": "button_custom_border",
+      "label": "t:settings.borders",
+      "alpha": true,
+      "visible_if": "{{ block.settings.show_subscription }}"
+    },
+    {
+      "type": "color",
+      "id": "button_custom_hover_background",
+      "label": "Badge background / Hover background",
+      "alpha": true,
+      "visible_if": "{{ block.settings.show_subscription }}"
+    },
+    {
+      "type": "color",
+      "id": "button_custom_hover_color",
+      "label": "Badge icon color / Hover text",
+      "alpha": true,
+      "visible_if": "{{ block.settings.show_subscription }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.size"
     },
     {
       "type": "select",
       "id": "width",
       "label": "t:settings.width",
       "options": [
+        {
+          "value": "fit-content",
+          "label": "t:options.fit"
+        },
         {
           "value": "fill",
           "label": "t:options.fill"
@@ -307,7 +1438,73 @@
       "step": 1,
       "unit": "%",
       "default": 100,
-      "visible_if": "{{ block.settings.width == \"custom\" }}"
+      "visible_if": "{{ block.settings.width == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "width_tablet",
+      "label": "t:settings.width_tablet",
+      "options": [
+        {
+          "value": "fit-content",
+          "label": "t:options.fit"
+        },
+        {
+          "value": "fill",
+          "label": "t:options.fill"
+        },
+        {
+          "value": "custom",
+          "label": "t:options.custom"
+        }
+      ],
+      "default": "fill"
+    },
+    {
+      "type": "range",
+      "id": "custom_width_tablet",
+      "label": "t:settings.custom_width",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 100,
+      "visible_if": "{{ block.settings.width_tablet == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "width_mobile",
+      "label": "t:settings.width_mobile",
+      "options": [
+        {
+          "value": "fit-content",
+          "label": "t:options.fit_content"
+        },
+        {
+          "value": "fill",
+          "label": "t:options.fill"
+        },
+        {
+          "value": "custom",
+          "label": "t:options.custom"
+        }
+      ],
+      "default": "fill"
+    },
+    {
+      "type": "range",
+      "id": "custom_width_mobile",
+      "label": "t:settings.custom_width",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 100,
+      "visible_if": "{{ block.settings.width_mobile == 'custom' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.appearance"
     },
     {
       "type": "checkbox",
@@ -316,15 +1513,172 @@
       "default": true
     },
     {
-      "type": "color_scheme",
-      "id": "color_scheme",
-      "label": "t:settings.color_scheme",
-      "default": "primary",
+      "type": "color",
+      "id": "scheme_background",
+      "label": "t:settings.background",
+      "default": "#FFFFFF",
+      "alpha": true,
       "visible_if": "{{ block.settings.inherit_color_scheme == false }}"
     },
     {
+      "type": "color_background",
+      "id": "scheme_background_gradient",
+      "label": "t:settings.background_gradient",
+      "info": "t:info.background_gradient_info",
+      "visible_if": "{{ block.settings.inherit_color_scheme == false }}"
+    },
+    {
+      "type": "color",
+      "id": "scheme_foreground_heading",
+      "label": "t:settings.headings",
+      "default": "#000000",
+      "alpha": true,
+      "visible_if": "{{ block.settings.inherit_color_scheme == false }}"
+    },
+    {
+      "type": "color",
+      "id": "scheme_foreground",
+      "label": "t:settings.text",
+      "default": "#000000",
+      "alpha": true,
+      "visible_if": "{{ block.settings.inherit_color_scheme == false }}"
+    },
+    {
+      "type": "color",
+      "id": "scheme_primary",
+      "label": "t:settings.primary_color",
+      "default": "#000F9F",
+      "alpha": true,
+      "visible_if": "{{ block.settings.inherit_color_scheme == false }}"
+    },
+    {
+      "type": "color",
+      "id": "scheme_primary_hover",
+      "label": "t:settings.primary_hover_color",
+      "default": "#000000",
+      "alpha": true,
+      "visible_if": "{{ block.settings.inherit_color_scheme == false }}"
+    },
+    {
+      "type": "color",
+      "id": "scheme_border",
+      "label": "t:settings.borders",
+      "default": "#E6E6E6",
+      "alpha": true,
+      "visible_if": "{{ block.settings.inherit_color_scheme == false }}"
+    },
+    {
+      "type": "color",
+      "id": "scheme_shadow",
+      "label": "t:settings.shadow_color",
+      "default": "#000000",
+      "alpha": true,
+      "visible_if": "{{ block.settings.inherit_color_scheme == false }}"
+    },
+    {
+      "type": "select",
+      "id": "border",
+      "label": "t:settings.borders",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:options.none"
+        },
+        {
+          "value": "solid",
+          "label": "t:options.solid"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "range",
+      "id": "border_width",
+      "min": 0,
+      "max": 10,
+      "step": 0.5,
+      "unit": "px",
+      "label": "t:settings.border_width",
+      "default": 1,
+      "visible_if": "{{ block.settings.border != 'none' }}"
+    },
+    {
+      "type": "range",
+      "id": "border_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "t:settings.opacity",
+      "default": 100,
+      "visible_if": "{{ block.settings.border != 'none' }}"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "t:settings.border_radius",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.border != 'none' }}"
+    },
+    {
+      "type": "range",
+      "id": "field-padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.border != 'none' }}"
+    },
+    {
+      "type": "range",
+      "id": "field-padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.border != 'none' }}"
+    },
+    {
+      "type": "range",
+      "id": "field-padding-inline-start",
+      "label": "t:settings.left",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.border != 'none' }}"
+    },
+    {
+      "type": "range",
+      "id": "field-padding-inline-end",
+      "label": "t:settings.right",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.border != 'none' }}"
+    },
+    {
       "type": "header",
-      "content": "t:content.input"
+      "content": "t:content.input",
+      "visible_if": "{{ block.settings.open_newsletter_popup == false }}"
+    },
+    {
+      "type": "text",
+      "id": "input_label",
+      "label": "t:settings.label",
+      "default": "Email",
+      "visible_if": "{{ block.settings.open_newsletter_popup == false }}"
     },
     {
       "type": "select",
@@ -344,29 +1698,84 @@
           "label": "t:options.none"
         }
       ],
-      "default": "all"
+      "default": "all",
+      "visible_if": "{{ block.settings.open_newsletter_popup == false }}"
     },
     {
       "type": "range",
-      "id": "border_width",
+      "id": "input_border_width",
       "label": "t:settings.border_width",
       "min": 0,
       "max": 4,
       "step": 0.5,
       "unit": "px",
       "default": 1,
-      "visible_if": "{{ block.settings.border_style != \"none\" }}"
+      "visible_if": "{{ block.settings.border_style != 'none' and block.settings.open_newsletter_popup == false }}"
     },
     {
       "type": "range",
-      "id": "border_radius",
+      "id": "input_border_radius",
       "label": "t:settings.border_radius",
       "min": 0,
       "max": 100,
       "step": 1,
       "unit": "px",
-      "default": 100,
-      "visible_if": "{{ block.settings.border_style != \"underline\" }}"
+      "default": 0,
+      "info": "t:content.mobile_column_optimization",
+      "visible_if": "{{ block.settings.border_style != 'underline' and block.settings.open_newsletter_popup == false }}"
+    },
+    {
+      "type": "text",
+      "id": "input_box_shadow",
+      "label": "Box shadow",
+      "info": "Example: 0px 4px 10px rgba(0, 0, 0, 0.1)",
+      "visible_if": "{{ block.settings.open_newsletter_popup == false }}"
+    },
+    {
+      "type": "select",
+      "id": "input_alignment",
+      "label": "t:settings.alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:options.left"
+        },
+        {
+          "value": "center",
+          "label": "t:options.center"
+        },
+        {
+          "value": "right",
+          "label": "t:options.right"
+        }
+      ],
+      "default": "left",
+      "visible_if": "{{ block.settings.open_newsletter_popup == false }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "custom_input_height",
+      "label": "t:settings.custom_height",
+      "default": false,
+      "visible_if": "{{ block.settings.open_newsletter_popup == false }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "input_height_all_devices",
+      "label": "Apply same height on all devices",
+      "default": false,
+      "visible_if": "{{ block.settings.custom_input_height == true and block.settings.open_newsletter_popup == false }}"
+    },
+    {
+      "type": "range",
+      "id": "input_height",
+      "label": "t:settings.height",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 40,
+      "visible_if": "{{ block.settings.custom_input_height == true and block.settings.open_newsletter_popup == false }}"
     },
     {
       "type": "select",
@@ -404,10 +1813,347 @@
         {
           "value": "h6",
           "label": "t:options.h6"
+        },
+        {
+          "value": "custom",
+          "label": "t:options.custom"
         }
       ],
       "default": "paragraph",
-      "info": "t:info.edit_presets_in_theme_settings"
+      "info": "t:info.edit_presets_in_theme_settings",
+      "visible_if": "{{ block.settings.open_newsletter_popup == false }}"
+    },
+    {
+      "type": "select",
+      "id": "input_font",
+      "label": "t:settings.font",
+      "options": [
+        {
+          "value": "var(--font-body--family)",
+          "label": "t:options.body"
+        },
+        {
+          "value": "var(--font-subheading--family)",
+          "label": "t:options.subheading"
+        },
+        {
+          "value": "var(--font-heading--family)",
+          "label": "t:options.heading"
+        }
+      ],
+      "default": "var(--font-body--family)",
+      "visible_if": "{{ block.settings.input_type_preset == 'custom' and block.settings.open_newsletter_popup == false }}"
+    },
+    {
+      "type": "select",
+      "id": "input_font_size",
+      "label": "t:settings.size",
+      "options": [
+        {
+          "value": "",
+          "label": "t:options.default"
+        },
+        {
+          "value": "1.0rem",
+          "label": "10px"
+        },
+        {
+          "value": "1.2rem",
+          "label": "12px"
+        },
+        {
+          "value": "1.4rem",
+          "label": "14px"
+        },
+        {
+          "value": "1.6rem",
+          "label": "16px"
+        },
+        {
+          "value": "1.8rem",
+          "label": "18px"
+        },
+        {
+          "value": "2.0rem",
+          "label": "20px"
+        },
+        {
+          "value": "2.2rem",
+          "label": "22px"
+        },
+        {
+          "value": "2.4rem",
+          "label": "24px"
+        },
+        {
+          "value": "2.6rem",
+          "label": "26px"
+        },
+        {
+          "value": "2.8rem",
+          "label": "28px"
+        },
+        {
+          "value": "3.0rem",
+          "label": "30px"
+        },
+        {
+          "value": "3.2rem",
+          "label": "32px"
+        },
+        {
+          "value": "3.4rem",
+          "label": "34px"
+        },
+        {
+          "value": "3.6rem",
+          "label": "36px"
+        },
+        {
+          "value": "4.0rem",
+          "label": "40px"
+        },
+        {
+          "value": "5.0rem",
+          "label": "50px"
+        },
+        {
+          "value": "6.0rem",
+          "label": "60px"
+        },
+        {
+          "value": "7.0rem",
+          "label": "70px"
+        },
+        {
+          "value": "8.0rem",
+          "label": "80px"
+        },
+        {
+          "value": "9.0rem",
+          "label": "90px"
+        },
+        {
+          "value": "10.0rem",
+          "label": "100px"
+        },
+        {
+          "value": "12.0rem",
+          "label": "120px"
+        }
+      ],
+      "default": "1.6rem",
+      "visible_if": "{{ block.settings.input_type_preset == 'custom' and block.settings.open_newsletter_popup == false }}"
+    },
+    {
+      "type": "select",
+      "id": "input_font_weight",
+      "label": "t:settings.weight",
+      "options": [
+        {
+          "value": "default",
+          "label": "t:options.default"
+        },
+        {
+          "value": "400",
+          "label": "t:options.regular"
+        },
+        {
+          "value": "600",
+          "label": "t:options.semibold"
+        },
+        {
+          "value": "700",
+          "label": "t:options.bold"
+        }
+      ],
+      "default": "default",
+      "visible_if": "{{ block.settings.input_type_preset == 'custom' and block.settings.open_newsletter_popup == false }}"
+    },
+    {
+      "type": "select",
+      "id": "input_line_height",
+      "label": "t:settings.line_height",
+      "options": [
+        {
+          "value": "tight",
+          "label": "t:options.tight"
+        },
+        {
+          "value": "normal",
+          "label": "t:options.normal"
+        },
+        {
+          "value": "loose",
+          "label": "t:options.loose"
+        }
+      ],
+      "default": "normal",
+      "visible_if": "{{ block.settings.input_type_preset == 'custom' and block.settings.open_newsletter_popup == false }}"
+    },
+    {
+      "type": "select",
+      "id": "input_letter_spacing",
+      "label": "t:settings.letter_spacing",
+      "options": [
+        {
+          "value": "tight",
+          "label": "t:options.tight"
+        },
+        {
+          "value": "normal",
+          "label": "t:options.normal"
+        },
+        {
+          "value": "loose",
+          "label": "t:options.loose"
+        }
+      ],
+      "default": "normal",
+      "visible_if": "{{ block.settings.input_type_preset == 'custom' and block.settings.open_newsletter_popup == false }}"
+    },
+    {
+      "type": "select",
+      "id": "input_focus_effect",
+      "label": "Input focus effect",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:options.none"
+        },
+        {
+          "value": "effect-1",
+          "label": "Outline effect"
+        }
+      ],
+      "default": "none",
+      "visible_if": "{{ block.settings.open_newsletter_popup == false }}"
+    },
+    {
+      "type": "color",
+      "id": "focus_border_color",
+      "label": "Focus border color",
+      "default": "#3399FF",
+      "visible_if": "{{ block.settings.input_focus_effect != 'none' and block.settings.open_newsletter_popup == false }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "agree_condition",
+      "label": "t:settings.enable_conditions",
+      "default": true,
+      "info": "t:info.terms_conditions_info",
+      "visible_if": "{{ block.settings.open_newsletter_popup == false }}"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "agree_condition_text",
+      "label": "t:settings.condition_text",
+      "default": "I agree with the terms and conditions",
+      "visible_if": "{{ block.settings.agree_condition == true and block.settings.open_newsletter_popup == false }}"
+    },
+    {
+      "type": "range",
+      "id": "condition-padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 20,
+      "visible_if": "{{ block.settings.agree_condition == true and block.settings.open_newsletter_popup == false }}"
+    },
+    {
+      "type": "range",
+      "id": "condition-padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 20,
+      "visible_if": "{{ block.settings.agree_condition == true and block.settings.open_newsletter_popup == false }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.description",
+      "visible_if": "{{ block.settings.open_newsletter_popup == false }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_input_description",
+      "label": "t:settings.show_description",
+      "default": false,
+      "visible_if": "{{ block.settings.open_newsletter_popup == false }}"
+    },
+    {
+      "type": "richtext",
+      "id": "input_description",
+      "label": "t:settings.description",
+      "visible_if": "{{ block.settings.show_input_description == true and block.settings.open_newsletter_popup == false }}"
+    },
+    {
+      "type": "select",
+      "id": "type_preset",
+      "label": "t:settings.preset",
+      "options": [
+        {
+          "value": "rte",
+          "label": "t:options.default"
+        },
+        {
+          "value": "paragraph",
+          "label": "t:options.paragraph"
+        },
+        {
+          "value": "h1",
+          "label": "t:options.h1"
+        },
+        {
+          "value": "h2",
+          "label": "t:options.h2"
+        },
+        {
+          "value": "h3",
+          "label": "t:options.h3"
+        },
+        {
+          "value": "h4",
+          "label": "t:options.h4"
+        },
+        {
+          "value": "h5",
+          "label": "t:options.h5"
+        },
+        {
+          "value": "h6",
+          "label": "t:options.h6"
+        }
+      ],
+      "default": "rte",
+      "info": "t:info.edit_presets_in_theme_settings",
+      "visible_if": "{{ block.settings.show_input_description == true and block.settings.open_newsletter_popup == false }}"
+    },
+    {
+      "type": "range",
+      "id": "description-padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 20,
+      "visible_if": "{{ block.settings.show_input_description == true and block.settings.open_newsletter_popup == false }}"
+    },
+    {
+      "type": "range",
+      "id": "description-padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 20,
+      "visible_if": "{{ block.settings.show_input_description == true and block.settings.open_newsletter_popup == false }}"
     },
     {
       "type": "header",
@@ -427,11 +2173,18 @@
           "label": "t:options.secondary"
         },
         {
-          "value": "button-unstyled",
-          "label": "t:options.link"
+          "value": "button-custom",
+          "label": "t:settings.button_custom"
         }
       ],
       "default": "button"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_submit_border",
+      "label": "t:settings.hide_submit_border",
+      "default": false,
+      "visible_if": "{{ block.settings.style_class == 'button-custom' }}"
     },
     {
       "type": "select",
@@ -443,25 +2196,61 @@
           "label": "t:options.text"
         },
         {
-          "value": "arrow",
-          "label": "t:options.arrow"
+          "value": "icon",
+          "label": "t:options.icon"
         }
       ],
       "default": "text"
+    },
+    {
+      "type": "select",
+      "id": "icon_type",
+      "label": "t:settings.icon",
+      "options": [
+        {
+          "value": "chevron",
+          "label": "t:options.chevron"
+        },
+        {
+          "value": "arrow",
+          "label": "t:options.arrow"
+        },
+        {
+          "value": "fly",
+          "label": "t:options.fly"
+        }
+      ],
+      "default": "chevron",
+      "visible_if": "{{ block.settings.display_type == 'icon' }}"
+    },
+    {
+      "type": "range",
+      "id": "icon_size_desktop",
+      "label": "t:settings.icon_size_desktop",
+      "min": 10,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 24,
+      "visible_if": "{{ block.settings.display_type == 'icon' }}"
+    },
+    {
+      "type": "range",
+      "id": "icon_size_mobile",
+      "label": "t:settings.icon_size_mobile",
+      "min": 10,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 24,
+      "visible_if": "{{ block.settings.display_type == 'icon' }}"
     },
     {
       "type": "text",
       "id": "label",
       "label": "t:settings.label",
       "default": "t:text_defaults.sign_up",
-      "visible_if": "{{ block.settings.display_type == \"text\" }}"
-    },
-    {
-      "type": "checkbox",
-      "id": "integrated_button",
-      "label": "t:settings.integrated_button",
-      "default": false,
-      "visible_if": "{{ block.settings.border_style != \"underline\" }}"
+      "visible_if": "{{ block.settings.display_type == 'text' }}"
     },
     {
       "type": "select",
@@ -499,11 +2288,455 @@
         {
           "value": "h6",
           "label": "t:options.h6"
+        },
+        {
+          "value": "custom",
+          "label": "t:options.custom"
         }
       ],
       "default": "paragraph",
       "info": "t:info.edit_presets_in_theme_settings",
-      "visible_if": "{{ block.settings.display_type == \"text\" }}"
+      "visible_if": "{{ block.settings.display_type == 'text' }}"
+    },
+        {
+      "type": "select",
+      "id": "font",
+      "label": "t:settings.font",
+      "options": [
+        {
+          "value": "var(--font-body--family)",
+          "label": "t:options.body"
+        },
+        {
+          "value": "var(--font-subheading--family)",
+          "label": "t:options.subheading"
+        },
+        {
+          "value": "var(--font-heading--family)",
+          "label": "t:options.heading"
+        }
+      ],
+      "default": "var(--font-body--family)",
+      "visible_if": "{{ block.settings.button_type_preset == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "font_size",
+      "label": "t:settings.size",
+      "options": [
+        {
+          "value": "",
+          "label": "t:options.default"
+        },
+        {
+          "value": "1.0rem",
+          "label": "10px"
+        },
+        {
+          "value": "1.2rem",
+          "label": "12px"
+        },
+        {
+          "value": "1.4rem",
+          "label": "14px"
+        },
+        {
+          "value": "1.6rem",
+          "label": "16px"
+        },
+        {
+          "value": "1.8rem",
+          "label": "18px"
+        },
+        {
+          "value": "2.0rem",
+          "label": "20px"
+        },
+        {
+          "value": "2.2rem",
+          "label": "22px"
+        },
+        {
+          "value": "2.4rem",
+          "label": "24px"
+        },
+        {
+          "value": "2.6rem",
+          "label": "26px"
+        },
+        {
+          "value": "2.8rem",
+          "label": "28px"
+        },
+        {
+          "value": "3.0rem",
+          "label": "30px"
+        },
+        {
+          "value": "3.2rem",
+          "label": "32px"
+        },
+        {
+          "value": "3.4rem",
+          "label": "34px"
+        },
+        {
+          "value": "3.6rem",
+          "label": "36px"
+        },
+        {
+          "value": "4.0rem",
+          "label": "40px"
+        },
+        {
+          "value": "5.0rem",
+          "label": "50px"
+        },
+        {
+          "value": "6.0rem",
+          "label": "60px"
+        },
+        {
+          "value": "7.0rem",
+          "label": "70px"
+        },
+        {
+          "value": "8.0rem",
+          "label": "80px"
+        },
+        {
+          "value": "9.0rem",
+          "label": "90px"
+        },
+        {
+          "value": "10.0rem",
+          "label": "100px"
+        },
+        {
+          "value": "12.0rem",
+          "label": "120px"
+        }
+      ],
+      "default": "1.6rem",
+      "visible_if": "{{ block.settings.button_type_preset == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "font_weight",
+      "label": "t:settings.weight",
+      "options": [
+        {
+          "value": "default",
+          "label": "t:options.default"
+        },
+        {
+          "value": "400",
+          "label": "t:options.regular"
+        },
+        {
+          "value": "600",
+          "label": "t:options.semibold"
+        },
+        {
+          "value": "700",
+          "label": "t:options.bold"
+        }
+      ],
+      "default": "default",
+      "visible_if": "{{ block.settings.button_type_preset == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "line_height",
+      "label": "t:settings.line_height",
+      "options": [
+        {
+          "value": "tight",
+          "label": "t:options.tight"
+        },
+        {
+          "value": "normal",
+          "label": "t:options.normal"
+        },
+        {
+          "value": "loose",
+          "label": "t:options.loose"
+        }
+      ],
+      "default": "normal",
+      "visible_if": "{{ block.settings.button_type_preset == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "letter_spacing",
+      "label": "t:settings.letter_spacing",
+      "options": [
+        {
+          "value": "tight",
+          "label": "t:options.tight"
+        },
+        {
+          "value": "normal",
+          "label": "t:options.normal"
+        },
+        {
+          "value": "loose",
+          "label": "t:options.loose"
+        }
+      ],
+      "default": "normal",
+      "visible_if": "{{ block.settings.button_type_preset == 'custom' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "background_button",
+      "label": "t:settings.background_button",
+      "default": true,
+      "visible_if": "{{ block.settings.display_type == 'icon' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "integrated_button",
+      "label": "t:settings.integrated_button",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "button_on_new_line",
+      "label": "Button on new line",
+      "default": false,
+      "visible_if": "{{ block.settings.integrated_button == false }}"
+    },
+    {
+      "type": "checkbox",
+      "label": "Custom integrated button size",
+      "id": "custom_integrated_button_size",
+      "default": false,
+      "visible_if": "{{ block.settings.integrated_button == true }}"
+    },
+    {
+      "type": "range",
+      "id": "integrated_button_width",
+      "label": "Integrated button width",
+      "min": 40,
+      "max": 400,
+      "step": 4,
+      "unit": "px",
+      "default": 48,
+      "visible_if": "{{ block.settings.integrated_button == true and block.settings.custom_integrated_button_size }}"
+    },
+    {
+      "type": "range",
+      "id": "integrated_button_height",
+      "label": "Integrated button height",
+      "min": 40,
+      "max": 400,
+      "step": 4,
+      "unit": "px",
+      "default": 48,
+      "visible_if": "{{ block.settings.integrated_button == true and block.settings.custom_integrated_button_size }}"
+    },
+    {
+      "type": "checkbox",
+      "label": "Custom padding for integrated button",
+      "id": "custom_integrated_button_padding",
+      "default": false,
+      "visible_if": "{{ block.settings.integrated_button == true }}"
+    },
+    {
+      "type": "range",
+      "id": "integrated_button_padding_top",
+      "label": "Button padding top",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.integrated_button == true and block.settings.custom_integrated_button_padding }}"
+    },
+    {
+      "type": "range",
+      "id": "integrated_button_padding_bottom",
+      "label": "Button padding bottom",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.integrated_button == true and block.settings.custom_integrated_button_padding }}"
+    },
+    {
+      "type": "range",
+      "id": "integrated_button_padding_left",
+      "label": "Button padding left",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.integrated_button == true and block.settings.custom_integrated_button_padding }}"
+    },
+    {
+      "type": "range",
+      "id": "integrated_button_padding_right",
+      "label": "Button padding right",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.integrated_button == true and block.settings.custom_integrated_button_padding }}"
+    },
+    {
+      "type": "checkbox",
+      "label": "Auto responsive",
+      "id": "auto_responsive",
+      "default": false,
+      "visible_if": "{{ block.settings.integrated_button == false and block.settings.button_on_new_line == false }}"
+    },
+    {
+      "type": "select",
+      "id": "container_max_width",
+      "label": "Container max width",
+      "options": [
+        {
+          "value": "container-max-350",
+          "label": "350px"
+        },
+        {
+          "value": "container-max-400",
+          "label": "400px"
+        },
+        {
+          "value": "container-max-450",
+          "label": "450px"
+        },
+        {
+          "value": "container-max-500",
+          "label": "500px"
+        },
+        {
+          "value": "container-max-700",
+          "label": "700px"
+        },
+        {
+          "value": "container-max-900",
+          "label": "900px"
+        }
+      ],
+      "default": "container-max-500",
+      "visible_if": "{{ block.settings.auto_responsive == true }}"
+    },
+    {
+      "type": "checkbox",
+      "label": "Custom padding for button",
+      "id": "custom_button_padding",
+      "default": false,
+      "visible_if": "{{ block.settings.integrated_button == false }}"
+    },
+    {
+      "type": "range",
+      "id": "vertical_padding",
+      "label": "t:options.vertical",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 16,
+      "visible_if": "{{ block.settings.custom_button_padding }}"
+    },
+    {
+      "type": "range",
+      "id": "horizontal_padding",
+      "label": "t:options.horizontal",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 28,
+      "visible_if": "{{ block.settings.custom_button_padding }}"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "t:settings.gap",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 12,
+      "visible_if": "{{ block.settings.integrated_button == false }}"
+    },
+    {
+      "type": "select",
+      "id": "submit_width",
+      "label": "t:settings.width_desktop",
+      "options": [
+        {
+          "value": "fit-content",
+          "label": "t:options.fit_content"
+        },
+        {
+          "value": "custom",
+          "label": "Percent (%)"
+        },
+        {
+          "value": "custom_px",
+          "label": "Custom (px)"
+        }
+      ],
+      "default": "fit-content",
+      "visible_if": "{{ block.settings.display_type == 'text' and block.settings.integrated_button == false }}"
+    },
+    {
+      "type": "range",
+      "id": "submit_custom_width",
+      "label": "t:settings.width",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 30,
+      "visible_if": "{{ block.settings.display_type == 'text' and block.settings.integrated_button == false and block.settings.submit_width == 'custom' }}"
+    },
+    {
+      "type": "range",
+      "id": "submit_custom_width_px",
+      "label": "t:settings.width",
+      "min": 100,
+      "max": 200,
+      "step": 1,
+      "unit": "px",
+      "default": 180,
+      "visible_if": "{{ block.settings.display_type == 'text' and block.settings.integrated_button == false and block.settings.submit_width == 'custom_px' }}"
+    },
+    {
+      "type": "select",
+      "id": "submit_width_mobile",
+      "label": "t:settings.width_mobile",
+      "options": [
+        {
+          "value": "fit-content",
+          "label": "t:options.fit_content"
+        },
+        {
+          "value": "custom",
+          "label": "t:options.custom"
+        }
+      ],
+      "default": "custom",
+      "visible_if": "{{ block.settings.display_type == 'text' and block.settings.integrated_button == false }}"
+    },
+    {
+      "type": "range",
+      "id": "submit_custom_width_mobile",
+      "label": "t:settings.width",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 100,
+      "visible_if": "{{ block.settings.display_type == 'text' and block.settings.integrated_button == false and block.settings.submit_width_mobile == 'custom' }}"
     },
     {
       "type": "header",

@@ -1,0 +1,477 @@
+{%- liquid
+  assign enable_carousel = block.settings.enable_carousel | default: false
+  assign announcement_width = block.settings.announcement_width | default: 'custom'
+  assign announcement_max_width = block.settings.announcement_max_width | default: 680
+  assign autoplay = block.settings.autoplay | default: false
+  assign autoplay_speed = block.settings.autoplay_speed | default: 5
+  assign loop = block.settings.loop
+  if loop == nil
+    assign loop = true
+  endif
+  assign effect = block.settings.effect | default: 'slide'
+  assign show_nav = block.settings.show_nav
+  if show_nav == nil
+    assign show_nav = true
+  endif
+-%}
+
+{%- if block.settings.show_nav and block.settings.enable_carousel and block.settings.nav_arrow_size != blank -%}
+  <style>
+    .group-block--{{ block.id }} .announcement-slider__arrow svg {
+      width: {{ block.settings.nav_arrow_size }}px;
+      height: {{ block.settings.nav_arrow_size }}px;
+    }
+  </style>
+{%- endif -%}
+
+<div
+  class="group-block{% if block.settings.inherit_color_scheme == false %} color-scheme-custom{% endif %} group-block--{{ block.id }} page-width utility-bar__grid flex-section w-full flex flex-{{ block.settings.content_direction }} flex-{{ block.settings.wrap }} items-{{ block.settings.align_items}} justify-{{ block.settings.justify_content }} utility-bar {% if block.settings.show_line_separator %} utility-bar--bottom-border{% endif %}"
+  style="
+    --pl:{{ block.settings.padding_left }}px;
+    --pr:{{ block.settings.padding_right }}px;
+    --pt:{{ block.settings.padding_top }}px;
+    --pb:{{ block.settings.padding_bottom }}px;
+    --gap-x: {{ block.settings.gap_x }}px;
+    --gap-y: {{ block.settings.gap_y }}px;
+    {% if enable_carousel %}
+      {% if announcement_width == 'full' %}
+        --announcement-max-width: 100%;
+      {% else %}
+        --announcement-max-width: {{ announcement_max_width }}px;
+      {% endif %}
+    {% endif %}
+    {% if block.settings.inherit_color_scheme == false %}
+      {% render 'color-scheme-style', settings: block.settings %}
+    {% endif %}
+  "
+  {{ block.shopify_attributes }}
+>
+  {%- liquid
+    if enable_carousel
+      assign element = 'swiper-component'
+    else
+      assign element = 'div'
+    endif
+  -%}
+  <{{ element }}
+    class="announcement-bar w-full"
+    {% if enable_carousel %}
+      role="region"
+      aria-roledescription="{{ 'content.carousel' | t | default: 'Carousel' }}"
+      aria-label="{{ 'content.announcement_bar' | t | default: 'Announcement Bar' }}"
+      {%- render 'swiper-data',
+        settings: block.settings,
+        slides_per_view: 1,
+        space_between: 0,
+        watch_slides_progress: true,
+        autoplay: autoplay,
+        autoplay_speed: autoplay_speed,
+        loop: loop,
+        effect: effect
+      -%}
+      style="
+        {% render 'swiper-style',
+          columns_mobile: 1,
+          columns_tablet: 1,
+          columns_desktop: 1,
+          columns_gap: 0,
+        %}
+      "
+    {% endif %}
+  >
+    <div class="announcement-bar-slider{% if enable_carousel %} swiper{% endif %}">
+      <div
+        class="{% if enable_carousel %}swiper-wrapper {% endif %}grid grid-layout grid-layout--1 list-unstyled"
+        id="Slider-{{ block.id }}"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        {% content_for 'blocks' %}
+      </div>
+
+      {%- if enable_carousel and show_nav -%}
+        {%- render 'swiper-button',
+          class_prev: 'announcement-slider__arrow announcement-slider__arrow--prev',
+          class_next: 'announcement-slider__arrow announcement-slider__arrow--next'
+        -%}
+      {%- endif -%}
+    </div>
+  </{{ element }}>
+
+  {%- if enable_carousel -%}
+    <script>
+      (function() {
+        var slider = document.getElementById("Slider-{{ block.id }}");
+        if (!slider) return;
+
+        var children = Array.from(slider.children);
+        for (var i = 0; i < children.length; i++) {
+          children[i].classList.add("swiper-slide");
+        }
+
+        var container = slider.closest(".announcement-bar-slider");
+        if (children.length <= 1) {
+          if (container) {
+            container.classList.add("is-single-slide");
+            container.querySelectorAll(".announcement-slider__arrow").forEach(function(el) {
+              el.style.display = "none";
+            });
+          }
+          var swiperComp = slider.closest("swiper-component");
+          if (swiperComp) {
+            swiperComp.removeAttribute("data-loop");
+          }
+        }
+      })();
+    </script>
+  {%- endif -%}
+
+  {%- if request.design_mode -%}
+    <script src="{{ 'theme-editor.js' | asset_url }}" defer="defer"></script>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:names.announcement",
+  "tag": null,
+  "blocks": [
+    { "type": "@app" },
+    { "type": "_group-social" },
+    { "type": "_group-announcement" },
+    { "type": "_group-regional" },
+    { "type": "text" }
+  ],
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:content.layout"
+    },
+    {
+      "type": "select",
+      "id": "content_direction",
+      "label": "t:settings.direction",
+      "options": [
+        {
+          "value": "column",
+          "label": "t:options.vertical"
+        },
+        {
+          "value": "row",
+          "label": "t:options.horizontal"
+        }
+      ],
+      "default": "row"
+    },
+    {
+      "type": "select",
+      "id": "wrap",
+      "label": "t:settings.wrap",
+      "default": "wrap",
+      "options": [
+        {
+          "value": "no-wrap",
+          "label": "t:options.no"
+        },
+        {
+          "value": "wrap",
+          "label": "t:options.yes"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "align_items",
+      "options": [
+        {
+          "value": "start",
+          "label": "t:options.top"
+        },
+        {
+          "value": "center",
+          "label": "t:options.center"
+        },
+        {
+          "value": "end",
+          "label": "t:settings.bottom"
+        }
+      ],
+      "default": "start",
+      "label": "t:settings.align_items"
+    },
+    {
+      "type": "select",
+      "id": "justify_content",
+      "options": [
+        {
+          "value": "start",
+          "label": "t:options.start"
+        },
+        {
+          "value": "center",
+          "label": "t:options.center"
+        },
+        {
+          "value": "end",
+          "label": "t:options.end"
+        },
+        {
+          "value": "between",
+          "label": "t:options.space_between"
+        },
+        {
+          "value": "around",
+          "label": "t:options.space_around"
+        },
+        {
+          "value": "evenly",
+          "label": "t:options.space_evenly"
+        }
+      ],
+      "default": "start",
+      "label": "t:settings.justify"
+    },
+    {
+      "type": "range",
+      "id": "gap_x",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 10,
+      "label": "t:settings.column_gap"
+    },
+    {
+      "type": "range",
+      "id": "gap_y",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 10,
+      "label": "t:settings.row_gap"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_line_separator",
+      "default": true,
+      "label": "t:settings.show_separator_line"
+    },
+    {
+      "type": "header",
+      "content": "t:content.colors"
+    },
+    {
+      "type": "checkbox",
+      "id": "inherit_color_scheme",
+      "label": "t:settings.inherit_color_scheme",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "scheme_background",
+      "label": "t:settings.background",
+      "default": "#FFFFFF",
+      "alpha": true,
+      "visible_if": "{{ block.settings.inherit_color_scheme == false }}"
+    },
+    {
+      "type": "color_background",
+      "id": "scheme_background_gradient",
+      "label": "t:settings.background_gradient",
+      "info": "t:info.background_gradient_info",
+      "visible_if": "{{ block.settings.inherit_color_scheme == false }}"
+    },
+    {
+      "type": "color",
+      "id": "scheme_foreground_heading",
+      "label": "t:settings.headings",
+      "default": "#000000",
+      "alpha": true,
+      "visible_if": "{{ block.settings.inherit_color_scheme == false }}"
+    },
+    {
+      "type": "color",
+      "id": "scheme_foreground",
+      "label": "t:settings.text",
+      "default": "#000000",
+      "alpha": true,
+      "visible_if": "{{ block.settings.inherit_color_scheme == false }}"
+    },
+    {
+      "type": "color",
+      "id": "scheme_primary",
+      "label": "t:settings.primary_color",
+      "default": "#000F9F",
+      "alpha": true,
+      "visible_if": "{{ block.settings.inherit_color_scheme == false }}"
+    },
+    {
+      "type": "color",
+      "id": "scheme_primary_hover",
+      "label": "t:settings.primary_hover_color",
+      "default": "#000000",
+      "alpha": true,
+      "visible_if": "{{ block.settings.inherit_color_scheme == false }}"
+    },
+    {
+      "type": "color",
+      "id": "scheme_border",
+      "label": "t:settings.borders",
+      "default": "#E6E6E6",
+      "alpha": true,
+      "visible_if": "{{ block.settings.inherit_color_scheme == false }}"
+    },
+    {
+      "type": "color",
+      "id": "scheme_shadow",
+      "label": "t:settings.shadow_color",
+      "default": "#000000",
+      "alpha": true,
+      "visible_if": "{{ block.settings.inherit_color_scheme == false }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 10,
+      "label": "t:settings.top"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 10,
+      "label": "t:settings.bottom"
+    },
+    {
+      "type": "range",
+      "id": "padding_right",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 10,
+      "label": "t:settings.right"
+    },
+    {
+      "type": "range",
+      "id": "padding_left",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 10,
+      "label": "t:settings.left"
+    },
+    {
+      "type": "header",
+      "content": "Announcement Layout & Swiper"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_carousel",
+      "label": "Enable carousel layout",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "announcement_width",
+      "label": "Announcement width",
+      "options": [
+        {
+          "value": "custom",
+          "label": "Custom max width"
+        },
+        {
+          "value": "full",
+          "label": "Full width"
+        }
+      ],
+      "default": "custom",
+      "visible_if": "{{ block.settings.enable_carousel == true }}"
+    },
+    {
+      "type": "range",
+      "id": "announcement_max_width",
+      "min": 300,
+      "max": 1400,
+      "step": 20,
+      "unit": "px",
+      "label": "Announcement max width",
+      "default": 680,
+      "visible_if": "{{ block.settings.enable_carousel == true and block.settings.announcement_width == 'custom' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Auto-rotate announcements",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_carousel == true }}"
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "label": "Change every",
+      "default": 5,
+      "visible_if": "{{ block.settings.enable_carousel == true }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "loop",
+      "label": "Infinite loop",
+      "default": true,
+      "visible_if": "{{ block.settings.enable_carousel == true }}"
+    },
+    {
+      "type": "select",
+      "id": "effect",
+      "label": "Slide effect",
+      "options": [
+        {
+          "value": "slide",
+          "label": "Slide"
+        },
+        {
+          "value": "fade",
+          "label": "Fade"
+        }
+      ],
+      "default": "slide",
+      "visible_if": "{{ block.settings.enable_carousel == true }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_nav",
+      "label": "Show navigation arrows",
+      "default": true,
+      "visible_if": "{{ block.settings.enable_carousel == true }}"
+    },
+    {
+      "type": "range",
+      "id": "nav_arrow_size",
+      "label": "Arrow size",
+      "min": 8,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 12,
+      "visible_if": "{{ block.settings.show_nav == true and block.settings.enable_carousel == true }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.announcement",
+      "category": "t:categories.header"
+    }
+  ]
+}
+{% endschema %}

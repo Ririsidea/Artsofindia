@@ -1,45 +1,58 @@
-{% comment %}
-  A snippet for text that stretches to fit the full width of it's container.
-  @param [string] text - text to be rendered
-{% endcomment %}
+{%- doc -%}
+  Renders text that stretches to fit the full width of its container.
+
+  @param {string} [text] - The text to be rendered.
+  @param {object} [block] - The block object
+
+  @example
+  {% render 'jumbo-text', text: block.settings.text %}
+{%- enddoc -%}
 
 {% liquid
-  assign shown_text = text | default: block.settings.text
+  assign bl_stts = block.settings
+  assign shown_text = text | default: bl_stts.text
   assign descenders = 'alphabetic'
   assign trim = 'trim-both'
+  assign cap_text = false
 
-  unless block.settings.case == 'uppercase'
+  unless bl_stts.case == 'uppercase'
     if shown_text contains 'g' or shown_text contains 'j' or shown_text contains 'p' or shown_text contains 'q' or shown_text contains 'y'
       assign descenders = 'text'
+      assign cap_text = true
     endif
   endunless
 
   assign text_trim = trim | append: ' cap ' | append: descenders
   assign shown_text_with_line_breaks = shown_text | newline_to_br
   assign text_with_lines = shown_text_with_line_breaks | split: '<br />'
-  assign nudge = '-0.04em'
 %}
 
 {% capture attributes %}
   style="
-    --font-family: var(--font-{{ block.settings.font | default: 'accent'}}--family);
-    --font-weight: var(--font-{{ block.settings.font | default: 'accent'}}--weight);
-    {% if block.settings.font == 'body' %}
+    --font-family: var(--font-{{ bl_stts.font | default: 'body'}}--family);
+    {% if bl_stts.font_weight != blank and bl_stts.font_weight != 'default' %}
+      --font-weight: {{ bl_stts.font_weight }};
+    {% else %}
+      --font-weight: var(--font-{{ bl_stts.font | default: 'body'}}--weight);
+    {% endif %}
+    {% if bl_stts.font == 'body' %}
       --color: var(--color-foreground);
     {% else %}
       --color: var(--color-foreground-heading);
     {% endif %}
-    --text-align: {{ block.settings.alignment | default: 'left' }};
-    {% if block.settings.alignment == "left" %}
-      --margin-left-nudge: {{nudge}};
-    {% elsif block.settings.alignment == "right" %}
-      --margin-right-nudge: {{nudge}};
-    {% endif %}
-    --line-height: {{ block.settings.line_height | default: '1' }};
-    --letter-spacing: {{ block.settings.letter_spacing | default: '-0.03em' }};
-    --text-transform: {{ block.settings.case | default: 'none' }};
+    --text-align: {{ bl_stts.alignment | default: 'left' }};
+    --line-height: {{ bl_stts.line_height | default: '1' }};
+    --letter-spacing: {{ bl_stts.letter_spacing | default: '-0.03em' }};
+    --text-transform: {{ bl_stts.case | default: 'none' }};
     --text-trim: {{text_trim}};
+    {%- if bl_stts.enable_text_shadow -%}
+    --text-shadow-left: {{ bl_stts.shadow_left | append: 'px' }};
+    --text-shadow-top: {{ bl_stts.shadow_top | append: 'px' }};
+    --text-shadow-blur: {{ bl_stts.shadow_blur | append: 'px' }};
+    --text-shadow-color: {% if bl_stts.shadow_color_gradient %}{{ bl_stts.shadow_color_gradient }}{% else %}{{ bl_stts.shadow_color }}{% endif %};
+    {%- endif -%}
   "
+  data-cap-text="{{ cap_text }}"
   {{ block.shopify_attributes }}
 {% endcapture %}
 
@@ -47,15 +60,30 @@
   If the jumbo text is not wrapped inside its own container, the overflow calculation does not always work correctly
   (looks like some weird off-by-one error when comparing sizes).
 {% endcomment %}
-<div class="jumbo-text__container">
+<div 
+  class="
+    jumbo-text__container size-style
+    {% if bl_stts.text_effect == 'scroll' %}jumbo-text--scroll{% endif %}
+    {% if bl_stts.inherit_color_scheme == false %}color-scheme-custom{% endif %}
+  "
+  style="
+    {% render 'size-style', settings: bl_stts %}
+    {% if bl_stts.inherit_color_scheme == false %}
+      {% render 'color-scheme-style', settings: bl_stts %}
+    {% endif %}
+  "
+>
+  {% if bl_stts.text_effect == 'scroll' %}
+    <div class="jumbo-text__scroll-space" aria-hidden="true"></div>
+  {% endif %}
   {% if text != blank %}
     <jumbo-text {{ attributes }}>{{ text }}</jumbo-text>
   {% else %}
+    <span class="visually-hidden">{{ shown_text }}</span>
     <jumbo-text
       {{ attributes }}
-      aria-label="{{ shown_text }}"
-      data-text-effect="{{ block.settings.text_effect }}"
-      data-animation-repeat="{{ block.settings.animation_repeat }}"
+      data-text-effect="{{ bl_stts.text_effect }}"
+      data-animation-repeat="{{ bl_stts.animation_repeat }}"
     >
       {%- assign char_index = 0 -%}
       {%- for line in text_with_lines -%}
@@ -63,9 +91,11 @@
           <br>
         {%- endif -%}
         <span
-          class="jumbo-text-line"
+          class="jumbo-text-line{% if bl_stts.enable_text_shadow %} jumbo-text-shadow{% endif %}"
           style="--line-index: {{ forloop.index }};"
           data-testid="jumbo-text-line"
+          aria-hidden="true"
+          data-text="{{ shown_text }}"
         >
           {%- assign chars = line | split: ' ' | join: ' ' | split: '' -%}
           {%- for char in chars -%}
@@ -92,90 +122,3 @@
     </jumbo-text>
   {% endif %}
 </div>
-
-<script
-  src="{{ 'jumbo-text.js' | asset_url }}"
-  type="module"
-></script>
-
-{% stylesheet %}
-  .jumbo-text__container {
-    width: 100%;
-  }
-
-  jumbo-text {
-    display: block;
-    font-family: var(--font-family, inherit);
-    font-style: var(--font-style, normal);
-    color: var(--color, inherit);
-    font-weight: var(--font-weight, inherit);
-    letter-spacing: var(--letter-spacing, -0.02em);
-    line-height: var(--line-height, 1);
-    opacity: 0;
-    text-align: var(--text-align);
-    text-box: var(--text-trim, trim-end cap text);
-    text-transform: var(--text-transform, none);
-    transition: opacity 0.3s ease;
-    white-space: pre;
-    width: 100%;
-    will-change: font-size;
-    margin-left: var(--margin-left-nudge, 0);
-    margin-right: var(--margin-right-nudge, 0);
-    overflow: visible;
-  }
-
-  jumbo-text.ready {
-    opacity: 1;
-  }
-
-  jumbo-text[data-cap-text='true'] {
-    text-box-edge: cap text;
-  }
-
-  .jumbo-text-space {
-    display: inline-flex;
-    width: 0.5ch;
-  }
-
-  :is(.jumbo-text-char, .jumbo-text-line) {
-    display: inline-flex;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    /* Blur effect */
-    [data-text-effect='blur'] {
-      filter: blur(20px);
-      opacity: 0.5;
-      scale: 1.05;
-      transition: filter 1.6s var(--animation-timing-fade-in), opacity 1.3s var(--animation-timing-fade-in),
-        scale 1.6s var(--animation-timing-fade-in);
-    }
-
-    .jumbo-text-visible[data-text-effect='blur'] {
-      filter: blur(0);
-      opacity: 1;
-      scale: 1;
-    }
-
-    /* Reveal effect */
-    .ready[data-text-effect='reveal'],
-    .ready[data-text-effect='reveal'] .jumbo-text-line {
-      overflow: hidden;
-    }
-
-    .ready[data-text-effect='reveal'] .jumbo-text-char {
-      transform: translateY(100%);
-    }
-
-    .jumbo-text-visible[data-text-effect='reveal'] .jumbo-text-char {
-      transition: transform 0.5s var(--animation-timing-fade-in) calc(var(--line-index) * 0.05s);
-      transform: translateY(0);
-    }
-
-    .jumbo-text-visible[data-text-effect='reveal'],
-    .jumbo-text-visible[data-text-effect='reveal'] .jumbo-text-line {
-      overflow: visible;
-      transition: overflow 0s linear 0.75s;
-    }
-  }
-{% endstylesheet %}

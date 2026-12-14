@@ -1,140 +1,87 @@
+{% comment %}
+  {{ 'component-article-card.css' | asset_url | stylesheet_tag }}
+  {{ 'section-main-blog.css' | asset_url | stylesheet_tag }}
+{% endcomment %}
 
+{%- liquid
+  assign sec_stts = section.settings
+  assign limit = sec_stts.limit_blog_posts
+-%}
 
-<script
-  src="{{ 'blog-posts-list.js' | asset_url }}"
-  type="module"
-></script>
-
-<blog-posts-list section-id="{{ section.id }}">
-  <div class="section-background color-{{ section.settings.color_scheme }}"></div>
+<div class="blog-posts-wrapper">
+  <div class="section-background color-{{ sec_stts.color_scheme }}"></div>
   <div
     class="
       section
-      color-{{ section.settings.color_scheme }}
+      section--{{ sec_stts.section_width }}
+      color-{{ sec_stts.color_scheme }}
       blog-posts
       spacing-style
+      spacing-style--section
       size-style
     "
-    style="{% render 'spacing-style', settings: section.settings %}"
+    style="
+      {% if sec_stts.section_width == 'custom' %}
+        --page-content-width: {{ sec_stts.page_width_custom | divided_by: 10 }}rem;
+        --page-width: calc(var(--page-content-width) + var(--page-margin) * 2);
+      {% endif %}
+      --columns-gap: {{ sec_stts.columns_gap }}px;
+      --blog-post-container-gap: {{ sec_stts.blog_post_gap }}px;
+      --blog-post-container-gap-mobile: {{ sec_stts.blog_post_gap_mobile }}px;
+      {% render 'spacing-style', settings: sec_stts, type: 'section' %}
+    "
   >
-    {% content_for 'blocks' %}
+    {% content_for 'block', type: '_blog-post-header', id: 'blog-post-header' %}
 
-    {%- paginate blog.articles by 12 -%}
-      <span ref="viewMorePrevious"></span>
-      <div
-        ref="grid"
-        last-page="{{ paginate.pages }}"
-        class="blog-posts-container"
-      >
-        {% for article in blog.articles %}
-          <div
-            class="blog-post-item"
-            ref="cards[]"
-            data-page="{{ paginate.current_page }}"
-          >
-            {% content_for 'block', id: 'static-blog-post-card', type: '_blog-post-card', article: article %}
-          </div>
-        {% endfor %}
-      </div>
-      <span ref="viewMoreNext"></span>
-    {%- endpaginate -%}
+    <side-drawer-opener class="toggle-sidebar" data-side-drawer="#Drawer-Blog-Sidebar">
+      <button class="button--drawer focus-inset">
+        <span class="svg-wrapper">
+          {% render 'icon-sidebar' %}
+        </span>
+      </button>
+    </side-drawer-opener>
+
+    <div class="blog-posts__main grid">
+      {% content_for 'block', id: 'static-blog-post-sidebar', type: '_blog-post-sidebar' %}
+      {%- paginate blog.articles by limit -%}
+        <div class="blog-posts-container grid-spacing">
+          {%- for article in blog.articles -%}
+            {% if forloop.first == true %}
+              {%- assign first = true -%}
+            {% else %}
+              {%- assign first = false -%}
+            {% endif %}
+            <div
+              class="blog-post-item"
+              data-page="{{ paginate.current_page }}"
+            >
+              {% content_for 'block',
+                id: 'static-blog-post-card',
+                type: '_blog-post-card',
+                article: article,
+                first: first,
+                index: forloop.index
+              %}
+            </div>
+          {%- endfor -%}
+
+          {%- if paginate.pages > 1 -%}
+            {%- render 'pagination', paginate: paginate, settings: sec_stts, suffix: 'pagination' -%}
+          {%- endif -%}
+        </div>
+      {%- endpaginate -%}
+    </div>
+
+    <div class="blog-posts__content">
+      {% content_for 'blocks' %}
+    </div>
   </div>
-</blog-posts-list>
-
-{% stylesheet %}
-  /**
-   * Blog posts page layout
-   */
-  .blog-posts {
-    --page-content-width: var(--narrow-page-width);
-    --page-width: calc(var(--page-content-width) + (var(--page-margin) * 2));
-    --columns-gap: 36px;
-    --rows-gap: 36px;
-  }
-  .blog-posts-container {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 1rem;
-    width: 100%;
-    column-gap: var(--columns-gap);
-    row-gap: var(--rows-gap);
-  }
-
-  /**
-   * Apart from the first and second rows in the grid, all remaining blog posts
-   * are arranged in a three-column layout:
-   * +------------+------------+-------------+
-   * |            |            |             |
-   * |  (span 2)  |  (span 2)  |  (span 2)   |
-   * |            |            |             |
-   * +------------+------------+-------------+
-   */
-  .blog-post-item {
-    grid-column: span 2;
-    --blog-post-card-scale: 0.6;
-
-    @media screen and (width < 750px) {
-      grid-column: span 6;
-      --blog-post-card-scale: 0.5;
-    }
-  }
-
-  /**
-   * The second row of blog posts has two columns:
-   * +-------------------+-------------------+
-   * |                   |                   |
-   * |  (column span 3)  |  (column span 3)  |
-   * |                   |                   |
-   * +-------------------+-------------------+
-   */
-  .blog-post-item:nth-child(2),
-  .blog-post-item:nth-child(3) {
-    grid-column: span 3;
-    --blog-post-card-scale: 0.8;
-
-    @media screen and (width < 750px) {
-      grid-column: span 6;
-      --blog-post-card-scale: 0.5;
-    }
-  }
-
-  /**
-   * The first row of blog posts has only one column:
-   * +---------------------------------------+
-   * |                                       |
-   * |           (1 column span 6)           |
-   * |                                       |
-   * +---------------------------------------+
-   */
-  .blog-post-item:first-child {
-    grid-column: span 6;
-    --blog-post-card-scale: 1;
-  }
-
-  /**
-   * When there's no image, the blog post item has a border.
-   */
-  .blog-post-item {
-    border: 1px solid rgba(from var(--color-foreground) r g b / 0.2);
-    padding: 0 1rem 1rem;
-  }
-  .blog-post-item:has(.blog-post-card__image-container) {
-    border: none;
-    padding: 0;
-  }
-
-  .blog-posts-container .blog-post-item {
-    transition: transform 180ms ease;
-  }
-
-  .blog-posts-container .blog-post-item:hover {
-    transform: translateY(-2px);
-  }
-{% endstylesheet %}
+</div>
 
 {% schema %}
 {
-  "name": "t:names.blog_posts",
+  "name": "t:names.blog",
+  "tag": "section",
   "blocks": [
     {
       "type": "@theme"
@@ -167,10 +114,195 @@
       "type": "_divider"
     }
   ],
-  "disabled_on": {
-    "groups": ["header"]
-  },
   "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:content.blog_content"
+    },
+    {
+      "type": "header",
+      "content": "t:content.size"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:settings.width",
+      "options": [
+        {
+          "value": "page-width",
+          "label": "t:options.page"
+        },
+        {
+          "value": "full-width",
+          "label": "t:options.full"
+        },
+        {
+          "value": "custom",
+          "label": "t:options.custom"
+        }
+      ],
+      "default": "page-width"
+    },
+    {
+      "type": "range",
+      "id": "page_width_custom",
+      "min": 1000,
+      "max": 2000,
+      "step": 10,
+      "default": 1570,
+      "unit": "px",
+      "label": "t:settings.page_width",
+      "visible_if": "{{ section.settings.section_width == 'custom' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.sidebar_layout"
+    },
+    {
+      "type": "range",
+      "id": "columns_gap",
+      "label": "t:settings.gap",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "t:content.blog_post_layout"
+    },
+    {
+      "type": "range",
+      "id": "limit_blog_posts",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "label": "t:settings.limit_blog_posts",
+      "default": 7
+    },
+    {
+      "type": "range",
+      "id": "blog_post_gap",
+      "label": "t:settings.gap",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "blog_post_gap_mobile",
+      "label": "t:settings.mobile_gap",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "t:content.pagination_layout"
+    },
+    {
+      "type": "select",
+      "id": "pagination_alignment",
+      "label": "t:settings.alignment",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "t:options.left"
+        },
+        {
+          "value": "center",
+          "label": "t:options.center"
+        },
+        {
+          "value": "flex-end",
+          "label": "t:options.right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "pagination_icons_type",
+      "label": "t:settings.pagination_type",
+      "options": [
+        {
+          "value": "arrows",
+          "label": "t:options.arrows"
+        },
+        {
+          "value": "chevron",
+          "label": "t:options.chevrons"
+        }
+      ],
+      "default": "arrows"
+    },
+    {
+      "type": "select",
+      "id": "border",
+      "label": "t:settings.borders",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:options.none"
+        },
+        {
+          "value": "solid",
+          "label": "t:options.solid"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "range",
+      "id": "border_width",
+      "min": 0,
+      "max": 10,
+      "step": 0.5,
+      "unit": "px",
+      "label": "t:settings.border_width",
+      "default": 1,
+      "visible_if": "{{ section.settings.border != 'none' }}"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "t:settings.border_radius",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ section.settings.border != 'none' }}"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start-pagination",
+      "label": "t:settings.padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end-pagination",
+      "label": "t:settings.padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "t:content.appearance"
+    },
     {
       "type": "color_scheme",
       "id": "color_scheme",
@@ -195,6 +327,26 @@
       "type": "range",
       "id": "padding-block-end",
       "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-start",
+      "label": "t:settings.left",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-end",
+      "label": "t:settings.right",
       "min": 0,
       "max": 100,
       "step": 1,

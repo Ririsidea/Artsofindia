@@ -1,22 +1,31 @@
-
-
-<div class="section-background color-{{ section.settings.color_scheme }}"></div>
-<div
-  class="section section--{{ section.settings.section_width }} spacing-style {% if section.settings.color_scheme != blank %}color-{{ section.settings.color_scheme }}{% endif %}"
-  style="{% render 'spacing-padding', settings: section.settings %}"
->
-  {{ section.settings.custom_liquid }}
+<div class="color-{{ section.settings.color_scheme }}">
+  <div class="spacing-style spacing-style--section"
+    style="
+      {% render 'spacing-style', settings: section.settings, type: 'section' %}
+    "
+  >
+    {{ section.settings.custom_liquid }}
+  </div>
 </div>
 
 {% schema %}
 {
   "name": "t:names.custom_liquid",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["custom.popup", "aside"]
+  },
   "settings": [
     {
       "type": "liquid",
       "id": "custom_liquid",
-      "label": "t:settings.custom_liquid",
-      "info": "t:info.custom_liquid"
+      "label": "t:settings.liquid_code",
+      "info": "t:info.liquid_code_info"
+    },
+    {
+      "type": "header",
+      "content": "t:content.colors"
     },
     {
       "type": "color_scheme",
@@ -25,43 +34,47 @@
       "default": "scheme-1"
     },
     {
-      "type": "select",
-      "id": "section_width",
-      "label": "t:settings.width",
-      "options": [
-        {
-          "value": "page-width",
-          "label": "t:options.page"
-        },
-        {
-          "value": "full-width",
-          "label": "t:options.full"
-        }
-      ],
-      "default": "page-width"
-    },
-    {
       "type": "header",
       "content": "t:content.padding"
     },
     {
       "type": "range",
-      "id": "padding-block-start",
-      "label": "t:settings.top",
+      "id": "padding_block_start",
       "min": 0,
       "max": 100,
       "step": 1,
       "unit": "px",
+      "label": "t:settings.top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_block_end",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "t:settings.bottom",
+      "default": 52
+    },
+    {
+      "type": "range",
+      "id": "padding_inline_start",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "t:settings.left",
       "default": 0
     },
     {
       "type": "range",
-      "id": "padding-block-end",
-      "label": "t:settings.bottom",
+      "id": "padding_inline_end",
       "min": 0,
       "max": 100,
       "step": 1,
       "unit": "px",
+      "label": "t:settings.right",
       "default": 0
     }
   ],

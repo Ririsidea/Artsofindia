@@ -1,0 +1,411 @@
+/* Scroll columns */
+scroll-columns {
+  --progress: 0;
+  display: block;
+  width: 100%;
+  color: var(--color-foreground);
+}
+
+.scroll-columns__sticky {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  background: var(--color-background);
+}
+
+.scroll-columns__intro {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 6.4rem 2rem 4.8rem;
+  text-align: center;
+}
+
+.scroll-columns__intro-inner {
+  width: min(100%, var(--intro-width));
+  max-width: 100%;
+  min-width: 0;
+  pointer-events: none;
+}
+
+.scroll-columns__eyebrow {
+  width: 100%;
+  max-width: 100%;
+}
+
+.scroll-columns__eyebrow :is(p, h1, h2, h3, h4, h5, h6, ul, ol),
+.scroll-columns__heading :is(p, h1, h2, h3, h4, h5, h6, ul, ol) {
+  margin: 0;
+}
+
+.scroll-columns__eyebrow :is(p, ul, ol) + :is(p, ul, ol),
+.scroll-columns__heading :is(p, ul, ol) + :is(p, ul, ol) {
+  margin-top: 0.35em;
+}
+
+.scroll-columns__eyebrow a,
+.scroll-columns__heading a {
+  color: inherit;
+  pointer-events: auto;
+}
+
+.scroll-columns__heading {
+  width: 100%;
+  max-width: 100%;
+}
+
+.scroll-columns__eyebrow.spacing-style,
+.scroll-columns__heading.spacing-style,
+.scroll-columns__title.spacing-style {
+  margin-block-start: 0;
+  margin-inline: 0;
+  margin-block-end: var(--margin-block-end, 0px);
+}
+
+.scroll-columns__intro a,
+.scroll-columns__link {
+  position: relative;
+  z-index: 2;
+  color: var(--color, inherit);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.scroll-columns__intro a.scroll-columns__link[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (min-width: 1025px) {
+  .scroll-columns__link.link--reveal {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+    color: transparent !important;
+  }
+
+  .scroll-columns__link.link--reveal .text-mask {
+    display: block;
+    position: absolute;
+    inset: 0;
+    color: var(--color, var(--color-primary));
+    transition: transform var(--animation-slowest-smooth);
+    transform: translateY(100%);
+  }
+
+  .scroll-columns__link.link--reveal:hover .text-mask {
+    transform: translateY(0);
+  }
+}
+
+.scroll-columns__sticky,
+.scroll-columns__intro,
+.scroll-columns__intro-inner,
+.scroll-columns__row,
+.scroll-columns__card,
+.scroll-columns__frame {
+  box-sizing: border-box;
+}
+
+.scroll-columns__row {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  grid-template-rows: auto;
+  align-items: start;
+  gap: var(--gap);
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding-inline: var(--row-inset);
+}
+
+@media (max-width: 1024px) {
+  .scroll-columns__row {
+    gap: calc(var(--gap) * 0.75);
+  }
+}
+
+@media (max-width: 749px) {
+  .scroll-columns__row {
+    gap: calc(var(--gap) * 0.5);
+  }
+}
+
+.scroll-columns__card {
+  position: relative;
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  aspect-ratio: var(--card-ratio, 0.8);
+  overflow: hidden;
+  color: var(--card-color);
+  text-decoration: none;
+  border-radius: var(--card-radius);
+  outline: none;
+}
+
+.scroll-columns__card:focus-visible {
+  outline: 2px solid var(--card-color);
+  outline-offset: -6px;
+}
+
+.scroll-columns__frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: rgb(var(--color-foreground-rgb) / 0.06);
+}
+
+.scroll-columns__frame :is(img, svg).scroll-columns__media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  transform: scale(1);
+  transition: transform 0.7s ease;
+}
+
+scroll-columns[data-zoom='true'] .scroll-columns__card:is(:hover, :focus-within) .scroll-columns__media {
+  transform: scale(1.06);
+}
+
+.scroll-columns__shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, var(--overlay-color) 0%, transparent 62%);
+  opacity: calc(var(--overlay) / 100);
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.scroll-columns__content {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: var(--content-justify);
+  align-items: var(--content-items);
+  padding: var(--content-pad-top) var(--content-pad-right) var(--content-pad-bottom) var(--content-pad-left);
+  text-align: var(--content-align);
+  pointer-events: none;
+}
+
+.scroll-columns__title {
+  max-width: 100%;
+  font-family: var(--font-body--family);
+  font-style: var(--font-body--style);
+  font-size: var(--title-size);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: var(--title-tracking);
+  text-transform: var(--card-case);
+}
+
+.scroll-columns__reveal {
+  display: grid;
+  grid-template-rows: 1fr;
+  width: min(100%, var(--description-width));
+}
+
+.scroll-columns__reveal-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.scroll-columns__description {
+  margin-top: 0;
+  font-family: var(--font-body--family);
+  font-style: var(--font-body--style);
+  font-size: var(--description-size);
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0;
+  text-transform: none;
+  text-wrap: pretty;
+}
+
+.scroll-columns__description :is(p, ul, ol) {
+  margin: 0;
+}
+
+.scroll-columns__description :is(p, ul, ol) + :is(p, ul, ol) {
+  margin-top: 0.6rem;
+}
+
+.scroll-columns__empty {
+  display: grid;
+  place-items: center;
+  min-height: 18rem;
+  padding: 2rem;
+  color: var(--color-foreground);
+  font-family: var(--font-body--family);
+  font-size: 1.4rem;
+  text-align: center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  scroll-columns[data-description='hover'] .scroll-columns__reveal {
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.45s ease;
+  }
+
+  scroll-columns[data-description='hover'] .scroll-columns__description {
+    opacity: 0;
+    transform: translateY(-0.4rem);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+
+  scroll-columns[data-description='hover'] .scroll-columns__card:is(:hover, :focus-within, .is-open) .scroll-columns__reveal {
+    grid-template-rows: 1fr;
+  }
+
+  scroll-columns[data-description='hover'] .scroll-columns__card:is(:hover, :focus-within, .is-open) .scroll-columns__description {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.06s;
+  }
+
+  scroll-columns[data-description='hover'] .scroll-columns__card:is(:hover, :focus-within, .is-open) .scroll-columns__shade,
+  scroll-columns[data-description='always'] .scroll-columns__shade {
+    opacity: calc(var(--overlay-hover) / 100);
+  }
+}
+
+scroll-columns[data-description='always'] .scroll-columns__shade {
+  opacity: calc(var(--overlay-hover) / 100);
+}
+
+@media (max-width: 989px) {
+  .scroll-columns__intro {
+    padding: 4rem 1.6rem 2.8rem;
+  }
+
+  .scroll-columns__row {
+    height: auto;
+    grid-template-columns: repeat(var(--columns-mobile), minmax(0, 1fr));
+  }
+
+  scroll-columns[data-mobile-layout='swipe'] .scroll-columns__row {
+    display: flex;
+    grid-template-columns: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  scroll-columns[data-mobile-layout='swipe'] .scroll-columns__row::-webkit-scrollbar {
+    display: none;
+  }
+
+  scroll-columns[data-mobile-layout='swipe'] .scroll-columns__card {
+    flex: 0 0 min(82%, 42rem);
+    scroll-snap-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @media (min-width: 990px) {
+    scroll-columns[data-animate='true']:not([data-preview]) {
+      height: var(--scroll-track);
+      min-height: var(--scroll-track);
+    }
+
+    scroll-columns[data-animate='true']:not([data-preview]) .scroll-columns__sticky {
+      position: sticky;
+      top: var(--sticky-offset);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      height: auto;
+      min-height: calc(100svh - var(--sticky-offset));
+      overflow: clip;
+    }
+
+    scroll-columns[data-animate='true']:not([data-preview]) .scroll-columns__intro {
+      position: absolute;
+      inset: 0;
+      height: auto;
+      padding: 2.4rem max(1.6rem, var(--row-inset));
+      padding-bottom: calc(2.4rem + (var(--progress) * var(--row-height, var(--panel-height)) * var(--heading-lift)));
+      pointer-events: none;
+    }
+
+    scroll-columns[data-animate='true']:not([data-preview]) .scroll-columns__row {
+      position: relative;
+      height: auto;
+      grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    }
+
+    scroll-columns[data-animate='true']:not([data-preview]) .scroll-columns__card {
+      height: auto;
+      transform: translate3d(0, calc((1 - var(--progress)) * (var(--rise) + (var(--index, 0) * var(--stagger)))), 0);
+      will-change: transform;
+    }
+  }
+
+  @media (max-width: 989px) {
+    scroll-columns[data-animate='true'][data-mobile-animate='true']:not([data-preview]) {
+      height: var(--scroll-track);
+      min-height: var(--scroll-track);
+    }
+
+    scroll-columns[data-animate='true'][data-mobile-animate='true']:not([data-preview]) .scroll-columns__sticky {
+      position: sticky;
+      top: var(--sticky-offset);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      height: auto;
+      min-height: calc(100svh - var(--sticky-offset));
+      overflow: clip;
+    }
+
+    scroll-columns[data-animate='true'][data-mobile-animate='true']:not([data-preview]) .scroll-columns__intro {
+      position: absolute;
+      inset: 0;
+      height: auto;
+      padding: 1.6rem;
+      padding-bottom: calc(1.6rem + (var(--progress) * var(--row-height, var(--panel-height)) * var(--heading-lift)));
+      pointer-events: none;
+    }
+
+    scroll-columns[data-animate='true'][data-mobile-animate='true']:not([data-preview]) .scroll-columns__row {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+      height: auto;
+      overflow: visible;
+    }
+
+    scroll-columns[data-animate='true'][data-mobile-animate='true']:not([data-preview]) .scroll-columns__card {
+      flex: none;
+      height: auto;
+      scroll-snap-align: none;
+      transform: translate3d(0, calc((1 - var(--progress)) * (var(--rise) + (var(--index, 0) * var(--stagger)))), 0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-columns__media,
+  .scroll-columns__shade,
+  .scroll-columns__reveal,
+  .scroll-columns__description {
+    transition: none;
+  }
+}

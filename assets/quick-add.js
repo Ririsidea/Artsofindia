@@ -1,205 +1,116 @@
-import { morph } from '@theme/morph';
-import { Component } from '@theme/component';
-import { CartUpdateEvent, ThemeEvents } from '@theme/events';
-import { DialogComponent, DialogCloseEvent } from '@theme/dialog';
-import { mediaQueryLarge, isMobileBreakpoint } from '@theme/utilities';
+if (!customElements.get('quick-add-modal')) {
+  customElements.define('quick-add-modal', class QuickAddModal extends ModalDialog {
+    constructor() {
+      super();
+      this.modalContent = this.querySelector('#QuickStandardModal');
 
-export class QuickAddComponent extends Component {
-  /** @type {AbortController | null} */
-  #abortController = null;
-  /** @type {Document | null} */
-  #cachedProductHtml = null;
-
-  get cachedProductHtml() {
-    return this.#cachedProductHtml;
-  }
-
-  get productPageUrl() {
-    return /** @type {HTMLAnchorElement} */ (this.closest('product-card')?.querySelector('a[ref="productCardLink"]'))
-      ?.href;
-  }
-
-  connectedCallback() {
-    super.connectedCallback();
-
-    mediaQueryLarge.addEventListener('change', this.#closeQuickAddModal);
-  }
-
-  disconnectedCallback() {
-    super.disconnectedCallback();
-
-    mediaQueryLarge.removeEventListener('change', this.#closeQuickAddModal);
-  }
-
-  /**
-   * Handles quick add button click
-   * @param {Event} event - The click event
-   */
-  handleClick = async (event) => {
-    event.preventDefault();
-
-    if (!this.#cachedProductHtml) {
-      await this.fetchProductPage(this.productPageUrl);
+      this.addEventListener('product-info:loaded', ({ target }) => {
+        target.addPreProcessCallback(this.preprocessHTML.bind(this));
+      });
     }
 
-    if (this.#cachedProductHtml) {
-      // Create a fresh copy of the cached HTML to avoid modifying the original
-      const freshHtmlCopy = new DOMParser().parseFromString(
-        this.#cachedProductHtml.documentElement.outerHTML,
-        'text/html'
-      );
+    hide(preventFocus = false) {
+      const cartNotification = document.querySelector('cart-drawer');
+      if (cartNotification) cartNotification.setActiveElement(this.openedBy);
+      setTimeout(() => this.modalContent.innerHTML = '', 500);
 
-      await this.updateQuickAddModal(freshHtmlCopy);
+      if (preventFocus) this.openedBy = null;
+      super.hide();
     }
 
-    this.#openQuickAddModal();
-  };
+    show(opener) {
+      opener.setAttribute('aria-disabled', true);
+      opener.classList.add('loading');
+      opener.querySelector('.loading__spinner').classList.remove('hidden');
 
-  /** @param {QuickAddDialog} dialogComponent */
-  #stayVisibleUntilDialogCloses(dialogComponent) {
-    this.toggleAttribute('stay-visible', true);
+      fetch(opener.getAttribute('data-product-url').split('?')[0] + '?view=quick_add')
+        .then((response) => response.text())
+        .then((responseText) => {
+          const responseHTML = new DOMParser().parseFromString(responseText, 'text/html');
+          const productElement = responseHTML.querySelector('product-info');
 
-    dialogComponent.addEventListener(DialogCloseEvent.eventName, () => this.toggleAttribute('stay-visible', false), {
-      once: true,
-    });
-  }
+          this.preprocessHTML(productElement);
+          HTMLUpdateUtility.setInnerHTML(this.modalContent, productElement.outerHTML);
+          if (typeof window.initProductSubtotals === 'function') {
+            window.initProductSubtotals(this.modalContent);
+          }
+          if (window.Shopify && Shopify.PaymentButton) Shopify.PaymentButton.init();
+          if (window.ProductModel) window.ProductModel.loadShopifyXR();
 
-  #openQuickAddModal = () => {
-    const dialogComponent = document.getElementById('quick-add-dialog');
-    if (!(dialogComponent instanceof QuickAddDialog)) return;
+          super.show(opener);
+        })
+        .finally(() => {
+          opener.removeAttribute('aria-disabled');
+          opener.classList.remove('loading');
+          opener.querySelector('.loading__spinner').classList.add('hidden');
+        });
 
-    this.#stayVisibleUntilDialogCloses(dialogComponent);
+    }
 
-    dialogComponent.showDialog();
-  };
+    preprocessHTML(productElement) {
+      productElement.classList.forEach((classApplied) => {
+        if (classApplied.startsWith('color-') || classApplied === 'gradient')
+          this.modalContent.classList.add(classApplied);
+      });
+      this.preventDuplicatedIDs(productElement);
+      this.removeDOMElements(productElement);
+      this.removeGalleryListSemantic(productElement);
+      this.preventVariantURLSwitching(productElement);
+    }
 
-  #closeQuickAddModal = () => {
-    const dialogComponent = document.getElementById('quick-add-dialog');
-    if (!(dialogComponent instanceof QuickAddDialog)) return;
+    preventVariantURLSwitching(productElement) {
+      productElement.setAttribute('data-update-url', 'false');
+    }
 
-    dialogComponent.closeDialog();
-  };
+    removeDOMElements(productElement) {
+      const pickupAvailability = productElement.querySelector('pickup-availability');
+      if (pickupAvailability) pickupAvailability.remove();
 
-  /**
-   * Fetches the product page content
-   * @param {string} productPageUrl - The URL of the product page to fetch
-   * @returns {Promise<void>}
-   * @throws {Error} If the fetch request fails or returns a non-200 response
-   */
-  async fetchProductPage(productPageUrl) {
-    if (!productPageUrl) return;
+      const shareButton = productElement.querySelector('share-button');
+      if (shareButton) shareButton.remove();
 
-    // We use this to abort the previous fetch request if it's still pending.
-    this.#abortController?.abort();
-    this.#abortController = new AbortController();
+      const productModal = productElement.querySelector('product-modal');
+      if (productModal) productModal.remove();
 
-    try {
-      const response = await fetch(productPageUrl, {
-        signal: this.#abortController.signal,
+      const modalDialog = productElement.querySelectorAll('modal-dialog');
+      if (modalDialog) modalDialog.forEach((modal) => modal.remove());
+
+      const sideDrawerOpener = productElement.querySelectorAll('side-drawer-opener');
+      if (sideDrawerOpener) {
+        sideDrawerOpener.forEach((button) => {
+          if (!button.classList.contains('product-popup-modal__opener--keep')) button.remove()
+        })
+      };
+
+      const sideDrawer = productElement.querySelectorAll('side-drawer');
+      if (sideDrawer) {
+        sideDrawer.forEach((drawer) => {
+           if (!drawer.classList.contains('product-popup-modal__drawer--keep')) drawer.remove()
+        })
+      };
+    }
+
+    preventDuplicatedIDs(productElement) {
+      const sectionId = productElement.dataset.section;
+
+      const oldId = sectionId;
+      const newId = `quickadd-${sectionId}`;
+      productElement.innerHTML = productElement.innerHTML.replaceAll(oldId, newId);
+      Array.from(productElement.attributes).forEach((attribute) => {
+        if (attribute.value.includes(oldId)) {
+          productElement.setAttribute(attribute.name, attribute.value.replace(oldId, newId));
+        }
       });
 
-      if (!response.ok) {
-        throw new Error(`Failed to fetch product page: HTTP error ${response.status}`);
-      }
-
-      const responseText = await response.text();
-      const html = new DOMParser().parseFromString(responseText, 'text/html');
-
-      // Store the HTML for later use
-      this.#cachedProductHtml = html;
-    } catch (error) {
-      if (error.name === 'AbortError') {
-        return;
-      } else {
-        throw error;
-      }
-    } finally {
-      this.#abortController = null;
-    }
-  }
-
-  /**
-   * Re-renders the variant picker.
-   * @param {Document} newHtml - The new HTML.
-   */
-  async updateQuickAddModal(newHtml) {
-    const productGrid = newHtml.querySelector('[data-product-grid-content]');
-    const modalContent = document.getElementById('quick-add-modal-content');
-
-    if (!productGrid || !modalContent) return;
-
-    if (isMobileBreakpoint()) {
-      const productDetails = productGrid.querySelector('.product-details');
-      if (!productDetails) return;
-      const productFormComponent = productGrid.querySelector('product-form-component');
-      const variantPicker = productGrid.querySelector('variant-picker');
-      const productPrice = productGrid.querySelector('product-price');
-      const productTitle = document.createElement('a');
-      productTitle.textContent = this.dataset.productTitle || '';
-
-      // Make product title as a link to the product page
-      productTitle.href = this.productPageUrl;
-
-      if (!productFormComponent || !variantPicker || !productPrice || !productTitle) return;
-
-      const productHeader = document.createElement('div');
-      productHeader.classList.add('product-header');
-
-      productHeader.appendChild(productTitle);
-      productHeader.appendChild(productPrice);
-      productGrid.appendChild(productHeader);
-      productGrid.appendChild(variantPicker);
-      productGrid.appendChild(productFormComponent);
-      productDetails.remove();
+      productElement.dataset.originalSection = sectionId;
     }
 
-    morph(modalContent, productGrid);
-  }
-}
+    removeGalleryListSemantic(productElement) {
+      const galleryList = productElement.querySelector('[id^="Slider-Gallery"]');
+      if (!galleryList) return;
 
-if (!customElements.get('quick-add-component')) {
-  customElements.define('quick-add-component', QuickAddComponent);
-}
-
-class QuickAddDialog extends DialogComponent {
-  #abortController = new AbortController();
-
-  connectedCallback() {
-    super.connectedCallback();
-
-    this.addEventListener(ThemeEvents.cartUpdate, this.handleCartUpdate, { signal: this.#abortController.signal });
-    this.addEventListener(ThemeEvents.variantUpdate, this.#updateProductTitleLink);
-  }
-
-  disconnectedCallback() {
-    super.disconnectedCallback();
-
-    this.#abortController.abort();
-  }
-
-  /**
-   * Closes the dialog
-   * @param {CartUpdateEvent} event - The cart update event
-   */
-  handleCartUpdate = (event) => {
-    if (event.detail.data.didError) return;
-    this.closeDialog();
-  };
-
-  #updateProductTitleLink = (/** @type {CustomEvent} */ event) => {
-    const anchorElement = /** @type {HTMLAnchorElement} */ (
-      event.detail.data.html?.querySelector('.view-product-title a')
-    );
-    const viewMoreDetailsLink = /** @type {HTMLAnchorElement} */ (this.querySelector('.view-product-title a'));
-    const mobileProductTitle = /** @type {HTMLAnchorElement} */ (this.querySelector('.product-header a'));
-
-    if (!anchorElement) return;
-
-    if (viewMoreDetailsLink) viewMoreDetailsLink.href = anchorElement.href;
-    if (mobileProductTitle) mobileProductTitle.href = anchorElement.href;
-  };
-}
-
-if (!customElements.get('quick-add-dialog')) {
-  customElements.define('quick-add-dialog', QuickAddDialog);
+      galleryList.setAttribute('role', 'presentation');
+      galleryList.querySelectorAll('[id^="Slide-"]').forEach((li) => li.setAttribute('role', 'presentation'));
+    }
+  });
 }

@@ -1,38 +1,15 @@
-<script
-  type="module"
-  src="{{ 'cart-note.js' | asset_url }}"
-></script>
-
-<cart-note style="display: flex;">
-  <accordion-custom class="cart-note">
-    <details
-      class="details"
-    >
-      <summary class="cart-note__summary">
-        <span class="cart-note__label h6">
-          {{ 'content.seller_note' | t }}
-        </span>
-
-        <span class="svg-wrapper icon-plus">
-          {{- 'icon-plus.svg' | inline_asset_content -}}
-        </span>
-      </summary>
-
-      <div class="details-content cart-note__inner">
-        <label
-          for="cart-note"
-          class="visually-hidden"
-        >
-          {{- 'content.seller_note' | t -}}
-        </label>
-        <textarea
-          form="cart-form"
-          on:input="/updateCartNote"
-          id="cart-note"
-          class="cart-note__instructions"
-          name="note"
-        >{{ cart.note }}</textarea>
-      </div>
-    </details>
-  </accordion-custom>
-</cart-note>
+{%- if settings.show_cart_note -%}
+  <span class="cart-note__label block font-bold" style="--mb: var(--size-9)">{{ 'content.note' | t }}</span>
+  <cart-note class="cart__note field" style="--inputs-radius: 0.5rem;">
+    <div class="field">
+      <label class="visually-hidden" for="cart-note">{{ 'content.note' | t }}</label>
+      <textarea
+        class="text-area field__input"
+        name="note"
+        form="cart"
+        id="cart-note"
+        placeholder="{{ 'content.note_placeholder' | t }}"
+      >{{ cart.note }}</textarea>
+    </div>
+  </cart-note>
+{%- endif -%}

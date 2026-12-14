@@ -2,9 +2,10 @@
 
 {% liquid
   assign image = settings.logo
-
+  assign svg = settings.logo_svg
   if block.settings.inverse and settings.logo_inverse
     assign image = settings.logo_inverse
+    assign svg = settings.logo_svg_inverse
   endif
 %}
 
@@ -21,6 +22,12 @@
         alt: shop.name,
         sizes: '(min-width: 750px) calc(var(--logo-width)), 100vw'
     -}}
+  {% endcapture %}
+{%- endif -%}
+
+{%- if svg -%}
+  {% capture logo_svg %}
+    {{- svg -}}
   {% endcapture %}
 {%- endif -%}
 
@@ -62,42 +69,14 @@
     <div class="logo-block__image-wrapper">
       {{ logo_image }}
     </div>
+  {% elsif logo_svg %}
+    <div class="logo-block__svg-wrapper">
+      {{ logo_svg }}
+    </div>
   {% else %}
-    {% render 'jumbo-text', text: shop.name %}
+     {%- render 'text', fallback_text: shop.name -%}
   {% endif %}
 </div>
-
-{% stylesheet %}
-  .logo-block {
-    width: calc(var(--logo-width) + var(--padding-inline-start) + var(--padding-inline-end));
-    max-width: 100%;
-    max-height: calc(var(--logo-height, 100%) + var(--padding-block-start) + var(--padding-block-end));
-    font-size: var(--logo-height);
-    display: flex;
-
-    @media screen and (width <= 750px) {
-      max-height: calc(
-        var(--logo-height-mobile, var(--logo-height, 100%)) + var(--padding-block-start) + var(--padding-block-end)
-      );
-      font-size: var(--logo-height-mobile, var(--logo-height));
-      width: calc(
-        var(--logo-width-mobile, var(--logo-width)) + var(--padding-inline-start) + var(--padding-inline-end)
-      );
-    }
-  }
-
-  .logo-block__image-wrapper {
-    display: flex;
-    width: 100%;
-    max-width: 100%;
-    max-height: 100%;
-  }
-
-  .logo-block__image {
-    object-fit: contain;
-    width: 100%;
-  }
-{% endstylesheet %}
 
 {% schema %}
 {
@@ -127,10 +106,6 @@
         {
           "value": "heading",
           "label": "t:options.heading"
-        },
-        {
-          "value": "accent",
-          "label": "t:options.accent"
         }
       ],
       "default": "heading",
@@ -176,7 +151,7 @@
       "id": "pixel_height",
       "label": "t:settings.height",
       "min": 16,
-      "max": 320,
+      "max": 720,
       "step": 8,
       "unit": "px",
       "default": 48,

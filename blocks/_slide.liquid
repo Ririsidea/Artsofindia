@@ -1,145 +1,376 @@
+{%- liquid
+  assign sec_stts = section.settings
+  assign block_stts = block.settings
 
-
-{%- assign block_index = section.blocks | find_index: 'id', block.id -%}
-
-{% capture children %}
-  {% liquid
-    assign preview_image = block.settings.image_1
-    if block.settings.media_type_1 == 'video'
-      assign preview_image = block.settings.video_1.preview_image
+  assign blockIndex = 0
+  for sectionBlock in section.blocks
+    assign blockIndex = blockIndex | plus: 1
+    if block.id == sectionBlock.id
+      break
     endif
-  %}
-  {% if section.settings.slide_height == 'adapt_image' and block_index == 1 and preview_image != blank %}
-    {%
-      # Great example of why it can be helpful for a section to be able to read the settings of its direct child blocks.
-      # In this case, we want the section to be able to read the image aspect ratio of the first slide and apply it to the slideshow slides and slides.
-    %}
-    {% style %}
-      .shopify-section-{{ section.id }} slideshow-slides,
-      .shopify-section-{{ section.id }} slideshow-slide {
-        min-height: {{ 1 | divided_by: preview_image.aspect_ratio | times: 100 }}vw;
-      }
-    {% endstyle %}
-  {% endif %}
+  endfor
 
-  <div class="slide__image-container">
-    {%- if block.settings.toggle_overlay -%}
-      {% render 'overlay', settings: block.settings %}
-    {%- endif -%}
+  assign media_count = 0
+
+  assign has_image_1 = false
+  assign has_image_2 = false
+  assign has_video_1 = false
+  assign has_image = false
+  assign has_video = false
+  assign has_video_multiple = false
+  assign has_media = false
+  assign media_type_1 = block_stts.media_type_1
+  if block_stts.image_1 != blank and media_type_1 == 'image'
+    assign has_image_1 = true
+  endif
+  if block_stts.image_2 != blank and media_type_1 == 'image'
+    assign has_image_2 = true
+  endif
+
+  if block_stts.image_mb_1 != blank and media_type_1 == 'image'
+    assign has_image_mb_1 = true
+  endif
+  if block_stts.image_mb_2 != blank and media_type_1 == 'image'
+    assign has_image_mb_2 = true
+  endif
+
+  if block_stts.video_1 != blank and media_type_1 == 'video'
+    assign has_video_1 = true
+  endif
+
+  if has_image_1 or has_image_2
+    assign has_image = true
+  endif
+  if has_video_1
+    assign has_video = true
+  endif
+  if has_image or has_video
+    assign has_media = true
+  endif
+
+  if blockIndex == 1 and section.index == 1
+    assign loading = 'eager'
+    assign fetchpriority = 'high'
+  else
+    assign loading = 'lazy'
+    assign fetchpriority = 'low'
+  endif
+
+  assign height_1 = block_stts.image_1.width | divided_by: block_stts.image_1.aspect_ratio | round
+  assign height_2 = block_stts.image_2.width | divided_by: block_stts.image_2.aspect_ratio | round
+  if block_stts.image_1 != blank and block_stts.image_2 != blank
+    assign media_width_desktop = 100 | divided_by: 2 | append: 'vw'
+  else
+    assign media_width_desktop = '100vw'
+  endif
+  assign media_width_mobile = '100vw'
+  assign sizes = '(min-width: 750px) ' | append: media_width_desktop | append: ', ' | append: media_width_mobile
+  assign widths = '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
+
+  assign image_behavior = sec_stts.image_behavior
+  assign element = 'div'
+  if image_behavior == 'parallax'
+    assign element = 'slideshow-animated'
+  endif
+-%}
+
+{% capture media %}
+  {%- if has_image_1 or has_image_mb_1 -%}
+    {% assign media_count = media_count | plus: 1 %}
+
+    <picture
+      class="media media--transparent h-full{% if sec_stts.image_behavior != 'none' %} animate--{{ sec_stts.image_behavior }}{% endif %}"
+      {% if image_behavior == 'parallax' %}
+        data-swiper-parallax="35%"
+      {% endif %}
+    >
+      {%- if has_image_mb_1 -%}
+        {% assign max_w = block_stts.image_mb_1.width %}
+        <source
+          media="(max-width: 749px)"
+          sizes="100vw"
+          srcset="
+            {{ block_stts.image_mb_1 | image_url: width: 360 | escape }} 360w,
+            {{ block_stts.image_mb_1 | image_url: width: 480 | escape }} 480w,
+            {{ block_stts.image_mb_1 | image_url: width: 600 | escape }} 600w
+            {%- if max_w >= 750 -%}, {{ block_stts.image_mb_1 | image_url: width: 750 | escape }} 750w{%- endif -%}
+            {%- if max_w >= 828 -%}, {{ block_stts.image_mb_1 | image_url: width: 828 | escape }} 828w{%- endif -%}
+            {%- if max_w >= 1080 -%}, {{ block_stts.image_mb_1 | image_url: width: 1080 | escape }} 1080w{%- endif -%}
+          "
+          width="{{ block_stts.image_mb_1.width }}"
+          height="{{ block_stts.image_mb_1.height }}"
+        >
+      {%- endif -%}
+
+      {{
+        block_stts.image_1
+        | image_url: width: block_stts.image_1.width
+        | image_tag: height: height_1, sizes: sizes, widths: widths, loading: loading, alt: block_stts.image_1.alt, fetchpriority: fetchpriority
+      }}
+    </picture>
+  {%- endif -%}
+
+  {%- if has_video_1 -%}
+    {% liquid
+      assign preview_image = block_stts.image_1
+      if block_stts.media_type_1 == 'video'
+        assign preview_image = block_stts.video_1.preview_image
+      endif
+    %}
+
     {%- if preview_image -%}
       {%- liquid
-        assign height = preview_image.width | divided_by: preview_image.aspect_ratio | round
+        assign height_video_1 = preview_image.width | divided_by: preview_image.aspect_ratio | round
         assign media_width_desktop = '100vw'
         assign media_width_mobile = '100vw'
         assign sizes = '(min-width: 750px) ' | append: media_width_desktop | append: ', ' | append: media_width_mobile
         assign lazy_sizes = 'auto, ' | append: sizes
-        assign widths = '300, 525, 750, 900, 1024, 1280, 1440, 1700, 1920, 2048, 2304, 2560, 2880, 3072, 3840'
+        assign widths = '832, 1200, 1600, 1920, 2560, 3840'
       %}
-
-      {%- if block.settings.media_type_1 == 'image' -%}
-        {%- if block_index == 1 -%}
-          {{
-            block.settings.image_1
-            | image_url: width: 3840
-            | image_tag: height: height, sizes: sizes, widths: widths, loading: 'eager', class: 'slide__image'
-          }}
-        {%- else -%}
-          {{
-            block.settings.image_1
-            | image_url: width: 3840
-            | image_tag: height: height, widths: widths, loading: 'lazy', class: 'slide__image', sizes: lazy_sizes
-          }}
-        {%- endif -%}
-      {%- else -%}
-        {{
-          block.settings.video_1
-          | video_tag: image_size: '3840x', autoplay: true, loop: true, controls: false, muted: true, class: 'slide__video'
-        }}
-      {%- endif -%}
-    {%- else -%}
-      <placeholder-image data-block-id="{{ block.id }}" data-type="general"></placeholder-image>
     {%- endif -%}
-  </div>
-  <div
-    class="spacing-style slide__content{% if block.settings.inherit_color_scheme == false %} color-{{ block.settings.color_scheme }}{% endif %}{% if preview_image or block.settings.toggle_overlay %} background-transparent{% endif %}"
-    style="{% render 'spacing-style', settings: block.settings %}"
-    {{ block.shopify_attributes }}
-  >
+
+    {% assign media_count = media_count | plus: 1 %}
+    {%- if block_stts.video_1.preview_image -%}
+      {%- assign video_preview_image_alt = block_stts.video_1.preview_image.alt |  default: 'Video preview image' -%}
+      {{
+        block_stts.video_1.preview_image
+        | image_url: width: 3840
+        | image_tag:
+          widths: widths,
+          loading: loading,
+          class: 'slide__video-poster',
+          sizes: lazy_sizes,
+          fetchpriority: fetchpriority,
+          height: height_video_1,
+          alt: video_preview_image_alt
+      }}
+    {%- endif -%}
+
+    {{
+      block_stts.video_1
+      | video_tag: poster: nil, autoplay: true, loop: true, controls: false, muted: true, class: 'slide__video'
+    }}
+  {%- endif -%}
+
+  {%- if has_image_2 or has_image_mb_2 -%}
+    {% assign media_count = media_count | plus: 1 %}
+    <picture
+      class="media media--transparent h-full{% if sec_stts.image_behavior != 'none' %} animate--{{ sec_stts.image_behavior }}{% endif %}"
+      {% if image_behavior == 'parallax' %}
+        data-swiper-parallax="35%"
+      {% endif %}
+    >
+      {%- if has_image_mb_2 -%}
+        <source
+          media="(max-width: 749px)"
+          srcset="{{ block_stts.image_mb_2 | image_url: width: '400x' }} 400w, {{ block_stts.image_mb_2 | image_url: width: '600x' }} 600w, {{ block_stts.image_mb_2 | image_url: width: '800x' }} 800w, {{ block_stts.image_mb_2 | image_url: width: '1000x' }} 1000w"
+          alt="{{ block_stts.image_mb_2.alt }}"
+          width="{{ block_stts.image_mb_2.width }}"
+          height="{{ block_stts.image_mb_2.height }}"
+        >
+      {%- endif -%}
+
+      {{
+        block_stts.image_2
+        | image_url: width: 3840
+        | image_tag: height: height_2, sizes: sizes, widths: widths, loading: loading, alt: block_stts.image_2.alt, fetchpriority: fetchpriority
+      }}
+    </picture>
+  {%- endif -%}
+
+  {% if has_media == false %}
+    {%- assign placeholder_slide = blockIndex | modulo: 2 -%}
+    {%- if placeholder_slide == 1 -%}
+      {{ 'hero-apparel-2' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- else -%}
+      {{ 'hero-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+  {%- endif -%}
+{% endcapture %}
+
+{%- capture class_slide_item -%}
+  slideshow__slide flex relative justify-center size-full
+  {% if block.settings.inherit_color_scheme == false %}color-scheme-custom{% endif %}
+{%- endcapture -%}
+
+<{{ element }}
+  id="slide-{{ block.id }}"
+  class="{{ class_slide_item }}"
+  aria-hidden="{% if blockIndex == 1 %}false{% else %}true{% endif %}"
+  {{ block.shopify_attributes }}
+>
+  {% style %}
+    {%- if sec_stts.slide_height == 'adapt_image' and blockIndex == 1 and block_stts.image_1 != blank or block_stts.image_2 != blank -%}
+      {%- liquid
+        if block_stts.image_1 != blank and block_stts.image_2 == blank
+          assign ratio = block_stts.image_1.aspect_ratio
+          assign ratio_mb = block_stts.image_mb_1.aspect_ratio
+        elsif block_stts.image_2 != blank and block_stts.image_1 == blank
+          assign ratio = block_stts.image_2.aspect_ratio
+          assign ratio_mb = block_stts.image_mb_2.aspect_ratio
+        elsif block_stts.image_1 != blank and block_stts.image_2 != blank
+          if block_stts.image_1.aspect_ratio > block_stts.image_2.aspect_ratio
+            assign ratio = block_stts.image_1.aspect_ratio | times: 2
+            assign ratio_mb = block_stts.image_mb_1.aspect_ratio | times: 2
+          else
+            assign ratio = block_stts.image_2.aspect_ratio | times: 2
+            assign ratio_mb = block_stts.image_mb_2.aspect_ratio | times: 2
+          endif
+        else
+          assign ratio = 1
+          assign ratio_mb = 1
+        endif
+      -%}
+      #slideshow-{{ section.id }}.slideshow--has-right-banner .slideshow__slides {
+        aspect-ratio: {{ ratio }};
+      }
+
+      #slideshow-{{ section.id }}:not(.slideshow--has-right-banner, .slideshow--has-left-banner) .slideshow__slides {
+        aspect-ratio: {{ ratio }};
+      }
+
+      @media screen and (max-width: 749px){
+      {%- if has_image_mb_1 or has_image_mb_2 -%}
+        #slideshow-{{ section.id }}.slideshow--has-right-banner.slideshow.slideshow--stack-mobile .slideshow__slides,
+        #slideshow-{{ section.id }}.slideshow.slideshow--stack-mobile:not(.slideshow--has-right-banner, .slideshow--has-left-banner) .slideshow__slides {
+          aspect-ratio: auto;
+        }
+
+        #slideshow-{{ section.id }}.slideshow.slideshow--stack-mobile .slideshow__slide#slide-{{ block.id }} .media {
+          /* aspect-ratio: {{ ratio_mb | divided_by: 2 }}; */
+          aspect-ratio: {{ ratio_mb }};
+        }
+
+        #slideshow-{{ section.id }}.slideshow--has-right-banner:not(.slideshow.slideshow--stack-mobile) .slideshow__slides {
+          aspect-ratio: {{ ratio_mb }};
+        }
+
+        #slideshow-{{ section.id }}:not(.slideshow--has-right-banner, .slideshow--has-left-banner, .slideshow.slideshow--stack-mobile) .slideshow__slides {
+          aspect-ratio: {{ ratio_mb }};
+        }
+      {%- endif -%}
+      }
+    {%- endif -%}
+    {%- if has_video_1 and sec_stts.slide_height == 'adapt_image' -%}
+      {%- liquid
+        if block_stts.video_1 != blank
+          assign ratio = height_video_1
+        else
+          assign ratio = 1
+        endif
+      -%}
+
+      #slideshow-{{ section.id }} .slideshow__slides {
+        aspect-ratio: {{ ratio }};
+      }
+    {%- endif -%}
+
+    {% if block.settings.inherit_color_scheme == false %}
+      {% render 'color-scheme-style', settings: block.settings %}
+    {% endif %}
+  {% endstyle %}
+
+  {%- if block.settings.slide_background %}
+    <div class="slide__image-container flex size-full overflow-hidden absolute">
+      <div
+        class="slide__img-wrapper grid w-full"
+        {%- if block_stts.image_1 != blank -%}
+          style="--slide-media-count: {{ media_count }};"
+        {%- endif -%}
+        data-image-trans
+      >
+        {{ media }}
+      </div>
+    </div>
+  {% endif -%}
+
+  <div class="{{ block_stts.container }} h-{{ block_stts.height }}">
+    {%- if block.settings.link != blank -%}
+      <a
+        href="{{ block.settings.link }}"
+        class="slide__link"
+        aria-label="Slide Link"
+        {% if block.settings.open_in_new_tab %}
+          target="_blank" rel="noopener"
+        {% endif %}
+      ></a>
+    {%- endif -%}
     <div
-      class="group-block-content
-      layout-panel-flex
-      layout-panel-flex--{{ block.settings.content_direction }}
-      {% if block.settings.vertical_on_mobile %}mobile-column{% endif %}"
-      style="{% render 'layout-panel-style', settings: block.settings %}"
+      class="
+        relative size-full
+        slide__content
+      "
     >
       {% content_for 'blocks' %}
     </div>
   </div>
-{% endcapture %}
-
-{%- capture class -%}
-  {%- if block.settings.inherit_color_scheme == false -%}
-    color-{{ block.settings.color_scheme }}
-  {%- endif -%}
-{%- endcapture -%}
-
-{% render 'slideshow-slide',
-  index: block_index,
-  class: class,
-  children: children,
-  attributes: block.shopify_attributes
-%}
-
-{% stylesheet %}
-  .slide__content {
-    height: 100%;
-    position: relative;
-    z-index: var(--layer-flat);
-  }
-
-  .slide__content > * {
-    margin: auto;
-  }
-
-  .slide__content.background-transparent {
-    background-color: transparent;
-  }
-
-  slideshow-slide > .slide__image-container {
-    display: flex;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    position: absolute;
-  }
-
-  .slide__image-container > placeholder-image,
-  .slide__image-container > placeholder-image > img {
-    width: 100%;
-  }
-
-  .slide__image-container > .slide__image,
-  .slide__image-container > .slide__video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center center;
-  }
-{% endstylesheet %}
+</{{ element }}>
 
 {% schema %}
 {
   "name": "t:names.slide",
-  "tag": null,
   "blocks": [
+    { "type": "@theme" },
+    { "type": "@app" },
+    { "type": "group" },
+    { "type": "_scrolling-text" },
+    { "type": "_marquee" }
+  ],
+  "class": "swiper-slide",
+  "settings": [
     {
-      "type": "@theme"
+      "type": "url",
+      "id": "link",
+      "label": "t:settings.link"
     },
     {
-      "type": "@app"
-    }
-  ],
-  "settings": [
+      "type": "checkbox",
+      "id": "open_in_new_tab",
+      "label": "t:settings.open_new_tab",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "t:content.layout"
+    },
+    {
+      "type": "checkbox",
+      "id": "slide_background",
+      "label": "t:settings.background",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "container",
+      "label": "t:content.width",
+      "default": "page-width page-width--full",
+      "options": [
+        {
+          "value": "page-width",
+          "label": "t:options.page"
+        },
+        {
+          "value": "page-width page-width--full",
+          "label": "t:options.full"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "height",
+      "label": "t:settings.height",
+      "options": [
+        {
+          "value": "fit",
+          "label": "t:options.fit_content"
+        },
+        {
+          "value": "full",
+          "label": "t:options.fill"
+        }
+      ],
+      "default": "fit"
+    },
     {
       "type": "select",
       "id": "media_type_1",
@@ -157,10 +388,20 @@
       "default": "image"
     },
     {
+      "type": "header",
+      "content": "t:content.media"
+    },
+    {
       "type": "image_picker",
       "id": "image_1",
-      "label": "t:settings.image",
-      "visible_if": "{{ block.settings.media_type_1 == 'image' }}"
+      "label": "t:settings.default_image",
+      "visible_if": "{{ block.settings.slide_background and block.settings.media_type_1 == 'image' }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mb_1",
+      "label": "t:settings.mobile_image",
+      "visible_if": "{{ block.settings.slide_background and block.settings.media_type_1 == 'image' }}"
     },
     {
       "type": "video",
@@ -170,143 +411,24 @@
     },
     {
       "type": "header",
-      "content": "t:content.layout"
+      "content": "t:content.media_2",
+      "visible_if": "{{ block.settings.media_type_1 == 'image' }}"
     },
     {
-      "type": "select",
-      "id": "content_direction",
-      "label": "t:settings.direction",
-      "options": [
-        {
-          "value": "column",
-          "label": "t:options.vertical"
-        },
-        {
-          "value": "row",
-          "label": "t:options.horizontal"
-        }
-      ],
-      "default": "column"
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "t:settings.default_image",
+      "visible_if": "{{ block.settings.slide_background and block.settings.media_type_1 == 'image' }}"
     },
     {
-      "type": "checkbox",
-      "id": "vertical_on_mobile",
-      "label": "t:settings.vertical_on_mobile",
-      "default": true,
-      "visible_if": "{{ block.settings.content_direction == 'row' }}"
-    },
-    {
-      "type": "select",
-      "id": "horizontal_alignment",
-      "label": "t:settings.alignment",
-      "options": [
-        {
-          "value": "flex-start",
-          "label": "t:options.left"
-        },
-        {
-          "value": "center",
-          "label": "t:options.center"
-        },
-        {
-          "value": "flex-end",
-          "label": "t:options.right"
-        },
-        {
-          "value": "space-between",
-          "label": "t:options.space_between"
-        }
-      ],
-      "default": "flex-start",
-      "visible_if": "{{ block.settings.content_direction == 'row' }}"
-    },
-    {
-      "type": "select",
-      "id": "vertical_alignment",
-      "label": "t:settings.position",
-      "options": [
-        {
-          "value": "flex-start",
-          "label": "t:options.top"
-        },
-        {
-          "value": "center",
-          "label": "t:options.center"
-        },
-        {
-          "value": "flex-end",
-          "label": "t:options.bottom"
-        }
-      ],
-      "default": "center",
-      "visible_if": "{{ block.settings.content_direction == 'row' }}"
-    },
-    {
-      "type": "checkbox",
-      "id": "align_baseline",
-      "label": "t:settings.align_baseline",
-      "default": false,
-      "visible_if": "{{ block.settings.vertical_alignment == 'flex-end' }}"
-    },
-    {
-      "type": "select",
-      "id": "horizontal_alignment_flex_direction_column",
-      "label": "t:settings.alignment",
-      "options": [
-        {
-          "value": "flex-start",
-          "label": "t:options.left"
-        },
-        {
-          "value": "center",
-          "label": "t:options.center"
-        },
-        {
-          "value": "flex-end",
-          "label": "t:options.right"
-        }
-      ],
-      "default": "flex-start",
-      "visible_if": "{{ block.settings.content_direction != 'row' }}"
-    },
-    {
-      "type": "select",
-      "id": "vertical_alignment_flex_direction_column",
-      "label": "t:settings.position",
-      "options": [
-        {
-          "value": "flex-start",
-          "label": "t:options.top"
-        },
-        {
-          "value": "center",
-          "label": "t:options.center"
-        },
-        {
-          "value": "flex-end",
-          "label": "t:options.bottom"
-        },
-        {
-          "value": "space-between",
-          "label": "t:options.space_between"
-        }
-      ],
-      "default": "center",
-      "visible_if": "{{ block.settings.content_direction == 'column' }}"
-    },
-    {
-      "type": "range",
-      "id": "gap",
-      "label": "t:settings.gap",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "default": 12
+      "type": "image_picker",
+      "id": "image_mb_2",
+      "label": "t:settings.mobile_image",
+      "visible_if": "{{ block.settings.slide_background and block.settings.media_type_1 == 'image' }}"
     },
     {
       "type": "header",
-      "content": "t:content.appearance"
+      "content": "t:settings.color"
     },
     {
       "type": "checkbox",
@@ -315,152 +437,73 @@
       "default": true
     },
     {
-      "type": "color_scheme",
-      "id": "color_scheme",
-      "label": "t:settings.color_scheme",
-      "default": "scheme-1",
+      "type": "color",
+      "id": "scheme_background",
+      "label": "t:settings.background",
+      "default": "#FFFFFF",
+      "alpha": true,
       "visible_if": "{{ block.settings.inherit_color_scheme == false }}"
     },
     {
-      "type": "checkbox",
-      "id": "toggle_overlay",
-      "label": "t:settings.media_overlay"
+      "type": "color_background",
+      "id": "scheme_background_gradient",
+      "label": "t:settings.background_gradient",
+      "info": "t:info.background_gradient_info",
+      "visible_if": "{{ block.settings.inherit_color_scheme == false }}"
     },
     {
       "type": "color",
-      "id": "overlay_color",
-      "label": "t:settings.overlay_color",
+      "id": "scheme_foreground_heading",
+      "label": "t:settings.headings",
+      "default": "#000000",
       "alpha": true,
-      "default": "#00000026",
-      "visible_if": "{{ block.settings.toggle_overlay }}"
+      "visible_if": "{{ block.settings.inherit_color_scheme == false }}"
     },
     {
-      "type": "select",
-      "id": "overlay_style",
-      "label": "t:settings.overlay_style",
-      "options": [
-        {
-          "value": "solid",
-          "label": "t:options.solid"
-        },
-        {
-          "value": "gradient",
-          "label": "t:options.gradient"
-        }
-      ],
-      "default": "solid",
-      "visible_if": "{{ block.settings.toggle_overlay }}"
+      "type": "color",
+      "id": "scheme_foreground",
+      "label": "t:settings.text",
+      "default": "#000000",
+      "alpha": true,
+      "visible_if": "{{ block.settings.inherit_color_scheme == false }}"
     },
     {
-      "type": "select",
-      "id": "gradient_direction",
-      "label": "t:settings.gradient_direction",
-      "options": [
-        {
-          "value": "to top",
-          "label": "t:options.up"
-        },
-        {
-          "value": "to bottom",
-          "label": "t:options.down"
-        }
-      ],
-      "default": "to top",
-      "visible_if": "{{ block.settings.toggle_overlay and block.settings.overlay_style == 'gradient' }}"
+      "type": "color",
+      "id": "scheme_primary",
+      "label": "t:settings.primary_color",
+      "default": "#000F9F",
+      "alpha": true,
+      "visible_if": "{{ block.settings.inherit_color_scheme == false }}"
     },
     {
-      "type": "header",
-      "content": "t:content.padding"
+      "type": "color",
+      "id": "scheme_primary_hover",
+      "label": "t:settings.primary_hover_color",
+      "default": "#000000",
+      "alpha": true,
+      "visible_if": "{{ block.settings.inherit_color_scheme == false }}"
     },
     {
-      "type": "range",
-      "id": "padding-block-start",
-      "label": "t:settings.top",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "default": 0
+      "type": "color",
+      "id": "scheme_border",
+      "label": "t:settings.borders",
+      "default": "#E6E6E6",
+      "alpha": true,
+      "visible_if": "{{ block.settings.inherit_color_scheme == false }}"
     },
     {
-      "type": "range",
-      "id": "padding-block-end",
-      "label": "t:settings.bottom",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "default": 0
-    },
-    {
-      "type": "range",
-      "id": "padding-inline-start",
-      "label": "t:settings.left",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "default": 0
-    },
-    {
-      "type": "range",
-      "id": "padding-inline-end",
-      "label": "t:settings.right",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "default": 0
+      "type": "color",
+      "id": "scheme_shadow",
+      "label": "t:settings.shadow_color",
+      "default": "#000000",
+      "alpha": true,
+      "visible_if": "{{ block.settings.inherit_color_scheme == false }}"
     }
   ],
   "presets": [
     {
       "name": "t:names.slide",
-      "settings": {
-        "horizontal_alignment_flex_direction_column": "center"
-      },
-      "blocks": {
-        "group": {
-          "type": "group",
-          "settings": {
-            "horizontal_alignment_flex_direction_column": "center",
-            "width": "custom",
-            "custom_width": 50,
-            "width_mobile": "custom",
-            "inherit_color_scheme": false,
-            "color_scheme": "scheme-6",
-            "custom_width_mobile": 85,
-            "padding-inline-start": 48,
-            "padding-inline-end": 48,
-            "padding-block-start": 48,
-            "padding-block-end": 48
-          },
-          "blocks": {
-            "heading": {
-              "type": "text",
-              "settings": {
-                "text": "<h2>New arrivals</h2>"
-              }
-            },
-            "text": {
-              "type": "text",
-              "settings": {
-                "text": "<p>Introducing our latest products, made especially for the season. Shop your favorites before they're gone!</p>",
-                "padding-block-end": 20
-              }
-            },
-            "button": {
-              "type": "button",
-              "settings": {
-                "label": "Shop now",
-                "link": "shopify://collections/all"
-              }
-            }
-          },
-          "block_order": ["heading", "text", "button"]
-        }
-      },
-      "block_order": ["group"]
+      "category": "t:categories.banners"
     }
   ]
 }

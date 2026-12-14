@@ -1,4 +1,4 @@
-{% doc %}
+{%- doc -%}
   This snippet is used to render the product grid on collection and search pages.
 
   @param {object} section - The section object
@@ -6,19 +6,36 @@
   @param {object} products - Array of product objects
   @param {string} [title] - Header of the collection or search results
   @param {string} children - List or grid of product cards
-{% enddoc %}
+{%- enddoc -%}
 
 {% capture product_card_size %}
   {% render 'util-product-grid-card-size' section: section %}
 {% endcapture %}
 {% assign product_card_size = product_card_size | strip %}
 
-{% style %}
+{% case section.settings.product_card_size %}
+  {% when 'small' %}
+    {% assign columns_desktop = 5 %}
+  {% when 'medium' %}
+    {% assign columns_desktop = 4 %}
+  {% when 'large' %}
+    {% assign columns_desktop = 3 %}
+  {% when 'extra-large' %}
+    {% assign columns_desktop = 2 %}
+  {% when 'extra-extra-large' %}
+    {% assign columns_desktop = 1 %}
+{% endcase %}
+
+{%- style -%}
   @media (min-width: 750px) {
     {% case section.settings.layout_type %}
       {% when 'grid' %}
-        .product-grid--{{ section.id }}:is(.product-grid--grid) {
+        .template-collection:not(:has(.switcher-grid)) .product-grid:is(.product-grid--grid) {
           --product-grid-columns-desktop: repeat(auto-fill, minmax({{ product_card_size }}, 1fr));
+        }
+
+        .template-collection:has(.switcher-grid) .product-grid:is(.product-grid--grid:not([data-view])) {
+          --product-grid-columns-desktop: repeat(auto-fill, minmax(calc(100% / {{ columns_desktop | plus: 1 }}), 1fr));
         }
       {% when 'organic' %}
         {% assign large_span = 2 %}
@@ -43,17 +60,15 @@
         }
     {% endcase %}
 
-    /* This logic helps prevent displaying one column for an large or extra-large product card size on a small screen. We want it to display at least two columns. */
     {% case section.settings.product_card_size %}
       {% when 'extra-large' or 'large' %}
-        @container product-grid (width < calc({{ product_card_size }} * 3 + {{ section.settings.columns_gap_horizontal }}px * 2)) {
-          .product-grid--{{ section.id }}:is(.product-grid--grid) {
+        @container product-grid (max-width: calc({{ product_card_size }} * 3 + {{ section.settings.columns_gap_horizontal }}px * 2)) {
+          .product-grid:is(.product-grid--grid) {
             --product-grid-columns-desktop: repeat(2, 1fr);
           }
         }
     {% endcase %}
 
-    /* When zoomed out, fit as many 100px-wide columns as possible */
     .product-grid--{{ section.id }}:is([product-grid-view='zoom-out']) {
       --product-grid-columns-desktop: repeat(auto-fill, minmax(6.25rem, 1fr));
     }
@@ -62,33 +77,16 @@
       display: block;
     }
 
-    .product-grid--{{ section.id }}:is([product-grid-view='zoom-out']) .product-card__link {
+    .product-grid--{{ section.id }}:is([product-grid-view='zoom-out']) .product-grid__card {
       padding-inline-start: var(--zoom-out-padding-inline-start, 0);
       padding-inline-end: var(--zoom-out-padding-inline-end, 0);
       padding-block-start: var(--zoom-out-padding-block-start, 0);
       padding-block-end: var(--zoom-out-padding-block-end, 0);
     }
   }
-{% endstyle %}
+{%- endstyle -%}
 
-<div
-  id="ResultsList"
-  class="
-    grid main-collection-grid
-    {%- if section.settings.inherit_color_scheme == false %} color-{{ section.settings.color_scheme }}{% endif %}
-    {%- if section.settings.product_grid_width == 'full-width' %} collection-wrapper--full-width{% endif %}
-    {%- if section.settings.full_width_on_mobile == true %} collection-wrapper--full-width-on-mobile{% endif %}
-    spacing-style
-  "
-
-  style="
-    --grid--margin--mobile: 0{% if section.settings.product_grid_width == 'centered' and section.settings.full_width_on_mobile == false %} var(--margin-lg){% else %} 0{% endif %};
-    --grid-column--desktop: var(--{% if section.settings.product_grid_width == 'centered' %}centered{% else %}full-width{% endif %});
-    --grid-column--mobile: var(--{% if section.settings.full_width_on_mobile %}full-width{% else %}{% if section.settings.product_grid_width == 'centered' %}centered{% else %}full-width{% endif %}{% endif %});
-    --padding-inline-start: {{ section.settings.padding-inline-start }}px;
-    --padding-inline-end: {{ section.settings.padding-inline-end }}px;
-  "
->
+<div id="ResultsList">
   <div
     style="
       grid-column: var(--full-width);
@@ -114,12 +112,19 @@
         <h4 class="main-collection-grid__title">{{ title }}</h4>
       {% endif %}
       <ul
-        class="product-grid product-grid--{{ section.id }} product-grid--{{ section.settings.layout_type }} {% if section.settings.mobile_product_card_size == 'large' %} product-grid-mobile--large{% endif %}"
+        class="product-grid list-unstyled grid-layout product-grid--{{ section.id }} product-grid--{{ section.settings.layout_type }} {% if section.settings.mobile_product_card_size == 'large' %} product-grid-mobile--large{% endif %}"
         product-grid-view="default"
         ref="grid"
-        last-page="{{ paginate.pages }}"
         role="list"
-        data-product-card-size="{{ section.settings.product_card_size }}"
+        data-last-page="{{ paginate.pages }}"
+        data-current-page="{{ paginate.current_page }}"
+        data-total-pages="{{ paginate.pages }}"
+        data-page-size="{{ paginate.page_size }}"
+        data-total-items="{{ paginate.items }}"
+        data-infinite-scroll="true"
+        id="product-grid"
+        data-id="{{ section.id }}"
+        data-view="{{ columns_desktop }}"
       >
         {{ children }}
       </ul>
@@ -128,9 +133,6 @@
   </div>
 </div>
 
-{% comment %}
-  This script is used to set the grid view on the product grid stored in sessionStorage. Keeping it here helps us prevent seeing the default state.
-{% endcomment %}
 {% unless request.design_mode %}
   <script>
     (() => {
@@ -153,54 +155,3 @@
     })();
   </script>
 {% endunless %}
-
-{% stylesheet %}
-  .product-grid {
-    --product-grid-gap: var(--product-grid-gap-mobile);
-    isolation: isolate;
-
-    @media screen and (width >= 750px) {
-      --product-grid-gap: var(--product-grid-gap-desktop);
-    }
-  }
-
-  .product-grid slideshow-arrows .slideshow-control {
-    display: none;
-
-    @media screen and (width >= 750px) {
-      display: grid;
-    }
-  }
-
-  .main-collection-grid {
-    padding: var(--grid--margin--mobile);
-
-    @media screen and (width >= 750px) {
-      padding: var(--padding-block-start) var(--padding-inline-end) var(--padding-block-end) var(--padding-inline-start);
-    }
-  }
-
-  .main-collection-grid__empty {
-    padding-block: var(--padding-6xl);
-    padding-inline: var(--page-margin);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: var(--padding-sm);
-  }
-
-  .main-collection-grid__empty-title {
-    margin: 0;
-  }
-
-  .collection-wrapper--full-width .main-collection-grid__title {
-    margin-left: var(--page-margin);
-  }
-
-  .collection-wrapper--full-width-on-mobile .main-collection-grid__title {
-    @media screen and (width < 750px) {
-      margin-left: var(--page-margin);
-    }
-  }
-{% endstylesheet %}

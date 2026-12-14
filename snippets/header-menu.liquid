@@ -1,87 +1,127 @@
-{% liquid
-  assign menu_content_type = block.settings.menu_style | default: 'text'
-  assign image_border_radius = block.settings.image_border_radius
-  assign color_scheme_classes = ''
-  assign color_scheme_setting_id = 'color_scheme_' | append: section.settings.menu_row
-  assign current_color_scheme = block.settings.color_scheme
-  assign parent_color_scheme = section.settings[color_scheme_setting_id]
+{% comment %}
+  Renders a mega_menu for the header.
 
-  if parent_color_scheme.id != current_color_scheme.id
-    assign color_scheme_classes = ' color-' | append: current_color_scheme
+  Usage:
+  {% render 'header-menu' %}
+{% endcomment %}
+
+{%- liquid
+  assign menu_tab = blocks | where: 'type', 'menu_tab'
+  if menu_tab.size > 0
+    assign has_menu_tab = true
+  else
+    assign has_menu_tab = false
   endif
 
-  # Check if header and menu colors match. This is used to apply different padding styles in css
-  if parent_color_scheme.settings.background.rgb == current_color_scheme.settings.background.rgb
-    assign color_scheme_classes = color_scheme_classes | append: ' color-scheme-matches-parent'
-  endif
+  assign icon_type = section.settings.icon_type
+-%}
 
-  if block.settings.menu_style == 'featured_collections'
-    assign ratio = block.settings.featured_collections_aspect_ratio
-  elsif block.settings.menu_style == 'featured_products'
-    assign ratio = block.settings.featured_products_aspect_ratio
-  endif
-%}
+<div class="header-block header-menu grid__item flex items-center flex-nowrap">
+  {%- liquid
+    assign vertical_menu_blocks = blocks | where: 'type', 'vertical_menu'
 
-{% capture children %}
-  {% for link in block.settings.menu.links %}
-    <li
-      role="presentation"
-      class="menu-list__list-item"
-      on:focus="/activate"
-      on:blur="/deactivate"
-      on:pointerenter="/activate"
-      on:pointerleave="/deactivate"
-    >
-      <a
-        role="menuitem"
-        {%- if link.links != blank -%}
-          aria-haspopup="true"
-        {%- endif -%}
-        href="{{ link.url }}"
-        class="menu-list__link{% if link.active %} menu-list__link--active{% endif %}"
-      >
-        <span class="menu-list__link-title">{{- link.title -}}</span>
-      </a>
-      {%- if link.links != blank -%}
-        <div class="menu-list__submenu{{ color_scheme_classes }}" ref="submenu[]">
-          <div
-            class="menu-list__submenu-inner"
-            style="{% render 'submenu-font-styles', settings: block.settings %}"
-          >
-            {% assign list_id = 'MegaMenuList-' | append: forloop.index %}
-            {% render 'mega-menu',
-              parent_link: link,
-              id: list_id,
-              menu_content_type: menu_content_type,
-              content_aspect_ratio: ratio,
-              image_border_radius: image_border_radius
-            %}
-          </div>
-        </div>
-      {%- endif -%}
-    </li>
-  {% endfor %}
-  <li
-    class="menu-list__list-item"
-    role="presentation"
-    slot="more"
-    on:focus="/activate"
-    on:blur="/deactivate"
-    on:pointerenter="/activate"
-    on:pointerleave="/deactivate"
-  >
-    <button role="menuitem" class="button menu-list__link button-unstyled">
-      <span class="menu-list__link-title">{{ 'actions.more' | t }}</span>
-    </button>
-  </li>
-{% endcapture %}
+    for block in vertical_menu_blocks
+      assign bl_stts = block.settings
+      assign vertical_menu_style = bl_stts.vertical_menu_style
+    endfor
 
-<nav header-menu>
-  <div
-    class="menu-list"
-    style="{% render 'menu-font-styles', settings: block.settings %}"
-  >
-    {% assign class = 'overflow-menu' | append: color_scheme_classes %}
-    {% render 'overflow-list', class: class, ref: 'overflowMenu', children: children, minimum-items: 2 %}
+    if vertical_menu_style == 'style_1'
+      render 'header-menu-vertical', blocks: blocks, bl_stts: bl_stts, menu_gap: menu_gap
+    endif
+
+    assign keys = 'highlighted_item_,new_label_,sale_label_,hot_label_'
+
+    assign block_id = 'MainMenu'
+  -%}
+  <div class="header__menu-wrapper flex-1 min-w-0" data-main-menu>
+    <nav class="header__inline-menu">
+      <ul class="list-menu list-menu-desktop list-menu--inline{% if has_menu_tab %} header-menu--tab{% endif %}" style="--gap-x: {{ menu_gap }}px;" role="list">
+        {%- for link in header_settings.menu.links -%}
+          <li>
+            {%- if link.links != blank -%}
+              <details
+                id="Details-HeaderMenu-{{ forloop.index }}"
+                class="details--dropdown mega-menu"
+                is="mega-menu-details"
+                data-mega-menu-item
+                activate-event="hover"
+                data-index="0"
+              >
+                <section-fetcher data-section-id="{{ section.id }}" data-target-id="MegaMenu-Content-{{ section.id }}-{{ forloop.index }}-{{ block_id }}" data-activate="interaction"></section-fetcher>
+                <summary
+                  id="HeaderMenu-{{ link.handle }}"
+                  class="
+                    details__summary
+                    list-menu__item menu__link--level-1 header__menu-item list-menu__item link focus-inset link--hover-underline
+                    {% render 'highlight-class', order: '1', keys: keys, compare: link.title, settings: section.settings %}
+                  "
+                  {%- if link.links != blank -%}
+                    aria-controls="submenu-{{ forloop.index }}"
+                    aria-haspopup="true"
+                    aria-expanded="false"
+                  {%- endif -%}
+                  style="{%  render 'highlight-style', order: '1', keys: keys, compare: link.title, settings: section.settings %}"
+                >
+                  {% render 'header-menu-summary-link', link: link %}
+                  {% if icon_type == 'caret' %}
+                    <span class="svg-wrapper">
+                      {{- 'icon-caret.svg' | inline_asset_content -}}
+                    </span>
+                  {% endif %}
+                  {% render 'highlight-label-menu',
+                    order: '1',
+                    keys: keys,
+                    compare: link.title,
+                    settings: section.settings
+                  %}
+                </summary>
+                <div
+                  class="details__list mega-menu__content z-1 motion-reduce global-settings-popup color-{{ section.settings.menu_mobile_color_scheme }}"
+                  tabindex="-1"
+                >
+                  {%- render 'header-nav-mega',
+                    blocks: blocks,
+                    link: link,
+                    forloopIndex: forloop.index,
+                    block: block,
+                    icon_type: icon_type,
+                    keys: keys,
+                    sec_settings: section.settings,
+                    class_item_hover_reveal: class_item_hover_reveal,
+                    block_id: block_id
+                  -%}
+                </div>
+              </details>
+            {%- else -%}
+              <a
+                id="HeaderMenu-{{ link.handle }}"
+                href="{{ link.url }}"
+                class="
+                  header__menu-item list-menu__item link link--text focus-inset link--hover-underline
+                  {% render 'highlight-class', order: '1', keys: keys, compare: link.title, settings: section.settings %}
+                "
+                {% if link.current %}
+                  aria-current="page"
+                {% endif %}
+                style="{%  render 'highlight-style', order: '1', keys: keys, compare: link.title, settings: section.settings %}"
+              >
+                <span
+                  class="text{% if link.current %} header__active-menu-item{% endif %}"
+                >
+                  {{- link.title | escape -}}
+                </span>
+
+                {% render 'highlight-label-menu',
+                  order: '1',
+                  keys: keys,
+                  compare: link.title,
+                  settings: section.settings
+                %}
+              </a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
   </div>
-</nav>
+</div>
