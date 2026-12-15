@@ -245,7 +245,7 @@
                   "type": "product-description",
                   "name": "t:names.product_short_description",
                   "settings": {
-                    "text": "<p>{{ closest.product.description }}</p>",
+                    "text": "{{ closest.product.description }}",
                     "width": "fit-content",
                     "max_width": "normal",
                     "truncate_type": "words",
