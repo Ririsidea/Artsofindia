@@ -1370,6 +1370,70 @@
             "footer_column_NG4r8t"
           ]
         },
+        "payment_icons_RqDYzU": {
+          "type": "payment-icons",
+          "name": "t:names.payment_icons",
+          "settings": {},
+          "blocks": {}
+        },
+        "footer_utilities_8EGPWK": {
+          "type": "footer-utilities",
+          "name": "t:names.footer_utilities",
+          "settings": {
+            "content_direction": "row",
+            "content_direction_mobile": "column",
+            "horizontal_alignment": "space-between",
+            "vertical_alignment": "center",
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "horizontal_alignment_mobile": "flex-start",
+            "vertical_alignment_mobile": "center",
+            "horizontal_alignment_flex_direction_column_mobile": "flex-start",
+            "vertical_alignment_flex_direction_column_mobile": "center",
+            "divider_thickness": 1,
+            "padding-block-start": 20,
+            "padding-block-end": 20
+          },
+          "blocks": {
+            "utilities-text": {
+              "type": "_footer-utilities-text",
+              "static": true,
+              "settings": {
+                "content_direction": "column",
+                "gap": 4
+              },
+              "blocks": {
+                "copyright": {
+                  "type": "_footer-copyright",
+                  "static": true,
+                  "settings": {
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1.6rem",
+                    "font_weight": "default",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "var(--color-foreground)"
+                  },
+                  "blocks": {}
+                },
+                "policy_list": {
+                  "type": "_footer-policy-list",
+                  "static": true,
+                  "settings": {
+                    "font_size": "1.2rem",
+                    "case": "none"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": []
+            }
+          },
+          "block_order": []
+        },
         "group_xRMkGF": {
           "type": "group",
           "name": "t:names.group",
@@ -1551,6 +1615,8 @@
       },
       "block_order": [
         "footer_group_WyzBfh",
+        "payment_icons_RqDYzU",
+        "footer_utilities_8EGPWK",
         "group_xRMkGF"
       ],
       "name": "Footer- High Fashion",
