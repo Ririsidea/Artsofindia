@@ -2157,7 +2157,7 @@
                   "type": "text",
                   "name": "t:names.heading",
                   "settings": {
-                    "text": "<h2>Eco Friendly & Organic</h2>",
+                    "text": "<h4><em>Eco Friendly & Organic</em></h4>",
                     "collection_description_only": false,
                     "collapse_text": false,
                     "typing_text": false,
@@ -2555,7 +2555,7 @@
                   "type": "text",
                   "name": "t:names.heading",
                   "settings": {
-                    "text": "<h2>Gifts & Stationery</h2>",
+                    "text": "<h4><em>Gifts & Stationery</em></h4>",
                     "collection_description_only": false,
                     "collapse_text": false,
                     "typing_text": false,
