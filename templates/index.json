@@ -4268,7 +4268,7 @@
         "collection": "art-craft",
         "layout_type": "carousel",
         "widget_layout": "default",
-        "products_to_show": 2,
+        "products_to_show": 10,
         "columns_desktop": 4,
         "columns_mobile": "1.3",
         "columns_desktop_widget": "1",
