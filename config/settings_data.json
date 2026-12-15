@@ -117,6 +117,7 @@
     "quick_add_type": "text",
     "card_color_scheme": "scheme-2",
     "show_product_marquee": true,
+    "product_marquee_text_color": "#E7E7E7",
     "product_marquee_background_color": "#001E4A",
     "product_marquee_type": "text",
     "product_marquee_text": "New Arrival",
