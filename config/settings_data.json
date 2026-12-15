@@ -11,7 +11,7 @@
   "current": {
     "logo": "shopify://shop_images/banner-2-1064x192.webp",
     "sale_badge_color": "#ffffff",
-    "sale_badge_background": "#F42B23",
+    "sale_badge_background": "#b5121b",
     "sold_out_badge_color": "#FFFFFF",
     "sold_out_badge_background": "#C2C2C2",
     "new_badge_color": "#2A6876",
@@ -101,7 +101,7 @@
     "enable_purchase_conditions": true,
     "purchase_conditions_popup_page": "terms-and-conditions",
     "swatch_type": "color",
-    "variant_swatch_size": 30,
+    "variant_swatch_size": 24,
     "enable_combined_products_listing": true,
     "show_variant_media_grouped": true,
     "variant_pills_border_thickness": 1,
