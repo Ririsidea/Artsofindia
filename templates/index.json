@@ -2680,7 +2680,7 @@
       "settings": {
         "slideshow_type": "default",
         "enable_multi_level_category": false,
-        "section_width": "page-width",
+        "section_width": "full-width",
         "page_width_custom": 1570,
         "slide_height": "medium",
         "section_height_custom": 100,
