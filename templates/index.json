@@ -833,7 +833,7 @@
                 "scheme_primary_hover": "#000000",
                 "scheme_border": "#E6E6E6",
                 "scheme_shadow": "#000000",
-                "background_media": "none",
+                "background_media": "image",
                 "video_position": "cover",
                 "background_image": "shopify://shop_images/collection-art-craft-e9812d74.png",
                 "background_image_position": "cover",
