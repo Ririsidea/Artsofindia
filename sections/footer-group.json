@@ -827,8 +827,8 @@
                   "type": "menu",
                   "name": "t:names.menu",
                   "settings": {
-                    "menu": "",
-                    "heading": "<p>INFO</p>",
+                    "menu": "footer",
+                    "heading": "Info",
                     "margin-block-end": 10,
                     "content_direction": "column",
                     "content_direction_mobile": "column",
