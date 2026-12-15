@@ -638,13 +638,34 @@
                     "icon_AqepJz",
                     "text_zUdDAV"
                   ]
+                },
+                "social_icons_Ddq7hh": {
+                  "type": "social-icons",
+                  "name": "Social icons",
+                  "settings": {
+                    "social_style": "default",
+                    "icon_size": 36,
+                    "icon_size_mobile": 36,
+                    "icon_color": "#ffffff",
+                    "icon_bg_color": "#232323",
+                    "icon_border_color": "#232323",
+                    "icon_color_hover": "#232323",
+                    "icon_bg_color_hover": "transparent",
+                    "icon_border_color_hover": "#232323",
+                    "gap_x": 10,
+                    "gap_y": 10,
+                    "padding-block-start": 16,
+                    "padding-block-end": 35
+                  },
+                  "blocks": {}
                 }
               },
               "block_order": [
                 "logo_BeR89D",
                 "text_9C9YM7",
                 "group_JTgaqa",
-                "group_F9WrjT"
+                "group_F9WrjT",
+                "social_icons_Ddq7hh"
               ]
             },
             "footer_column_M4znNQ": {
@@ -1036,26 +1057,6 @@
                   },
                   "blocks": {}
                 },
-                "social_icons_xWqdgQ": {
-                  "type": "social-icons",
-                  "name": "Social icons",
-                  "settings": {
-                    "social_style": "default",
-                    "icon_size": 36,
-                    "icon_size_mobile": 36,
-                    "icon_color": "#ffffff",
-                    "icon_bg_color": "#232323",
-                    "icon_border_color": "#232323",
-                    "icon_color_hover": "#232323",
-                    "icon_bg_color_hover": "transparent",
-                    "icon_border_color_hover": "#232323",
-                    "gap_x": 10,
-                    "gap_y": 10,
-                    "padding-block-start": 16,
-                    "padding-block-end": 35
-                  },
-                  "blocks": {}
-                },
                 "text_3DqbBt": {
                   "type": "text",
                   "name": "Heading",
@@ -1357,7 +1358,6 @@
               },
               "block_order": [
                 "text_VBQDT6",
-                "social_icons_xWqdgQ",
                 "text_3DqbBt",
                 "text_VDpYhE",
                 "email_signup_njFPh4"
@@ -1458,7 +1458,7 @@
               "type": "text",
               "name": "t:names.text",
               "settings": {
-                "text": "<p>© 2026 Arts of India. All rights reserved.</p>",
+                "text": "<p>© 2026 ARTSofINDIA. All rights reserved.</p>",
                 "collection_description_only": false,
                 "collapse_text": false,
                 "typing_text": false,
@@ -1571,8 +1571,8 @@
         "background_media": "none",
         "video_position": "cover",
         "background_image_position": "cover",
-        "padding-block-start": 60,
-        "padding-block-end": 40,
+        "padding-block-start": 48,
+        "padding-block-end": 48,
         "padding-inline-start": 0,
         "padding-inline-end": 0
       }
