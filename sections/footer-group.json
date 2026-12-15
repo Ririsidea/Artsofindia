@@ -19,7 +19,7 @@
           "settings": {
             "link": "",
             "open_in_new_tab": false,
-            "content_direction": "column",
+            "content_direction": "row",
             "content_direction_tablet": "column",
             "content_direction_mobile": "column",
             "horizontal_alignment": "flex-start",
@@ -1345,8 +1345,8 @@
                     "submit_width": "fit-content",
                     "submit_custom_width": 30,
                     "submit_custom_width_px": 180,
-                    "submit_width_mobile": "custom",
-                    "submit_custom_width_mobile": 100,
+                    "submit_width_mobile": "fit-content",
+                    "submit_custom_width_mobile": 50,
                     "padding-block-start": 0,
                     "padding-block-end": 0,
                     "padding-inline-start": 0,
@@ -1373,6 +1373,7 @@
         "group_xRMkGF": {
           "type": "group",
           "name": "t:names.group",
+          "disabled": true,
           "settings": {
             "link": "",
             "open_in_new_tab": false,
