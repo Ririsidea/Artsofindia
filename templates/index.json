@@ -4103,7 +4103,7 @@
           "static": true,
           "settings": {
             "product": "sabai-grass-slippers",
-            "inherit_color_scheme": true,
+            "inherit_color_scheme": false,
             "scheme_background": "#ffffff",
             "scheme_background_gradient": "",
             "scheme_foreground_heading": "#000000",
@@ -4112,8 +4112,8 @@
             "scheme_primary_hover": "#000000",
             "scheme_border": "#e6e6e6",
             "scheme_shadow": "#000000",
-            "border": "none",
-            "border_width": 1,
+            "border": "solid",
+            "border_width": 2,
             "border_opacity": 100,
             "border_radius": 0,
             "content_direction": "column",
@@ -4126,10 +4126,10 @@
             "unit": "percent",
             "custom_width_pixel": 300,
             "height": "fit-content",
-            "padding-block-start": 30,
-            "padding-block-end": 14,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "padding-block-start": 16,
+            "padding-block-end": 16,
+            "padding-inline-start": 16,
+            "padding-inline-end": 16
           },
           "blocks": {
             "card_product_media_flex_yGtcYD": {
@@ -4197,10 +4197,10 @@
                     "alignment": "left",
                     "clamp": true,
                     "clamp_row": 2,
-                    "type_preset": "rte",
+                    "type_preset": "custom",
                     "font": "var(--font-body--family)",
                     "font_size": "1.6rem",
-                    "weight": "default",
+                    "weight": "400",
                     "line_height": "normal",
                     "letter_spacing": "normal",
                     "case": "none",
