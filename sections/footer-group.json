@@ -350,8 +350,8 @@
                     "icon_FXTaW8": {
                       "type": "icon",
                       "settings": {
-                        "icon": "map_pin",
-                        "icon_custom": "svg",
+                        "icon": "none",
+                        "icon_custom": "none",
                         "svg_upload": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M18.9194 0H1.08058C0.483946 0 0 0.533835 0 1.19197V14.4084C0 15.0666 0.483946 15.6004 1.08058 15.6004H4.4682C4.64032 15.6004 4.78003 15.7545 4.78003 15.9444V16.565C4.78003 17.5723 4.78003 18.5795 4.77925 19.5867C4.77925 19.757 4.82248 19.8941 4.97144 19.9681C5.12504 20.0439 5.2439 19.9758 5.35042 19.8557C5.37743 19.8251 5.40522 19.7953 5.43223 19.7655C6.59772 18.4748 7.76706 17.1891 8.92405 15.889C9.08305 15.7102 9.23896 15.6208 9.44813 15.6004H10.5032C11.7019 15.6064 12.9006 15.6064 14.0993 15.6004H18.9194C19.5161 15.6004 20 15.0666 20 14.4084V1.19197C20 0.533835 19.5161 0 18.9194 0ZM6.90259 8.59755C6.39858 8.59159 5.9895 8.13268 5.99259 7.5767C5.99568 7.01818 6.43408 6.54224 6.9327 6.55756C7.43594 6.57374 7.84424 7.03606 7.84193 7.58862C7.83961 8.15481 7.42204 8.60351 6.90259 8.59755ZM9.98765 8.59755C9.48209 8.59244 9.07379 8.13693 9.07456 7.57926C9.0761 7.02073 9.5122 6.54564 10.0116 6.55756C10.514 6.57034 10.9254 7.0335 10.9247 7.58522C10.9239 8.15226 10.5063 8.60265 9.98765 8.59755ZM13.0804 8.59755C12.5656 8.59669 12.1519 8.13693 12.1573 7.56989C12.1619 7.02073 12.588 6.55586 13.0843 6.55756C13.5906 6.56012 14.012 7.03436 14.0074 7.59543C14.002 8.15311 13.5906 8.5984 13.0804 8.59755Z\" fill=\"#232323\"/>\n</svg>",
                         "svg_width": "fit-content",
                         "custom_width": 80,
@@ -368,7 +368,7 @@
                     "text_dbJXLY": {
                       "type": "text",
                       "settings": {
-                        "text": "<p>artsofindia@gmail.com</p>",
+                        "text": "<p>Email: artsofindia@gmail.com</p>",
                         "collection_description_only": false,
                         "collapse_text": false,
                         "typing_text": false,
@@ -537,8 +537,8 @@
                     "icon_AqepJz": {
                       "type": "icon",
                       "settings": {
-                        "icon": "chat_bubble",
-                        "icon_custom": "svg",
+                        "icon": "none",
+                        "icon_custom": "none",
                         "svg_upload": "<svg width=\"20\" height=\"15\" viewBox=\"0 0 20 15\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M0.00724858 4.20405C0.878067 4.78425 1.72072 5.34487 2.56337 5.90706C4.45054 7.16612 6.3377 8.42596 8.22408 9.68501C9.38283 10.4586 10.6151 10.4594 11.7801 9.68266C14.4833 7.88021 17.185 6.07541 19.8874 4.27217C19.9132 4.25495 19.9414 4.24085 19.9891 4.21345C19.993 4.29175 19.9985 4.35282 19.9993 4.41389C19.9993 7.31176 20.0009 10.2096 19.9993 13.1075C19.9993 14.1708 19.2169 14.9702 18.1497 14.9961C17.8438 15.0039 17.5379 14.9976 17.2319 14.9976C12.1424 14.9976 7.05204 14.9976 1.96248 14.9976C1.06663 14.9976 0.369503 14.5341 0.106614 13.7527C0.0471513 13.5765 0.00490136 13.3854 0.00411895 13.2007C-0.0013579 10.2441 0.000206917 7.28827 0.000206917 4.33168C0.000206917 4.30036 0.00411895 4.26904 0.00724858 4.20405Z\" fill=\"#232323\"/>\n<path d=\"M19.9986 1.96081C19.9751 2.48933 19.7068 2.98418 19.1833 3.33418C17.6373 4.36695 16.0905 5.39893 14.5437 6.43092C13.3974 7.1959 12.2512 7.96089 11.1034 8.72353C10.3539 9.22151 9.63329 9.21446 8.88609 8.7157C6.20322 6.92577 3.51956 5.13898 0.838253 3.34905C0.220152 2.93642 -0.0834222 2.35465 0.0198555 1.61707C0.134087 0.794927 0.623874 0.271104 1.42819 0.0573465C1.57684 0.0174138 1.73646 0.0033199 1.89137 0.0025369C7.29389 0.000187919 12.6964 -0.00137807 18.0997 0.00175391C19.1802 0.00175391 20.0002 0.815285 19.9986 1.96081Z\" fill=\"#232323\"/>\n</svg>",
                         "svg_width": "fit-content",
                         "custom_width": 80,
@@ -555,7 +555,7 @@
                     "text_zUdDAV": {
                       "type": "text",
                       "settings": {
-                        "text": "<p>Call us :1231231231</p>",
+                        "text": "<p>Call us: 1231231231</p>",
                         "collection_description_only": false,
                         "collapse_text": false,
                         "typing_text": false,
@@ -1287,7 +1287,7 @@
                     "field-padding-block-end": 0,
                     "field-padding-inline-start": 0,
                     "field-padding-inline-end": 0,
-                    "input_label": "Email",
+                    "input_label": "Email address",
                     "border_style": "all",
                     "input_border_width": 1,
                     "input_border_radius": 0,
@@ -1309,7 +1309,7 @@
                     "condition-padding-block-start": 20,
                     "condition-padding-block-end": 20,
                     "show_input_description": true,
-                    "input_description": "<p>Receive our latest updates about our products & promotions.</p>",
+                    "input_description": "<p>Receive updates about Indian arts, crafts, home & living, fashion and gifts.</p>",
                     "type_preset": "rte",
                     "description-padding-block-start": 20,
                     "description-padding-block-end": 20,
@@ -1633,7 +1633,7 @@
         "page_width_custom": 1570,
         "section_height": "",
         "animation_type": "none",
-        "color_scheme": "",
+        "color_scheme": "scheme-1",
         "background_media": "none",
         "video_position": "cover",
         "background_image_position": "cover",
