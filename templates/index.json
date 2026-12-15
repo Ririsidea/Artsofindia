@@ -12,6 +12,30 @@
     "slideshow_tyrRgz": {
       "type": "slideshow",
       "blocks": {
+        "slide_a9xN4R": {
+          "type": "_slide",
+          "name": "t:names.slide",
+          "settings": {
+            "link": "",
+            "open_in_new_tab": false,
+            "slide_background": true,
+            "container": "page-width page-width--full",
+            "height": "fit",
+            "media_type_1": "image",
+            "image_1": "shopify://shop_images/gifts-desktop.png",
+            "image_mb_1": "shopify://shop_images/home-decor-mobile-6ec53.png",
+            "inherit_color_scheme": true,
+            "scheme_background": "#FFFFFF",
+            "scheme_background_gradient": "",
+            "scheme_foreground_heading": "#000000",
+            "scheme_foreground": "#000000",
+            "scheme_primary": "#000F9F",
+            "scheme_primary_hover": "#000000",
+            "scheme_border": "#E6E6E6",
+            "scheme_shadow": "#000000"
+          },
+          "blocks": {}
+        },
         "slide_8m9eGK": {
           "type": "_slide",
           "name": "t:names.slide",
@@ -546,6 +570,7 @@
         }
       },
       "block_order": [
+        "slide_a9xN4R",
         "slide_8m9eGK",
         "slide_3UKqHy"
       ],
