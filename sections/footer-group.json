@@ -638,7 +638,7 @@
                   "type": "menu",
                   "name": "t:names.menu",
                   "settings": {
-                    "menu": "",
+                    "menu": "footer",
                     "heading": "Customer Service",
                     "margin-block-end": 7,
                     "content_direction": "column",
