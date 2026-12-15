@@ -2743,7 +2743,7 @@
                         "buttons_shadow_horizontal_offset": 0,
                         "buttons_shadow_vertical_offset": 0,
                         "buttons_shadow_blur": 0,
-                        "button_type_size_link": "2.0rem",
+                        "button_type_size_link": "1.6rem",
                         "button_font_weight_link": "700",
                         "case": "none",
                         "wrap": "pretty",
