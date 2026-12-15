@@ -2075,7 +2075,7 @@
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "<p>Kind to nature</p>",
+                    "text": "<p><em><strong>Sale Up to 30%</strong></em></p>",
                     "collection_description_only": false,
                     "collapse_text": false,
                     "typing_text": false,
