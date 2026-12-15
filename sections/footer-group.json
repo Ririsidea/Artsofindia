@@ -187,7 +187,7 @@
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "<p>[YOUR ADDRESS]</p>",
+                    "text": "<p>Raj Bhavan Rd, Ambedkar Veedhi, Bengaluru</p>",
                     "collection_description_only": false,
                     "collapse_text": false,
                     "typing_text": false,
@@ -368,7 +368,7 @@
                     "text_dbJXLY": {
                       "type": "text",
                       "settings": {
-                        "text": "<p>[YOUR EMAIL]</p>",
+                        "text": "<p>artsofindia@gmail.com</p>",
                         "collection_description_only": false,
                         "collapse_text": false,
                         "typing_text": false,
@@ -555,7 +555,7 @@
                     "text_zUdDAV": {
                       "type": "text",
                       "settings": {
-                        "text": "<p>Call us: [YOUR PHONE]</p>",
+                        "text": "<p>Call us :1231231231</p>",
                         "collection_description_only": false,
                         "collapse_text": false,
                         "typing_text": false,
