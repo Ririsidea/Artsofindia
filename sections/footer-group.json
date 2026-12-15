@@ -1303,7 +1303,7 @@
                     "input_letter_spacing": "normal",
                     "input_focus_effect": "none",
                     "focus_border_color": "#3399FF",
-                    "agree_condition": true,
+                    "agree_condition": false,
                     "agree_condition_text": "I agree with the terms and conditions",
                     "condition-padding-block-start": 20,
                     "condition-padding-block-end": 20,
