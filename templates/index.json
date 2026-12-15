@@ -881,7 +881,7 @@
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "<p>Painted by tradition</p>",
+                    "text": "<p><em><strong>Sale Up to 30%</strong></em></p>",
                     "collection_description_only": false,
                     "collapse_text": false,
                     "typing_text": false,
@@ -963,7 +963,7 @@
                   "type": "text",
                   "name": "t:names.heading",
                   "settings": {
-                    "text": "<h4><em>Art & Craft</em></h4>",
+                    "text": "<h4><em>Sale Up to 30%</em></h4>",
                     "collection_description_only": false,
                     "collapse_text": false,
                     "typing_text": false,
@@ -1279,7 +1279,7 @@
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "<p>Warmth for every room</p>",
+                    "text": "<p><em>Sale Up to 30%</em></p>",
                     "collection_description_only": false,
                     "collapse_text": false,
                     "typing_text": false,
@@ -1361,7 +1361,7 @@
                   "type": "text",
                   "name": "t:names.heading",
                   "settings": {
-                    "text": "<h4><em>Home & Living</em></h4>",
+                    "text": "<h4><em>Sale Up to 30%</em></h4>",
                     "collection_description_only": false,
                     "collapse_text": false,
                     "typing_text": false,
@@ -1677,7 +1677,7 @@
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "<p>Woven with heritage</p>",
+                    "text": "<p>Sale Up to 30%</p>",
                     "collection_description_only": false,
                     "collapse_text": false,
                     "typing_text": false,
@@ -1759,7 +1759,7 @@
                   "type": "text",
                   "name": "t:names.heading",
                   "settings": {
-                    "text": "<h4><em>Fashion</em></h4>",
+                    "text": "<h4><em>Sale Up to 30%</em></h4>",
                     "collection_description_only": false,
                     "collapse_text": false,
                     "typing_text": false,
@@ -2157,7 +2157,7 @@
                   "type": "text",
                   "name": "t:names.heading",
                   "settings": {
-                    "text": "<h4><em>Eco Friendly & Organic</em></h4>",
+                    "text": "<h4><em>Sale Up to 30%</em></h4>",
                     "collection_description_only": false,
                     "collapse_text": false,
                     "typing_text": false,
@@ -2473,7 +2473,7 @@
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "<p>Thoughtful handmade picks</p>",
+                    "text": "<p>Sale Up to 30%</p>",
                     "collection_description_only": false,
                     "collapse_text": false,
                     "typing_text": false,
@@ -2555,7 +2555,7 @@
                   "type": "text",
                   "name": "t:names.heading",
                   "settings": {
-                    "text": "<h4><em>Gifts & Stationery</em></h4>",
+                    "text": "<h4><em>Sale Up to 30%</em></h4>",
                     "collection_description_only": false,
                     "collapse_text": false,
                     "typing_text": false,
@@ -2871,7 +2871,7 @@
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "<p>Discover a new craft</p>",
+                    "text": "<p>Sale Up to 30%</p>",
                     "collection_description_only": false,
                     "collapse_text": false,
                     "typing_text": false,
@@ -2953,7 +2953,7 @@
                   "type": "text",
                   "name": "t:names.heading",
                   "settings": {
-                    "text": "<h4><em>Learn Arts</em></h4>",
+                    "text": "<h4><em>Sale Up to 30%</em></h4>",
                     "collection_description_only": false,
                     "collapse_text": false,
                     "typing_text": false,
