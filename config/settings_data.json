@@ -110,7 +110,7 @@
     "variant_pills_shadow_vertical_offset": 0,
     "variant_pills_shadow_blur": 0,
     "card_image_padding": 0,
-    "enable_price_percent": false,
+    "enable_price_percent": true,
     "enable_wishlist": true,
     "enable_quick_view": true,
     "enable_compare": true,
