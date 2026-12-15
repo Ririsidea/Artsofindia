@@ -84,9 +84,11 @@
     "badge_top": 15,
     "badge_left": 15,
     "badge_corner_radius": 5,
+    "badge_text_line_height": "body-tight",
     "badge_text_transform": "normal",
     "show_new_badge": true,
     "new_badge_type": "manual",
+    "show_sale_badge": true,
     "show_custom_badge": true,
     "padding_left": 6,
     "padding_right": 6,
@@ -117,14 +119,14 @@
     "quick_add_type": "text",
     "card_color_scheme": "scheme-2",
     "show_product_marquee": true,
-    "product_marquee_text_color": "#E7E7E7",
+    "product_marquee_text_color": "#C8AFAF",
     "product_marquee_background_color": "#001E4A",
     "product_marquee_type": "text",
     "product_marquee_text": "New Arrival",
-    "card_border_thickness": 0,
+    "card_border_thickness": 2,
     "card_corner_radius": 0,
-    "card_shadow_horizontal_offset": 0,
-    "card_shadow_vertical_offset": 4,
+    "card_shadow_horizontal_offset": 12,
+    "card_shadow_vertical_offset": -18,
     "card_shadow_blur": 5,
     "popover_color_scheme": "scheme-1",
     "popover_drop_shadow": false,
@@ -15183,5 +15185,11 @@
         }
       }
     }
+  },
+  "platform_customizations": {
+    "custom_css": [
+      "[class*=\"badge\"] {border: none !important; outline: none !important; box-shadow: none !important;}",
+      "[class*=\"badge\"][class*=\"new\"] {background: #2a6876 !important; color: #fff !important;}"
+    ]
   }
 }
