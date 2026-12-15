@@ -83,7 +83,7 @@
     "badge_position": "top left",
     "badge_top": 15,
     "badge_left": 15,
-    "badge_corner_radius": 3,
+    "badge_corner_radius": 5,
     "badge_text_transform": "normal",
     "show_new_badge": true,
     "new_badge_type": "manual",
