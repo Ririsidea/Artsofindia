@@ -4051,9 +4051,9 @@
             "collection_title_H6hhiY": {
               "type": "_collection_title",
               "settings": {
-                "text": "<h3>New Products</h3>",
+                "text": "<h3><em>Trendings</em></h3>",
                 "width": "100%",
-                "alignment": "left",
+                "alignment": "center",
                 "type_preset": "custom",
                 "font": "var(--font-heading--family)",
                 "font_size": "3.0rem",
@@ -4061,7 +4061,7 @@
                 "case": "none",
                 "wrap": "pretty",
                 "color": "var(--color-foreground-heading)",
-                "border": "none",
+                "border": "solid",
                 "border_width": 2,
                 "heading_only": true,
                 "heading_effect": "none",
