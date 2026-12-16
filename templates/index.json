@@ -285,7 +285,7 @@
             "pagination_type": "bullets",
             "dots_top_offset": 40,
             "progress_top_offset": 40,
-            "section_height": "small",
+            "section_height": "",
             "section_height_custom": 50,
             "inherit_color_scheme": true,
             "scheme_background": "#ffffff",
