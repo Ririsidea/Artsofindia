@@ -1312,7 +1312,7 @@
                     "type_preset": "rte",
                     "description-padding-block-start": 20,
                     "description-padding-block-end": 20,
-                    "style_class": "button",
+                    "style_class": "button-secondary",
                     "hide_submit_border": false,
                     "display_type": "text",
                     "icon_type": "chevron",
