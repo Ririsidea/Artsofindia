@@ -4139,7 +4139,7 @@
               "name": "Group: Product media",
               "settings": {
                 "product": "hamper-06-baby-craddle-basket",
-                "image_ratio": "square",
+                "image_ratio": "adapt",
                 "show_secondary_image": true,
                 "show_badges": true,
                 "width_option": "full",
