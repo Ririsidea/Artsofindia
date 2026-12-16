@@ -274,7 +274,7 @@
             "carousel_on_mobile": false,
             "columns_grid": 3,
             "columns_carousel": 3,
-            "mobile_columns_grid": "2",
+            "mobile_columns_grid": "1",
             "mobile_columns_carousel": "2",
             "vertical_alignment_flex_direction_column": "center",
             "gap": 0,
