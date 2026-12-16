@@ -1,0 +1,109 @@
+/* AOI product card */
+.product-card-wrapper .card--block-media .media {
+  background: #f5f5f5;
+}
+
+.product-card-wrapper .card--block-media .media img {
+  object-fit: cover;
+  object-position: center center;
+  background: transparent;
+}
+
+.product-card-wrapper .card--block-media,
+.product-card-wrapper .card--block-media > .ratio,
+.product-card-wrapper .card--block-media .card__media,
+.product-card-wrapper .card--block-media .media,
+.product-card-wrapper .card--block-media .link-wrap,
+.product-card-wrapper .card--block-media::before,
+.product-card-wrapper .card--block-media::after,
+.product-card-wrapper .card--block-media > .ratio::before,
+.product-card-wrapper .card--block-media > .ratio::after,
+.product-card-wrapper .card--block-media img {
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+}
+
+.product-card-wrapper .card--block-media {
+  position: relative;
+}
+
+.product-card-wrapper .card--block-media .card--block-blocks {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.product-card-wrapper .card--block-media .card-product__group-wrapper {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.product-card-wrapper .card--block-media .card--block-group {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  pointer-events: auto;
+}
+
+.product-card-wrapper .card--block-media .card--block-button {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  pointer-events: auto;
+}
+
+@media (hover: hover) and (min-width: 1025px) {
+  .product-card-wrapper .card--block-media .card--block-button {
+    opacity: 0;
+    transform: translateY(100%);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .product-card-wrapper:hover .card--block-media .card--block-button {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.product-card-wrapper .card--block-media .quick-add__submit--text {
+  width: 100%;
+  border-radius: 0;
+  background: #2a2a2a;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+.product-card-wrapper .card--block-media .quick-add__submit--text .quick-add__label {
+  font-size: 0;
+}
+
+.product-card-wrapper .card--block-media .quick-add__submit--text .quick-add__label::after {
+  content: "QUICK ADD";
+  font-size: 1.2rem;
+}
+
+.product-card-wrapper .card-product__group-btn.wishlist-button,
+.product-card-wrapper .card-product__group-btn.quickview-button {
+  background: #ffffff;
+  border-radius: 50%;
+}
+
+.product-card-wrapper .card__badge .sale-badge {
+  background: #b5121b;
+  border: 0;
+  border-radius: 0;
+}
+
+.product-card-wrapper .price__regular .price-item--regular {
+  color: #000000;
+  font-weight: 700;
+}
+
+.product-card-wrapper .card__swatch .number-showmore {
+  color: #808080;
+}
