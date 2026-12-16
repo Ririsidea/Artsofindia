@@ -8276,7 +8276,7 @@
                 "collage_layout": ""
               },
               "blocks": {
-                "icon_GnBDwW": {
+                "icon_Da634g": {
                   "type": "icon",
                   "name": "t:names.icon",
                   "settings": {
@@ -8380,7 +8380,7 @@
                 }
               },
               "block_order": [
-                "icon_GnBDwW",
+                "icon_Da634g",
                 "text_XVQX4T"
               ]
             }
