@@ -107,7 +107,7 @@
                 "vertical_alignment_mobile": "center",
                 "horizontal_alignment_flex_direction_column_mobile": "flex-start",
                 "vertical_alignment_flex_direction_column_mobile": "center",
-                "gap": 12,
+                "gap": 15,
                 "width": "fill",
                 "custom_width": 100,
                 "width_tablet": "fill",
