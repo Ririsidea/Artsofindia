@@ -4267,7 +4267,7 @@
       },
       "name": "t:names.product_list_carousel",
       "settings": {
-        "collection": "art-craft",
+        "collection": "kitchen-and-dining",
         "layout_type": "carousel",
         "widget_layout": "default",
         "products_to_show": 10,
