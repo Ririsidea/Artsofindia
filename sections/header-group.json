@@ -250,7 +250,7 @@
         "logo_sticky_width": 100,
         "logo_sticky_width_mobile": 100,
         "menu": "menuhorizantal",
-        "menu_position": "center",
+        "menu_position": "left",
         "menu_row": "bottom",
         "icon_type": "none",
         "menu_gap": 0,
