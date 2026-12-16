@@ -150,7 +150,7 @@
     "social_pinterest_link": "#",
     "social_tumblr_link": "",
     "social_vimeo_link": "",
-    "enable_preloading_screen": false,
+    "enable_preloading_screen": true,
     "logo_width": 160,
     "logo_width_mobile": 100,
     "custom_logo": "",
