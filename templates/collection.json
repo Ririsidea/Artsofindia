@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "breadcrumb_ztwnCj": {
@@ -129,6 +138,8 @@
                     "gap": 12,
                     "width": "fill",
                     "custom_width": 100,
+                    "unit": "percent",
+                    "custom_width_pixel": 300,
                     "height": "fit-content",
                     "padding-block-start": 10,
                     "padding-block-end": 20,
@@ -327,6 +338,7 @@
               "type": "_collection_header_image",
               "name": "Image",
               "settings": {
+                "image": "shopify://shop_images/handwoven-dining-set-on-a-light-wood-table.png",
                 "link": "",
                 "hide_on_mobile": false,
                 "image_ratio": "adapt",
@@ -658,6 +670,7 @@
               "name": "t:names.product_button",
               "settings": {
                 "product": "{{ closest.product }}",
+                "icon_type": "cart",
                 "quick_add": "standard",
                 "style_class": "link",
                 "corner_radius": 0,
@@ -692,6 +705,9 @@
                   "name": "Button group",
                   "settings": {
                     "product": "{{ closest.product }}",
+                    "show_always": false,
+                    "show_wishlist": true,
+                    "icon_position": "top_right",
                     "border_radius": 50,
                     "alignment": "center",
                     "padding-block-start": 8,
@@ -880,6 +896,8 @@
             "gap": 12,
             "width": "fill",
             "custom_width": 100,
+            "unit": "percent",
+            "custom_width_pixel": 300,
             "height": "fit-content",
             "padding-block-start": 36,
             "padding-block-end": 36,
@@ -910,6 +928,9 @@
                   "name": "Button group",
                   "settings": {
                     "product": "{{ closest.product }}",
+                    "show_always": false,
+                    "show_wishlist": true,
+                    "icon_position": "top_right",
                     "border_radius": 50,
                     "alignment": "center",
                     "padding-block-start": 8,
@@ -1075,6 +1096,7 @@
               "name": "t:names.product_button",
               "settings": {
                 "product": "{{ closest.product }}",
+                "icon_type": "cart",
                 "quick_add": "standard",
                 "style_class": "link",
                 "corner_radius": 0,
@@ -1114,6 +1136,8 @@
         "full_width": false,
         "navigation": "arrows",
         "arrows_position": "inside",
+        "always_show_swiper_button": false,
+        "show_fraction_on_arrow": false,
         "pagination_type": "bullets",
         "dots_top_offset": 40,
         "progress_top_offset": 40,
