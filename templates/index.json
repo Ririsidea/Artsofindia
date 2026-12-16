@@ -3615,6 +3615,7 @@
             "group_basic_pHT9aQ": {
               "type": "group-basic",
               "name": "t:names.group_basic",
+              "disabled": true,
               "settings": {
                 "link": "",
                 "open_in_new_tab": false,
@@ -3782,6 +3783,7 @@
             "group_basic_xB9ekq": {
               "type": "group-basic",
               "name": "t:names.group_basic",
+              "disabled": true,
               "settings": {
                 "link": "",
                 "open_in_new_tab": false,
