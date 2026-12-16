@@ -2165,7 +2165,7 @@
         "custom_width_mobile": 100,
         "custom_width_mobile_pixel": 100,
         "show_more_product_top_offset": 40,
-        "loop": false,
+        "loop": true,
         "full_width": false,
         "navigation": "arrows",
         "arrows_position": "inside",
