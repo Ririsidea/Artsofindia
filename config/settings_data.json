@@ -68,7 +68,7 @@
     "buttons_padding_vertical_mobile": 13,
     "buttons_padding_horizontal": 32,
     "buttons_padding_horizontal_mobile": 16,
-    "inputs_border_thickness": 1,
+    "inputs_border_thickness": 2,
     "inputs_radius": 4,
     "inputs_shadow_horizontal_offset": 0,
     "inputs_shadow_vertical_offset": 0,
@@ -669,16 +669,6 @@
           "arrow_background_hover": "#ffffff",
           "pagination_color": "#000000",
           "pagination_active_color": "#232323"
-        }
-      }
-    },
-    "blocks": {
-      "7870687481494312845": {
-        "type": "shopify://apps/wishlist-hero/blocks/app-embed/a9a5079b-59e8-47cb-b659-ecf1c60b9b72",
-        "disabled": false,
-        "settings": {
-          "additionalWLButtonCssClasses": "",
-          "additionalWLCartBubbleCssClasses": ""
         }
       }
     }
