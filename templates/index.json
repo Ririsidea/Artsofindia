@@ -4104,7 +4104,7 @@
           "name": "Product card",
           "static": true,
           "settings": {
-            "product": "kopou-2025-8-cut-fruit-bowl",
+            "product": "{{ closest.product }}",
             "inherit_color_scheme": false,
             "scheme_background": "#ffffff",
             "scheme_background_gradient": "",
@@ -4138,8 +4138,8 @@
               "type": "_card-product-media-flex",
               "name": "Group: Product media",
               "settings": {
-                "product": "hamper-06-baby-craddle-basket",
-                "image_ratio": "adapt",
+                "product": "{{ closest.product }}",
+                "image_ratio": "square",
                 "show_secondary_image": true,
                 "show_badges": true,
                 "width_option": "full",
@@ -4151,7 +4151,39 @@
                 "border_opacity": 100,
                 "border_radius": 0
               },
-              "blocks": {}
+              "blocks": {
+                "card_product_group_button_AOI": {
+                  "type": "_card-product-group-button",
+                  "settings": {
+                    "product": "{{ closest.product }}",
+                    "show_always": false,
+                    "show_wishlist": true,
+                    "icon_position": "top_right",
+                    "border_radius": 50,
+                    "alignment": "center",
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {
+                    "card_product_button_AOI": {
+                      "type": "_card-product-button-flex",
+                      "settings": {
+                        "product": "{{ closest.product }}",
+                        "quick_add": "standard",
+                        "style_class": "button",
+                        "corner_radius": 0,
+                        "link_underline": false
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "card_product_button_AOI"
+                  ]
+                }
+              }
             },
             "card_product_information_7BBnnG": {
               "type": "_card-product-information",
@@ -4167,7 +4199,7 @@
                 "horizontal_alignment": "flex-start",
                 "horizontal_alignment_flex_direction_column": "flex-start",
                 "vertical_alignment_flex_direction_column": "center",
-                "gap_y": 16,
+                "gap_y": 4,
                 "gap_x": 16,
                 "inherit_color_scheme": true,
                 "scheme_background": "#ffffff",
