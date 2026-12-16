@@ -7127,6 +7127,7 @@
         "group_basic_DAhwKi",
         "testimonial_73hBfc"
       ],
+      "disabled": true,
       "name": "t:names.testimonial",
       "settings": {
         "content_direction": "row",
