@@ -647,6 +647,26 @@
                 "group_bQaTq7"
               ]
             },
+            "social_icons_Y9AiJ7": {
+              "type": "social-icons",
+              "name": "t:names.social_icons",
+              "settings": {
+                "social_style": "default",
+                "icon_size": 36,
+                "icon_size_mobile": 36,
+                "icon_color": "#ffffff",
+                "icon_bg_color": "#232323",
+                "icon_border_color": "#232323",
+                "icon_color_hover": "#232323",
+                "icon_bg_color_hover": "transparent",
+                "icon_border_color_hover": "#232323",
+                "gap_x": 10,
+                "gap_y": 10,
+                "padding-block-start": 0,
+                "padding-block-end": 0
+              },
+              "blocks": {}
+            },
             "footer_column_QCqJG8": {
               "type": "_footer-column",
               "settings": {
@@ -1366,6 +1386,7 @@
           },
           "block_order": [
             "footer_column_rzLfbj",
+            "social_icons_Y9AiJ7",
             "footer_column_QCqJG8",
             "footer_column_frKGRf"
           ]
