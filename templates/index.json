@@ -7717,7 +7717,7 @@
                     "custom_width": 80,
                     "svg_height": "fit-content",
                     "custom_height": 80,
-                    "image_upload": "shopify://shop_images/icon-shipping.png",
+                    "image_upload": "shopify://shop_images/free-shipping.jxl",
                     "link": "",
                     "open_in_new_tab": false,
                     "width": 70,
@@ -7814,14 +7814,14 @@
                 "text_PYadAt"
               ]
             },
-            "group_dwxJbJ": {
+            "group_7BnMxF": {
               "type": "group",
               "settings": {
-                "link": "",
-                "open_in_new_tab": false,
+                "link": "/policies/shipping-policy",
+                "open_in_new_tab": true,
                 "hide_on_tablet": false,
                 "hide_on_mobile": false,
-                "content_direction": "column",
+                "content_direction": "row",
                 "content_direction_mobile": "column",
                 "wrap": "nowrap",
                 "horizontal_alignment": "flex-start",
@@ -7896,7 +7896,7 @@
                 "collage_layout": ""
               },
               "blocks": {
-                "icon_MbEAeb": {
+                "icon_qXqpJA": {
                   "type": "icon",
                   "name": "t:names.icon",
                   "settings": {
@@ -7907,20 +7907,20 @@
                     "custom_width": 80,
                     "svg_height": "fit-content",
                     "custom_height": 80,
-                    "image_upload": "shopify://shop_images/callendar.jxl",
+                    "image_upload": "shopify://shop_images/icon-shipping.png",
                     "link": "",
                     "open_in_new_tab": false,
-                    "width": 170,
+                    "width": 70,
                     "width_mb": 30,
                     "animation_type": "none"
                   },
                   "blocks": {}
                 },
-                "text_VAcBmJ": {
+                "text_GUFaRf": {
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "<p>Laptops & Tablets</p>",
+                    "text": "<p>Free Shipping</p><p><a href=\"/policies/shipping-policy\">More Details</a></p>",
                     "collection_description_only": false,
                     "collapse_text": false,
                     "typing_text": false,
@@ -8000,18 +8000,18 @@
                 }
               },
               "block_order": [
-                "icon_MbEAeb",
-                "text_VAcBmJ"
+                "icon_qXqpJA",
+                "text_GUFaRf"
               ]
             },
-            "group_r9tQq6": {
+            "group_yFJBGB": {
               "type": "group",
               "settings": {
-                "link": "",
-                "open_in_new_tab": false,
+                "link": "/policies/shipping-policy",
+                "open_in_new_tab": true,
                 "hide_on_tablet": false,
                 "hide_on_mobile": false,
-                "content_direction": "column",
+                "content_direction": "row",
                 "content_direction_mobile": "column",
                 "wrap": "nowrap",
                 "horizontal_alignment": "flex-start",
@@ -8086,7 +8086,7 @@
                 "collage_layout": ""
               },
               "blocks": {
-                "icon_64hgii": {
+                "icon_JjEDTH": {
                   "type": "icon",
                   "name": "t:names.icon",
                   "settings": {
@@ -8097,20 +8097,20 @@
                     "custom_width": 80,
                     "svg_height": "fit-content",
                     "custom_height": 80,
-                    "image_upload": "shopify://shop_images/returnicons.jxl",
+                    "image_upload": "shopify://shop_images/icon-shipping.png",
                     "link": "",
                     "open_in_new_tab": false,
-                    "width": 170,
+                    "width": 70,
                     "width_mb": 30,
                     "animation_type": "none"
                   },
                   "blocks": {}
                 },
-                "text_rAzHkD": {
+                "text_R94C4w": {
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "<p>Televisions</p>",
+                    "text": "<p>Free Shipping</p><p><a href=\"/policies/shipping-policy\">More Details</a></p>",
                     "collection_description_only": false,
                     "collapse_text": false,
                     "typing_text": false,
@@ -8190,18 +8190,18 @@
                 }
               },
               "block_order": [
-                "icon_64hgii",
-                "text_rAzHkD"
+                "icon_JjEDTH",
+                "text_R94C4w"
               ]
             },
-            "group_GciwjQ": {
+            "group_DVfNAk": {
               "type": "group",
               "settings": {
-                "link": "",
-                "open_in_new_tab": false,
+                "link": "/policies/shipping-policy",
+                "open_in_new_tab": true,
                 "hide_on_tablet": false,
                 "hide_on_mobile": false,
-                "content_direction": "column",
+                "content_direction": "row",
                 "content_direction_mobile": "column",
                 "wrap": "nowrap",
                 "horizontal_alignment": "flex-start",
@@ -8233,9 +8233,8 @@
                 "scheme_primary_hover": "#000000",
                 "scheme_border": "#e6e6e6",
                 "scheme_shadow": "#000000",
-                "background_media": "image",
+                "background_media": "none",
                 "video_position": "cover",
-                "background_image": "shopify://shop_images/returnicons.jxl",
                 "background_image_position": "cover",
                 "background_image_hover": "none",
                 "content_overlay": false,
@@ -8277,7 +8276,7 @@
                 "collage_layout": ""
               },
               "blocks": {
-                "icon_RBWnzU": {
+                "icon_GnBDwW": {
                   "type": "icon",
                   "name": "t:names.icon",
                   "settings": {
@@ -8288,19 +8287,20 @@
                     "custom_width": 80,
                     "svg_height": "fit-content",
                     "custom_height": 80,
+                    "image_upload": "shopify://shop_images/icon-shipping.png",
                     "link": "",
                     "open_in_new_tab": false,
-                    "width": 170,
+                    "width": 70,
                     "width_mb": 30,
                     "animation_type": "none"
                   },
                   "blocks": {}
                 },
-                "text_n4PTtX": {
+                "text_XVQX4T": {
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "<p>PCs & Accessories</p>",
+                    "text": "<p>Free Shipping</p><p><a href=\"/policies/shipping-policy\">More Details</a></p>",
                     "collection_description_only": false,
                     "collapse_text": false,
                     "typing_text": false,
@@ -8380,16 +8380,16 @@
                 }
               },
               "block_order": [
-                "icon_RBWnzU",
-                "text_n4PTtX"
+                "icon_GnBDwW",
+                "text_XVQX4T"
               ]
             }
           },
           "block_order": [
             "group_nq96YV",
-            "group_dwxJbJ",
-            "group_r9tQq6",
-            "group_GciwjQ"
+            "group_7BnMxF",
+            "group_yFJBGB",
+            "group_DVfNAk"
           ]
         }
       },
