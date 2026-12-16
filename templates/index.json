@@ -3066,7 +3066,7 @@
             "arrow_bottom_offset": 20,
             "arrow_side_offset": 20,
             "arrow_gap": 10,
-            "always_show_swiper_button": false,
+            "always_show_swiper_button": true,
             "show_fraction_on_arrow": false,
             "pagination_type": "progressbar",
             "dots_top_offset": 40,
@@ -3182,6 +3182,7 @@
                 "image_VP6Fjq": {
                   "type": "image",
                   "name": "t:names.image",
+                  "disabled": true,
                   "settings": {
                     "image": "shopify://shop_images/cane-products-collection-image.png",
                     "link": "",
