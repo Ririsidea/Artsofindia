@@ -7,7 +7,7 @@
       "block_order":["breadcrumb","heading"],
       "settings":{"content_direction":"column","section_width":"page-width","padding-block-start":48,"padding-block-end":48}
     },
-    "body":{"type":"page","settings":{"page":"terms-conditions","heading_size":"h1","color_scheme":"scheme-1","padding-block-start":48,"padding-block-end":64}}
+    "notice":{"type":"section","blocks":{"content":{"type":"text","settings":{"text":"<p>Terms coming soon.</p>","type_preset":"rte","color":"#333333"}}},"block_order":["content"],"settings":{"content_direction":"column","section_width":"page-width","padding-block-start":48,"padding-block-end":64}}
   },
-  "order":["header","body"]
+  "order":["header","notice"]
 }
