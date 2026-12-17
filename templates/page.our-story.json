@@ -1,234 +1,40 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
+/* AOI Our Story UI */
 {
   "sections": {
-    "main": {
-      "type": "main-page",
-      "blocks": {
-        "text_q48tHr": {
-          "type": "text",
-          "name": "Heading",
-          "settings": {
-            "text": "<p>{{ closest.page.title }}</p>",
-            "collection_description_only": false,
-            "collapse_text": false,
-            "typing_text": false,
-            "primary_text": "Welcome to our store!",
-            "secondary_text": "Exclusive offers just for you.",
-            "third_text": "Shop now and enjoy deals!",
-            "highlight_text": false,
-            "highlight_text_content": "",
-            "highlight_text_type": "text",
-            "underline_width": 100,
-            "underline_height": 18,
-            "underline_offset": 20,
-            "highlight_text_color": "#000000",
-            "highlight_underline_color": "#000000",
-            "spacing_text": false,
-            "spacing_text_content": "",
-            "spacing_text_left": 0,
-            "spacing_text_right": 0,
-            "stroke_text": false,
-            "stroke_text_content": "",
-            "sticky_text": false,
-            "sticky_text_color": "#ffffff",
-            "mix_blend_mode": false,
-            "text_box_trim": false,
-            "enable_rotation": false,
-            "rotate": 0,
-            "width": "fit-content",
-            "unit": "percent",
-            "custom_width": 100,
-            "custom_width_pixel": 500,
-            "inherit_text_alignment": true,
-            "justify_alignment": false,
-            "alignment": "left",
-            "width_tablet": "fit-content",
-            "unit_tablet": "percent",
-            "custom_width_tablet": 100,
-            "custom_width_tablet_pixel": 100,
-            "inherit_text_alignment_tablet": true,
-            "justify_alignment_tablet": false,
-            "alignment_tablet": "left",
-            "width_mobile": "fit-content",
-            "unit_mobile": "percent",
-            "custom_width_mobile": 100,
-            "custom_width_mobile_pixel": 100,
-            "inherit_text_alignment_mobile": true,
-            "justify_alignment_mobile": false,
-            "alignment_mobile": "left",
-            "type_preset": "h2",
-            "font": "var(--font-body--family)",
-            "font_size": "1.6rem",
-            "font_weight": "default",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "color": "var(--color-foreground)",
-            "background": false,
-            "background_color": "#00000026",
-            "background_gradient": "",
-            "enable_border": false,
-            "enable_border_bottom": false,
-            "border": "none",
-            "border_width": 0,
-            "border_width_type": "100%",
-            "border_custom_width": 100,
-            "border_radius": 0,
-            "text_effect": "none",
-            "heading_only": false,
-            "heading_effect": "none",
-            "animation_repeat": false,
-            "padding-block-start": 0,
-            "padding-block-end": 25,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        },
-        "text_4Jqeij": {
-          "type": "text",
-          "name": "Text",
-          "settings": {
-            "text": "<p>Below FAQ are some common concerns of our clients before purchasing the theme.<br/>If you have other questions, please just send it to <a href=\"mailto:example@domain.com\">example@domain.com</a>.</p>",
-            "collection_description_only": false,
-            "collapse_text": false,
-            "typing_text": false,
-            "primary_text": "Welcome to our store!",
-            "secondary_text": "Exclusive offers just for you.",
-            "third_text": "Shop now and enjoy deals!",
-            "highlight_text": false,
-            "highlight_text_content": "",
-            "highlight_text_type": "text",
-            "underline_width": 100,
-            "underline_height": 18,
-            "underline_offset": 20,
-            "highlight_text_color": "#000000",
-            "highlight_underline_color": "#000000",
-            "spacing_text": false,
-            "spacing_text_content": "",
-            "spacing_text_left": 0,
-            "spacing_text_right": 0,
-            "stroke_text": false,
-            "stroke_text_content": "",
-            "sticky_text": false,
-            "sticky_text_color": "#ffffff",
-            "mix_blend_mode": false,
-            "text_box_trim": false,
-            "enable_rotation": false,
-            "rotate": 0,
-            "width": "fit-content",
-            "unit": "percent",
-            "custom_width": 100,
-            "custom_width_pixel": 500,
-            "inherit_text_alignment": true,
-            "justify_alignment": false,
-            "alignment": "left",
-            "width_tablet": "fit-content",
-            "unit_tablet": "percent",
-            "custom_width_tablet": 100,
-            "custom_width_tablet_pixel": 100,
-            "inherit_text_alignment_tablet": true,
-            "justify_alignment_tablet": false,
-            "alignment_tablet": "left",
-            "width_mobile": "fit-content",
-            "unit_mobile": "percent",
-            "custom_width_mobile": 100,
-            "custom_width_mobile_pixel": 100,
-            "inherit_text_alignment_mobile": true,
-            "justify_alignment_mobile": false,
-            "alignment_mobile": "left",
-            "type_preset": "rte",
-            "font": "var(--font-body--family)",
-            "font_size": "1.6rem",
-            "font_weight": "default",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "color": "var(--color-foreground)",
-            "background": false,
-            "background_color": "#00000026",
-            "background_gradient": "",
-            "enable_border": false,
-            "enable_border_bottom": false,
-            "border": "none",
-            "border_width": 0,
-            "border_width_type": "100%",
-            "border_custom_width": 100,
-            "border_radius": 0,
-            "text_effect": "none",
-            "heading_only": false,
-            "heading_effect": "none",
-            "animation_repeat": false,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "text_q48tHr",
-        "text_4Jqeij"
-      ],
-      "disabled": true,
-      "settings": {
-        "content_direction": "column",
-        "content_direction_mobile": "column",
-        "horizontal_alignment": "start",
-        "vertical_alignment": "center",
-        "align_baseline": false,
-        "horizontal_alignment_flex_direction_column": "flex-start",
-        "vertical_alignment_flex_direction_column": "center",
-        "gap": 12,
-        "section_width": "page-width",
-        "page_width_custom": 1570,
-        "section_height": "",
-        "section_height_custom": 50,
-        "color_scheme": "scheme-1",
-        "background_media": "none",
-        "video_position": "cover",
-        "background_image_position": "cover",
-        "border": "none",
-        "border_width": 1,
-        "border_radius": 0,
-        "toggle_overlay": false,
-        "overlay_color": "#00000026",
-        "overlay_style": "solid",
-        "gradient_direction": "to top",
-        "image_behavior": "none",
-        "padding-block-start": 0,
-        "padding-block-end": 0,
-        "padding-inline-start": 0,
-        "padding-inline-end": 0
-      }
+    "header": {
+      "type":"section",
+      "blocks":{"breadcrumb":{"type":"_breadcrumb","settings":{"separator":"caret","horizontal_alignment":"start"}},"heading":{"type":"text","settings":{"text":"<h1>Our Story</h1><p>Traditional arts and crafts from India, brought closer to everyday life.</p>","type_preset":"rte","color":"#2a6876"}}},
+      "block_order":["breadcrumb","heading"],"settings":{"content_direction":"column","section_width":"page-width","padding-block-start":48,"padding-block-end":48}
     },
-    "page_y9GdQW": {
-      "type": "page",
-      "name": "t:names.page",
-      "settings": {
-        "page": "our-story",
-        "heading_size": "h1",
-        "color_scheme": "",
-        "padding-block-start": 0,
-        "padding-block-end": 0,
-        "padding-inline-start": 0,
-        "padding-inline-end": 0
-      }
-    }
+    "who": {
+      "type":"section",
+      "blocks":{"content":{"type":"text","settings":{"text":"<h2>Who We Are?</h2><p>ARTSofINDIA.in - Traditional Arts and Crafts from India, is an initiative from &quot;Sanskriti&quot;, which is registered in Bangalore, India. The portal represents the inter-cultural moments of India, when new perspectives arise and much that has been forgotten is rediscovered and replayed. The goal of Sanskriti is to help Indian Traditional Arts and artists get the recognition on global art map.</p>","type_preset":"rte","color":"#333333"}}},
+      "block_order":["content"],"settings":{"content_direction":"column","section_width":"page-width","padding-block-start":56,"padding-block-end":24}
+    },
+    "what": {
+      "type":"section",
+      "blocks":{"content":{"type":"text","settings":{"text":"<h2>What We do?</h2><p>For the past one decade, we are promoting Indian arts and crafts and providing a much needed platform for the mostly poor and remotely situated artists on these arts.</p>","type_preset":"rte","color":"#333333"}}},
+      "block_order":["content"],"settings":{"content_direction":"column","section_width":"page-width","padding-block-start":24,"padding-block-end":24}
+    },
+    "responsibility": {
+      "type":"section",
+      "blocks":{"heading":{"type":"text","settings":{"text":"<h2>Our Social Responsibilities?</h2><p>We are part of our society and we truly understand the responsibilities we have towards it. Though its true that not all the artists are poor, we know most of them are and these artists are playing a crucial role of keeping Indian traditional arts alive till date and they need proper care else we might loose the arts along with them. We do provide support to these artists in the following manner</p>","type_preset":"rte","color":"#333333"}},"cards":{"type":"multicolumn","settings":{"layout_type":"grid","columns_grid":4,"tablet_columns_grid":2,"mobile_columns_grid":1,"column_gap":20,"vertical_gap":20},"blocks":{"listing":{"type":"group","blocks":{"text":{"type":"text","settings":{"text":"<div class=\"aoi-page--card\"><h3>01</h3><p>Listing and Placing their art works on ArtsOfIndia.in with sufficient details at minimum cost.</p></div>","type_preset":"rte"}}}},"buyers":{"type":"group","blocks":{"text":{"type":"text","settings":{"text":"<div class=\"aoi-page--card\"><h3>02</h3><p>Help them getting buyers for their art works and close the deal</p></div>","type_preset":"rte"}}}},"events":{"type":"group","blocks":{"text":{"type":"text","settings":{"text":"<div class=\"aoi-page--card\"><h3>03</h3><p>Help them participating in Art events, workshops and exhibitions.</p></div>","type_preset":"rte"}}}},"learning":{"type":"group","blocks":{"text":{"type":"text","settings":{"text":"<div class=\"aoi-page--card\"><h3>04</h3><p>Connect them with people interested in learning the arts.</p></div>","type_preset":"rte"}}}}},"block_order":["listing","buyers","events","learning"]}},"closing":{"type":"text","settings":{"text":"<p>We hope to revive the forgotten and slowly vanishing traditional arts of India and their artists with our sincere efforts.</p>","type_preset":"rte","color":"#333333"}}},
+      "block_order":["heading","cards","closing"],"settings":{"content_direction":"column","section_width":"page-width","padding-block-start":24,"padding-block-end":56}
+    },
+    "artisans": {
+      "type":"section","blocks":{"content":{"type":"text","settings":{"text":"<div class=\"aoi-page aoi-page--band\"><h2>Artisans in India</h2><p>The artisan sector has enormous untapped potential to drive economic and community development and preserve cultural heritage in the developing world. Artisans play a major role in developing communities or local economies. Second only to agriculture, artisan enterprise is the second largest employer in the developing world. In India alone, seven million artisans make a living using traditional skills and techniques to create handmade products.</p><p>Artisan crafts are proven sources of job creation, export earnings, poverty alleviation, promotion of cultural diversity, and skills building and human capital investment.</p></div>","type_preset":"rte","color":"#ffffff"}}},"block_order":["content"],"settings":{"content_direction":"column","section_width":"page-width","padding-block-start":56,"padding-block-end":56}
+    },
+    "history": {
+      "type":"section","blocks":{"content":{"type":"text","settings":{"text":"<p>From early ages to current world, people of India have been using handmade products for a long time. In ancient India people lived in colonies called tribals and they were used to make utility items for their daily need. Then people started selling these products in the local markets “Haat”. Time has been passed and people have become more developed and civilized in all aspects, those who were making handicraft products have started trading their makings by increasing demand.</p><p>Skilled people create varied kinds of items starting from consumer goods to decorative pieces out of paper, wood, clay, shells, rock, stone, metal etc. with the help of simple tools. The country of India is known for its ethnicity. Artisan sector form the gateway to this ethnic nation. So far as art and culture is concerned, India features amongst the culturally rich countries in the world. The country is fortunate enough to possess some highly skilled artisans. They have increased the fame of Indian handicrafts around the globe. Till now, many rural people earn their livelihood from their creative pieces of art.</p><p>The art and crafts examples can be seen in the fort and palaces of India, in Indian architecture and miniature paintings of India. Miniatures paintings are beautiful handmade paintings, which are quite colourful but small in size. The highlight of these paintings is the intricate and delicate brushwork, which lends them a unique identity. The colors are handmade, from minerals, vegetables, precious stones, indigo, conch shells, pure gold and silver. Several handicraft and painting techniques can be seen in different places of India. Every state has its own painting technique. The major Indian states those are known for their arts, culture and paintings are Bihar, Maharshtra, Madhya Pradesh, West Bengal, Tamilnadu, Orissa, Assam, Himachal Pradesh etc.</p>","type_preset":"rte","color":"#333333"}}},"block_order":["content"],"settings":{"content_direction":"column","section_width":"page-width","padding-block-start":24,"padding-block-end":56}
+    },
+    "join": {
+      "type":"section","blocks":{"content":{"type":"text","settings":{"text":"<div class=\"aoi-page aoi-page--band\"><h2>Want to be part of our family?</h2><p>If you want to be part of our growing family as an artist or as angel investor, you may contact us today at info@artsofindia.in</p><p><a href=\"mailto:info@artsofindia.in\" class=\"button\">Email us</a></p></div>","type_preset":"rte","color":"#ffffff"}}},"block_order":["content"],"settings":{"content_direction":"column","section_width":"page-width","padding-block-start":56,"padding-block-end":56}
+    },
+    "team": {
+      "type":"section","blocks":{"heading":{"type":"text","settings":{"text":"<h2>ARTSofINDIATeam</h2>","type_preset":"rte","color":"#2a6876"}},"cards":{"type":"multicolumn","settings":{"layout_type":"grid","columns_grid":2,"tablet_columns_grid":2,"mobile_columns_grid":1,"column_gap":24,"vertical_gap":24},"blocks":{"kislay":{"type":"group","blocks":{"text":{"type":"text","settings":{"text":"<div class=\"aoi-page--card\"><h3>Kislay Komal <small>| Founder</small></h3><p>An engineer by education, IT professional by profession and Indian at heart, has always rooted himself to his homeland Bihar and slowly developed a passion for Indian arts and crafts. Over a decade he has been reaching out and working with various artists to promote Indian traditional arts. This passion derived him to start, www.mithilapaintings.com in 2006 and later, along with his two friends, “SANSKRITI” in 2010, to create a collaboration and outreach platform for the arts and artists, which in turn resulted into the launch of ecommerce venture www.www.artsofindia.in in 2016.</p></div>","type_preset":"rte"}}}},"jyoti":{"type":"group","blocks":{"text":{"type":"text","settings":{"text":"<div class=\"aoi-page--card\"><h3>Jyoti Sharma <small>| Overseas Operations</small></h3><p>An MBA by education, worked in corporate world for few years before moving to US. A Home maker with 2 kids always wanted to remain associated with India and its arts and culture. That’s when she got associated with KISLAY and to take “SANSKRITI” venture forward. Both of them started with online store www.www.artsofindia.in for hundreds of artists to help them make their arts and crafts reach beyond boundaries of India.</p></div>","type_preset":"rte"}}}},"mamta":{"type":"group","blocks":{"text":{"type":"text","settings":{"text":"<div class=\"aoi-page--card\"><h3>Mamta Bharti <small>| North East Operations, Training</small></h3><p>Mamta is a Madhubani Artist, from Bihar. She has been associated with “Sanskriti” since its inception and presently looking after its Operations in Bihar region. Mamta is one of the main Swheta, Madhubani Artist pillars of “Sanskriti”, being an handicapped by Birth, its amazing to see how smoothly she manages to do all this. She is a living example of Courage and Determination and an inspiration to all. A true tory of Women Empowerment. Content to be Added She was given State Award. She has done Intermediate arts from Bihar intermediate council, Patna, B.F.A. (Applied) from Arts & Crafts College of Patna University and E.D.P. on fashion designing from SISI, Patna. She learnt Madhubani Painting along with Tikuli Art, Tantra Kala, Manjusa Art, Godna art, and many other folk arts and crafts from Upendra Maharthi Shilp Anusandhan Sansthan</p></div>","type_preset":"rte"}}}},"shweta":{"type":"group","blocks":{"text":{"type":"text","settings":{"text":"<div class=\"aoi-page--card\"><h3>Shweta <small>| Training &amp; Exhibitions, NCR region</small></h3><p>Shweta is a known Madhubani Artist, who has presented her collections in exhibitions across the globe. Performing as a Folk artist from the year 1997. During this period of time I have been trained more than five hundred rural and urban students. They all are doing well in the field of Madhubani Art. National Level Awards – 1st in International poster contest-1996 and 2nd in Internal Poster Contest -1997 both organized by NCERT and UNITED NATIONS FPA. Award from Government of Delhi in 1997. International Level Awards - Global awards Runner from USA in 1996 for the theme, “Where we live now”. She was also Part of the Longest Painting in the world (325 mtrs) in 1999.</p></div>","type_preset":"rte"}}}},"saurabh":{"type":"group","blocks":{"text":{"type":"text","settings":{"text":"<div class=\"aoi-page--card\"><h3>Saurabh Atirek <small>| Sales, Russia</small></h3><p>By profession, is a doctor, settled in Russia and has always been enthusiastic about rish Indian Tradition, Arts &amp; Crafts. He left India to pursue his career in 1998 but did not forget his root. Wherever he goes he takes with him the desire to spread the awareness of India and its amazing Arts and Crafts. Fluent in Russian language is his plus point for creating market for “Sanskriti” products there in Russia.</p></div>","type_preset":"rte"}}}}},"block_order":["kislay","jyoti","mamta","shweta","saurabh"]}},"block_order":["heading","cards"],"settings":{"content_direction":"column","section_width":"page-width","padding-block-start":56,"padding-block-end":56}
+    },
+    "mentors": {
+      "type":"section","blocks":{"heading":{"type":"text","settings":{"text":"<h2>Our Mentors</h2>","type_preset":"rte","color":"#2a6876"}},"cards":{"type":"multicolumn","settings":{"layout_type":"grid","columns_grid":2,"tablet_columns_grid":2,"mobile_columns_grid":1,"column_gap":24,"vertical_gap":24},"blocks":{"kalyan":{"type":"group","blocks":{"text":{"type":"text","settings":{"text":"<div class=\"aoi-page--card\"><h3>KALYAN JOSHI</h3><p>famous Phad artist, Started work with father and Guru Shree Shrilal Joshi, A ‘Padma Shree’ Awardee, from childhood at the age of eight years. He experimented Phad Painting with new stories and Contemporary style (Collage) and line drawing . He created picture montages with expert of narrative poetry and he has done experiments with character animation. He is founder of &quot;ANKAN&quot; Kala Sansthan, which served thousands of childrens with phad paintings. During 15 years of span of ANKAN, he even organized 30 exhibitions in Bhilwara.</p></div>","type_preset":"rte"}}}},"manoj":{"type":"group","blocks":{"text":{"type":"text","settings":{"text":"<div class=\"aoi-page--card\"><h3>MANOJ KUMAR PANDIT</h3><p>Famously knows as Manjusha Guru, is one of the biggest artists of Manjusha Art. He is known for his work of revising the Manjusha and saving it from vanishing. He is actively providing training to many budding Manjusha Artists at his training center in Bhagalpur, Bihar. He has been awarded with Bihar State Award and many such other awards.</p></div>","type_preset":"rte"}}}},"venkat":{"type":"group","blocks":{"text":{"type":"text","settings":{"text":"<div class=\"aoi-page--card\"><h3>VENKAT RAMAN SINGH SHYAM</h3><p>is a noted Gond and contemporary Indian artist who works with murals, etchings, mixed media and animation. Venkat has travelled extensively and exhibited his work in India and the world over. He was awarded the Rajya Hasta Shilpa Puraskar by the Government of Madhya Pradesh in 2002. He was also the coordinator for an animated film on a Gond folktale made by Tara Douglas which won the Tallest Story Competition Trophy at the Inverness Film Festival, Scotland, in 2007.</p></div>","type_preset":"rte"}}}},"vinay":{"type":"group","blocks":{"text":{"type":"text","settings":{"text":"<div class=\"aoi-page--card\"><h3>VINAY SHARMA</h3><p>is a noted Contemporary Artist completed his Diploma in Painting and Post Graduation in. University, Baroda in 1990. His solo shows include Gallery of Contemporary Art in Poland; Hanover Galleries Liverpool in England and Talisin Arts Centre at Swansea University, UK, Hope Street Art Gallery at Liverpool, England. His Group shows in India and abroad include Germany, United Kingdom, Australia, Korea, Jaipur, New Delhi and Mumbai. He was given an Honorable Mention by National Lalit Kala Akademi, New Delhi; Golden Jubilee of India’s Independence Award (Rajasthan) by AIFACS, New Delhi; All Rajasthan Drawing Award by Progressive Artists Group, Jaipur and All India Award for Print; Rajasthan State Award and Rajasthan State Student Award by Rajasthan Lalit Kala Akademi in 1991, 1987 and 1986 and Rajasthan Kala Parishad Award.</p></div>","type_preset":"rte"}}}}},"block_order":["kalyan","manoj","venkat","vinay"]}},"block_order":["heading","cards"],"settings":{"content_direction":"column","section_width":"page-width","padding-block-start":56,"padding-block-end":64}
   },
-  "order": [
-    "main",
-    "page_y9GdQW"
-  ]
+  "order":["header","who","what","responsibility","artisans","history","join","team","mentors"]
 }
