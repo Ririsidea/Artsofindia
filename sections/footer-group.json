@@ -1599,7 +1599,7 @@
         "horizontal_alignment_flex_direction_column": "flex-start",
         "vertical_alignment_flex_direction_column": "center",
         "gap": 15,
-        "section_width": "page-width",
+        "section_width": "full-width",
         "page_width_custom": 1570,
         "section_height": "large",
         "animation_type": "none",
