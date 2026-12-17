@@ -1,0 +1,23 @@
+/* AOI Terms and Conditions page */
+{
+  "sections": {
+    "terms": {
+      "type":"section",
+      "blocks":{
+        "intro":{"type":"text","settings":{"text":"<h1>Terms &amp; Conditions</h1><p>These terms apply to your use of artsofindia.art (the &quot;Site&quot;) and any purchase you make from Arts of India. Please read them carefully before using the Site or placing an order.</p><p><strong>Last updated:</strong> [LAST_UPDATED_DATE]</p>","type_preset":"rte","color":"#333333"}},
+        "use":{"type":"text","settings":{"text":"<h2>1. Using the Site</h2><p>You may use the Site for lawful personal and commercial purposes. You must not misuse the Site, interfere with its operation, or use its content without permission.</p>","type_preset":"rte","color":"#333333"}},
+        "products":{"type":"text","settings":{"text":"<h2>2. Products and handmade variation</h2><p>Our products are handmade or responsibly sourced. Colours, dimensions and finishes may vary slightly from photographs and descriptions. We aim to describe every item accurately.</p>","type_preset":"rte","color":"#333333"}},
+        "orders":{"type":"text","settings":{"text":"<h2>3. Orders, pricing and payment</h2><p>An order is accepted when we send an order confirmation. Prices, availability and delivery estimates may change before confirmation. If an error affects an order, we will contact you with the available options.</p>","type_preset":"rte","color":"#333333"}},
+        "shipping":{"type":"text","settings":{"text":"<h2>4. Shipping and delivery</h2><p>We prepare and ship orders using the delivery method shown at checkout. Delivery estimates are not guarantees, and delays may occur because of carriers, customs or events outside our control.</p>","type_preset":"rte","color":"#333333"}},
+        "returns":{"type":"text","settings":{"text":"<h2>5. Returns, refunds and cancellations</h2><p>Returns and refunds are handled under our Orders &amp; Returns policy. Contact us at [SUPPORT_EMAIL] before returning an item so we can provide the correct instructions.</p>","type_preset":"rte","color":"#333333"}},
+        "ip":{"type":"text","settings":{"text":"<h2>6. Intellectual property</h2><p>Site content, images, logos, text and designs belong to Arts of India or their respective owners. You may not reproduce or redistribute them without written permission.</p>","type_preset":"rte","color":"#333333"}},
+        "privacy":{"type":"text","settings":{"text":"<h2>7. Privacy</h2><p>Personal information is handled according to our Privacy Policy. By using the Site, you acknowledge that you have read that policy.</p>","type_preset":"rte","color":"#333333"}},
+        "liability":{"type":"text","settings":{"text":"<h2>8. Liability</h2><p>To the extent permitted by law, Arts of India is not responsible for indirect or consequential loss arising from use of the Site or delays outside our reasonable control.</p>","type_preset":"rte","color":"#333333"}},
+        "changes":{"type":"text","settings":{"text":"<h2>9. Changes and contact</h2><p>We may update these terms from time to time. The current version will be posted on this page. Questions can be sent to [SUPPORT_EMAIL] or [SUPPORT_PHONE].</p>","type_preset":"rte","color":"#333333"}}
+      },
+      "block_order":["intro","use","products","orders","shipping","returns","ip","privacy","liability","changes"],
+      "settings":{"content_direction":"column","section_width":"custom","page_width_custom":820,"gap":32,"padding-block-start":64,"padding-block-end":64}
+    }
+  },
+  "order":["terms"]
+}

@@ -1,0 +1,38 @@
+/* AOI Orders and Returns page */
+{
+  "sections": {
+    "intro": {
+      "type":"section",
+      "blocks":{"content":{"type":"text","settings":{"text":"<h1>Orders &amp; Returns</h1><p>We want your Arts of India experience to be simple and reassuring. Here is a clear overview of what happens after you place an order and how to contact us if something is not right.</p>","type_preset":"rte","color":"#333333"}}},
+      "block_order":["content"],"settings":{"content_direction":"column","section_width":"page-width","padding-block-start":64,"padding-block-end":32}
+    },
+    "steps": {
+      "type":"section",
+      "blocks":{"columns":{"type":"multicolumn","settings":{"layout_type":"grid","columns_grid":4,"tablet_columns_grid":2,"mobile_columns_grid":1,"column_gap":24,"vertical_gap":24},"blocks":{
+        "one":{"type":"group","blocks":{"text":{"type":"text","settings":{"text":"<h3>1. Place your order</h3><p>Add your chosen pieces to your cart and complete checkout. We will send an order confirmation to your email.</p>","type_preset":"rte","color":"#333333"}}}},
+        "two":{"type":"group","blocks":{"text":{"type":"text","settings":{"text":"<h3>2. We prepare it</h3><p>We carefully check and pack your order. Processing usually takes [PROCESSING_DAYS] business days.</p>","type_preset":"rte","color":"#333333"}}}},
+        "three":{"type":"group","blocks":{"text":{"type":"text","settings":{"text":"<h3>3. It is on its way</h3><p>You will receive tracking details when your parcel ships. Delivery usually takes [DELIVERY_DAYS] business days.</p>","type_preset":"rte","color":"#333333"}}}},
+        "four":{"type":"group","blocks":{"text":{"type":"text","settings":{"text":"<h3>4. Enjoy your piece</h3><p>Handmade products may have small variations. If you need help, contact us as soon as possible.</p>","type_preset":"rte","color":"#333333"}}}}
+      },"block_order":["one","two","three","four"]}},
+      "block_order":["columns"],"settings":{"content_direction":"column","section_width":"page-width","padding-block-start":32,"padding-block-end":64}
+    },
+    "faq": {
+      "type":"section",
+      "blocks":{"accordion":{"type":"accordion","settings":{"icon":"plus","dividers":true,"border":"none","inherit_color_scheme":false,"scheme_background":"#f5f3ef","scheme_foreground_heading":"#2a6876","scheme_foreground":"#333333","scheme_primary":"#2a6876"},"blocks":{
+        "returns":{"type":"_accordion-row","settings":{"heading":"What is your return window?","open_by_default":false},"blocks":{"answer":{"type":"text","settings":{"text":"<p>Requests must be made within [RETURN_DAYS] days of delivery. Please contact us before sending anything back.</p>","type_preset":"rte"}}}},
+        "damage":{"type":"_accordion-row","settings":{"heading":"What if my order arrives damaged?","open_by_default":false},"blocks":{"answer":{"type":"text","settings":{"text":"<p>Please photograph the parcel and item, then contact us within [DAMAGE_REPORT_DAYS] days at [SUPPORT_EMAIL].</p>","type_preset":"rte"}}}},
+        "wrong":{"type":"_accordion-row","settings":{"heading":"What if I receive the wrong item?","open_by_default":false},"blocks":{"answer":{"type":"text","settings":{"text":"<p>Contact [SUPPORT_EMAIL] with your order number and photographs so we can investigate and help.</p>","type_preset":"rte"}}}},
+        "shipping":{"type":"_accordion-row","settings":{"heading":"Can I change my shipping address?","open_by_default":false},"blocks":{"answer":{"type":"text","settings":{"text":"<p>Contact us as soon as possible. We cannot guarantee changes after an order has shipped.</p>","type_preset":"rte"}}}},
+        "cancel":{"type":"_accordion-row","settings":{"heading":"Can I cancel my order?","open_by_default":false},"blocks":{"answer":{"type":"text","settings":{"text":"<p>Contact us promptly at [SUPPORT_EMAIL]. We will check whether the order has entered processing or shipping.</p>","type_preset":"rte"}}}},
+        "refund":{"type":"_accordion-row","settings":{"heading":"When will I receive my refund?","open_by_default":false},"blocks":{"answer":{"type":"text","settings":{"text":"<p>Approved refunds are issued to the original payment method. Please allow [REFUND_DAYS] business days after approval.</p>","type_preset":"rte"}}}}
+      },"block_order":["returns","damage","wrong","shipping","cancel","refund"]}},
+      "block_order":["accordion"],"settings":{"content_direction":"column","section_width":"page-width","padding-block-start":64,"padding-block-end":64}
+    },
+    "contact": {
+      "type":"section",
+      "blocks":{"content":{"type":"text","settings":{"text":"<h2>Still have a question?</h2><p>We are happy to help. Email us at [SUPPORT_EMAIL] or call [SUPPORT_PHONE] and include your order number where relevant.</p>","type_preset":"rte","color":"#ffffff"}},"button":{"type":"button","settings":{"label":"Contact us","link":"/pages/contact","style_class":"button","button_style":"default"}}},
+      "block_order":["content","button"],"settings":{"content_direction":"column","horizontal_alignment":"flex-start","section_width":"page-width","color_scheme":"scheme-1","padding-block-start":64,"padding-block-end":64}
+    }
+  },
+  "order":["intro","steps","faq","contact"]
+}

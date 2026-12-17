@@ -1,0 +1,49 @@
+/* AOI Our Story page */
+{
+  "sections": {
+    "hero": {
+      "type": "section",
+      "blocks": {
+        "heading": {"type":"text","settings":{"text":"<p>OUR STORY</p><h1>Re-Discover Indian Traditions</h1>","type_preset":"h1","alignment":"left","color":"#2a6876","padding-block-end":16}},
+        "body": {"type":"text","settings":{"text":"<p>Arts of India brings together traditional Indian arts and crafts made by skilled artisans. We work to preserve living traditions, support the people who carry them forward, and make their work part of everyday life around the world.</p>","type_preset":"rte","alignment":"left","color":"#333333","padding-block-end":24}},
+        "button": {"type":"button","settings":{"label":"Shop Collections","link":"/collections","style_class":"button","button_style":"default","button_text_case":"uppercase"}}
+      },
+      "block_order":["heading","body","button"],
+      "settings":{"content_direction":"column","horizontal_alignment":"flex-start","section_width":"page-width","color_scheme":"scheme-1","padding-block-start":64,"padding-block-end":64}
+    },
+    "handmade": {
+      "type":"section",
+      "blocks":{
+        "content":{"type":"image-with-content","settings":{"image_upload":"","content_direction":"row","text":"<h2>Made by hand, made to last</h2>","subtext":"<p>Every piece is made by hand, using time-honoured skills and thoughtful materials. Small variations are part of what makes handmade work special, and each object carries the character of the person who made it.</p>","image_ratio":"adapt","color":"#333333","color_subtext":"#333333"}}
+      },
+      "block_order":["content"],
+      "settings":{"content_direction":"column","section_width":"page-width","padding-block-start":64,"padding-block-end":64}
+    },
+    "values": {
+      "type":"section",
+      "blocks":{
+        "columns":{"type":"multicolumn","settings":{"layout_type":"grid","columns_grid":4,"tablet_columns_grid":2,"mobile_columns_grid":1,"column_gap":24,"vertical_gap":24,"padding-block-start":0,"padding-block-end":0},"blocks":{
+          "handcrafted":{"type":"group","blocks":{"text":{"type":"text","settings":{"text":"<h3>Handcrafted</h3><p>Made by skilled hands, not mass produced.</p>","type_preset":"rte","color":"#333333"}}}},
+          "natural":{"type":"group","blocks":{"text":{"type":"text","settings":{"text":"<h3>Natural materials</h3><p>Thoughtful, durable and close to nature.</p>","type_preset":"rte","color":"#333333"}}}},
+          "supporting":{"type":"group","blocks":{"text":{"type":"text","settings":{"text":"<h3>Supporting artisans</h3><p>Your purchase helps traditional makers thrive.</p>","type_preset":"rte","color":"#333333"}}}},
+          "everyday":{"type":"group","blocks":{"text":{"type":"text","settings":{"text":"<h3>Made for everyday life</h3><p>Useful designs with a sense of place.</p>","type_preset":"rte","color":"#333333"}}}}
+        },"block_order":["handcrafted","natural","supporting","everyday"]}
+      },
+      "block_order":["columns"],
+      "settings":{"content_direction":"column","section_width":"page-width","padding-block-start":64,"padding-block-end":64}
+    },
+    "promise": {
+      "type":"section",
+      "blocks":{"content":{"type":"image-with-content","settings":{"image_upload":"","content_direction":"row","text":"<h2>Our promise</h2>","subtext":"<p>We choose products for their story, craftsmanship and usefulness. We aim to describe them honestly, treat our makers with respect, and help you bring meaningful Indian craft into your home.</p>","image_ratio":"adapt","color":"#333333","color_subtext":"#333333"}}},
+      "block_order":["content"],
+      "settings":{"content_direction":"column","section_width":"page-width","padding-block-start":64,"padding-block-end":64}
+    },
+    "cta": {
+      "type":"section",
+      "blocks":{"heading":{"type":"text","settings":{"text":"<h2>Bring handmade home</h2><p>Explore considered pieces for the rooms and rituals of everyday life.</p>","type_preset":"rte","color":"#ffffff"}},"buttons":{"type":"group","settings":{"content_direction":"row","content_direction_mobile":"column","gap":12},"blocks":{"kitchen":{"type":"button","settings":{"label":"Kitchen & Dining","link":"/collections/kitchen-and-dining","style_class":"button","button_style":"default"}},"storage":{"type":"button","settings":{"label":"Storage & Packaging","link":"/collections/storage-and-packaging","style_class":"button","button_style":"default"}},"home":{"type":"button","settings":{"label":"Home & Living","link":"/collections/home-living","style_class":"button","button_style":"default"}}},"block_order":["kitchen","storage","home"]}},
+      "block_order":["heading","buttons"],
+      "settings":{"content_direction":"column","horizontal_alignment":"flex-start","section_width":"page-width","color_scheme":"scheme-1","padding-block-start":64,"padding-block-end":64}
+    }
+  },
+  "order":["hero","handmade","values","promise","cta"]
+}

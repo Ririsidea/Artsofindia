@@ -1,0 +1,45 @@
+/* AOI content pages */
+body.template-page .section-wrapper {
+  color: #333;
+}
+
+body.template-page .section-wrapper > .page-width,
+body.template-page .section-wrapper .page-width {
+  max-width: 1120px;
+}
+
+body.template-page .section-wrapper:nth-of-type(even) {
+  background: #f5f3ef;
+}
+
+body.template-page .section-wrapper h1,
+body.template-page .section-wrapper h2,
+body.template-page .section-wrapper h3,
+body.template-page .section-wrapper h4 {
+  color: #2a6876;
+}
+
+body.template-page .section-wrapper .button {
+  background: #2a6876;
+  border-color: #2a6876;
+  color: #fff;
+}
+
+body.template-page .section-wrapper .button:hover {
+  background: #215461;
+  border-color: #215461;
+  color: #fff;
+}
+
+body.template-page .section-wrapper .accordion,
+body.template-page .section-wrapper .multicolumn-list {
+  width: min(100%, 820px);
+  margin-inline: auto;
+}
+
+@media screen and (max-width: 749px) {
+  body.template-page .section-wrapper {
+    padding-block-start: 32px;
+    padding-block-end: 32px;
+  }
+}
