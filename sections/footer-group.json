@@ -187,7 +187,7 @@
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "<p>685 Market Street<br/>San Francisco, CA 94105,<br/>United States</p>",
+                    "text": "<p>SANSKRITI, X-101, Purva Fairmont, 24th Main, Sector-2, HSR Layout, Bangalore, INDIA 560034<br/></p>",
                     "collection_description_only": false,
                     "collapse_text": false,
                     "typing_text": false,
@@ -1015,64 +1015,11 @@
                     "padding-inline-end": 0
                   },
                   "blocks": {}
-                },
-                "menu_98FqpX": {
-                  "type": "menu",
-                  "name": "t:names.menu",
-                  "settings": {
-                    "menu": "footermenu2",
-                    "heading": "Info",
-                    "margin-block-end": 10,
-                    "content_direction": "column",
-                    "content_direction_mobile": "column",
-                    "width": "fill",
-                    "custom_width": 100,
-                    "width_tablet": "fill",
-                    "custom_width_tablet": 100,
-                    "width_mobile": "fill",
-                    "custom_width_mobile": 100,
-                    "menu_spacing": 12,
-                    "accordion_item_dividers": false,
-                    "show_as_accordion": true,
-                    "accordion_icon": "caret",
-                    "accordion_heading_dividers": false,
-                    "inherit_color_scheme": true,
-                    "scheme_background": "#ffffff",
-                    "scheme_background_gradient": "",
-                    "scheme_foreground_heading": "#000000",
-                    "scheme_foreground": "#000000",
-                    "scheme_primary": "#000f9f",
-                    "scheme_primary_hover": "#000000",
-                    "scheme_border": "#e6e6e6",
-                    "scheme_shadow": "#000000",
-                    "heading_preset": "h5",
-                    "font_size": "1.6rem",
-                    "font": "var(--font-body--family)",
-                    "weight": "",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "details_content_preset": "default",
-                    "details_content_font_size": "1.6rem",
-                    "details_content_font": "var(--font-body--family)",
-                    "details_content_weight": "",
-                    "details_content_line_height": "normal",
-                    "details_content_letter_spacing": "normal",
-                    "details_content_case": "none",
-                    "details_content_wrap": "pretty",
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
                 }
               },
               "block_order": [
                 "menu_QGmLew",
-                "menu_98nBDG",
-                "menu_98FqpX"
+                "menu_98nBDG"
               ]
             },
             "footer_column_frKGRf": {
