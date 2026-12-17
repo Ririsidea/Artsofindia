@@ -1,49 +1,499 @@
-/* AOI Our Story page */
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
-    "hero": {
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "text_q48tHr": {
+          "type": "text",
+          "name": "Heading",
+          "settings": {
+            "text": "<p>{{ closest.page.title }}</p>",
+            "typing_text": false,
+            "primary_text": "Welcome to our store!",
+            "secondary_text": "Exclusive offers just for you.",
+            "third_text": "Shop now and enjoy deals!",
+            "highlight_text": false,
+            "highlight_text_content": "",
+            "highlight_text_type": "text",
+            "underline_height": 18,
+            "underline_offset": 20,
+            "highlight_text_color": "#000000",
+            "highlight_underline_color": "#000000",
+            "spacing_text": false,
+            "spacing_text_content": "",
+            "spacing_text_left": 0,
+            "spacing_text_right": 0,
+            "stroke_text": false,
+            "stroke_text_content": "",
+            "width": "fit-content",
+            "unit": "percent",
+            "custom_width": 100,
+            "custom_width_pixel": 500,
+            "inherit_text_alignment": true,
+            "justify_alignment": false,
+            "alignment": "left",
+            "width_tablet": "fit-content",
+            "unit_tablet": "percent",
+            "custom_width_tablet": 100,
+            "custom_width_tablet_pixel": 100,
+            "inherit_text_alignment_tablet": true,
+            "justify_alignment_tablet": false,
+            "alignment_tablet": "left",
+            "width_mobile": "fit-content",
+            "unit_mobile": "percent",
+            "custom_width_mobile": 100,
+            "custom_width_mobile_pixel": 100,
+            "inherit_text_alignment_mobile": true,
+            "justify_alignment_mobile": false,
+            "alignment_mobile": "left",
+            "type_preset": "h2",
+            "font": "var(--font-body--family)",
+            "font_size": "1.6rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "color": "var(--color-foreground)",
+            "background": false,
+            "background_color": "#00000026",
+            "enable_border": false,
+            "enable_border_bottom": false,
+            "border": "none",
+            "border_width": 0,
+            "border_width_type": "100%",
+            "border_custom_width": 100,
+            "border_radius": 0,
+            "text_effect": "none",
+            "animation_repeat": false,
+            "padding-block-start": 0,
+            "padding-block-end": 25,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "text_4Jqeij": {
+          "type": "text",
+          "name": "Text",
+          "settings": {
+            "text": "<p>Below FAQ are some common concerns of our clients before purchasing the theme.<br/>If you have other questions, please just send it to <a href=\"mailto:example@domain.com\">example@domain.com</a>.</p>",
+            "typing_text": false,
+            "primary_text": "Welcome to our store!",
+            "secondary_text": "Exclusive offers just for you.",
+            "third_text": "Shop now and enjoy deals!",
+            "highlight_text": false,
+            "highlight_text_content": "",
+            "highlight_text_type": "text",
+            "underline_height": 18,
+            "underline_offset": 20,
+            "highlight_text_color": "#000000",
+            "highlight_underline_color": "#000000",
+            "spacing_text": false,
+            "spacing_text_content": "",
+            "spacing_text_left": 0,
+            "spacing_text_right": 0,
+            "stroke_text": false,
+            "stroke_text_content": "",
+            "width": "fit-content",
+            "unit": "percent",
+            "custom_width": 100,
+            "custom_width_pixel": 500,
+            "inherit_text_alignment": true,
+            "justify_alignment": false,
+            "alignment": "left",
+            "width_tablet": "fit-content",
+            "unit_tablet": "percent",
+            "custom_width_tablet": 100,
+            "custom_width_tablet_pixel": 100,
+            "inherit_text_alignment_tablet": true,
+            "justify_alignment_tablet": false,
+            "alignment_tablet": "left",
+            "width_mobile": "fit-content",
+            "unit_mobile": "percent",
+            "custom_width_mobile": 100,
+            "custom_width_mobile_pixel": 100,
+            "inherit_text_alignment_mobile": true,
+            "justify_alignment_mobile": false,
+            "alignment_mobile": "left",
+            "type_preset": "rte",
+            "font": "var(--font-body--family)",
+            "font_size": "1.6rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "color": "var(--color-foreground)",
+            "background": false,
+            "background_color": "#00000026",
+            "enable_border": false,
+            "enable_border_bottom": false,
+            "border": "none",
+            "border_width": 0,
+            "border_width_type": "100%",
+            "border_custom_width": 100,
+            "border_radius": 0,
+            "text_effect": "none",
+            "animation_repeat": false,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "text_q48tHr",
+        "text_4Jqeij"
+      ],
+      "settings": {
+        "content_direction": "column",
+        "content_direction_mobile": "column",
+        "horizontal_alignment": "start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "page-width",
+        "page_width_custom": 1570,
+        "section_height": "",
+        "section_height_custom": 50,
+        "color_scheme": "scheme-1",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_radius": 0,
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "image_behavior": "none",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "section_trydQc": {
       "type": "section",
       "blocks": {
-        "heading": {"type":"text","settings":{"text":"<p>OUR STORY</p><h1>Re-Discover Indian Traditions</h1>","type_preset":"h1","alignment":"left","color":"#2a6876","padding-block-end":16}},
-        "body": {"type":"text","settings":{"text":"<p>Arts of India brings together traditional Indian arts and crafts made by skilled artisans. We work to preserve living traditions, support the people who carry them forward, and make their work part of everyday life around the world.</p>","type_preset":"rte","alignment":"left","color":"#333333","padding-block-end":24}},
-        "button": {"type":"button","settings":{"label":"Shop Collections","link":"/collections","style_class":"button","button_style":"default","button_text_case":"uppercase"}}
+        "contact_form_T8pKdi": {
+          "type": "contact-form",
+          "name": "t:names.contact_form",
+          "settings": {
+            "gap": 20,
+            "button_label": "SUBMIT CONTACT",
+            "button_style": "default",
+            "inherit_color_scheme": true,
+            "scheme_background": "#FFFFFF",
+            "scheme_background_gradient": "",
+            "scheme_foreground_heading": "#000000",
+            "scheme_foreground": "#000000",
+            "scheme_primary": "#000F9F",
+            "scheme_primary_hover": "#000000",
+            "scheme_border": "#E6E6E6",
+            "scheme_shadow": "#000000",
+            "padding_top": 0,
+            "padding_bottom": 0,
+            "padding_left": 0,
+            "padding_right": 0
+          },
+          "blocks": {
+            "input_zFnze3": {
+              "type": "_input",
+              "name": "t:names.input",
+              "settings": {
+                "show_label": true,
+                "label": "Name",
+                "label_type_preset": "paragraph",
+                "label_mb": 8,
+                "input_width": 100,
+                "input_type_preset": "paragraph",
+                "is_required": false,
+                "placeholder": "Please fill in this field",
+                "padding_left": 15,
+                "padding_right": 15,
+                "padding_top": 12,
+                "padding_bottom": 12,
+                "border_style": "all",
+                "input_border_width": 1,
+                "input_border_radius": 0,
+                "input_alignment": "left"
+              },
+              "blocks": {}
+            },
+            "input_UFL8tT": {
+              "type": "_input",
+              "name": "t:names.input",
+              "settings": {
+                "show_label": true,
+                "label": "Phone",
+                "label_type_preset": "paragraph",
+                "label_mb": 8,
+                "input_width": 100,
+                "input_type_preset": "paragraph",
+                "is_required": false,
+                "placeholder": "Please fill in this field",
+                "padding_left": 15,
+                "padding_right": 15,
+                "padding_top": 12,
+                "padding_bottom": 12,
+                "border_style": "all",
+                "input_border_width": 1,
+                "input_border_radius": 0,
+                "input_alignment": "left"
+              },
+              "blocks": {}
+            },
+            "input_WEG3YV": {
+              "type": "_input",
+              "name": "t:names.input",
+              "settings": {
+                "show_label": true,
+                "label": "Email",
+                "label_type_preset": "paragraph",
+                "label_mb": 8,
+                "input_width": 100,
+                "input_type_preset": "paragraph",
+                "is_required": false,
+                "placeholder": "Please fill in this field",
+                "padding_left": 15,
+                "padding_right": 15,
+                "padding_top": 12,
+                "padding_bottom": 12,
+                "border_style": "all",
+                "input_border_width": 1,
+                "input_border_radius": 0,
+                "input_alignment": "left"
+              },
+              "blocks": {}
+            },
+            "radio_ELDfLi": {
+              "type": "_radio",
+              "name": "Radio",
+              "settings": {
+                "label": "Select ne:",
+                "show_label": true,
+                "label_mb": 8,
+                "options": "Option 1|Option 2|Option 3",
+                "options_layout": "horizontal",
+                "option_type_preset": "paragraph",
+                "padding_left": 15,
+                "padding_right": 15,
+                "padding_top": 12,
+                "padding_bottom": 12,
+                "border_style": "all",
+                "input_border_width": 1,
+                "input_border_radius": 0
+              },
+              "blocks": {}
+            },
+            "textarea_HyCzG9": {
+              "type": "_textarea",
+              "name": "Textarea",
+              "settings": {
+                "show_label": true,
+                "label": "Comment",
+                "label_type_preset": "paragraph",
+                "label_mb": 8,
+                "text_area_height": 220,
+                "input_type_preset": "paragraph",
+                "is_required": false,
+                "placeholder": "Please fill in this field",
+                "padding_left": 15,
+                "padding_right": 15,
+                "padding_top": 12,
+                "padding_bottom": 12,
+                "border_style": "all",
+                "input_border_width": 1,
+                "input_border_radius": 0,
+                "input_alignment": "left"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "input_zFnze3",
+            "input_UFL8tT",
+            "input_WEG3YV",
+            "radio_ELDfLi",
+            "textarea_HyCzG9"
+          ]
+        },
+        "contact_form_bF4zek": {
+          "type": "contact-form",
+          "name": "t:names.contact_form",
+          "disabled": true,
+          "settings": {
+            "gap": 20,
+            "button_label": "SUBMIT CONTACT",
+            "button_style": "default",
+            "inherit_color_scheme": true,
+            "scheme_background": "#FFFFFF",
+            "scheme_background_gradient": "",
+            "scheme_foreground_heading": "#000000",
+            "scheme_foreground": "#000000",
+            "scheme_primary": "#000F9F",
+            "scheme_primary_hover": "#000000",
+            "scheme_border": "#E6E6E6",
+            "scheme_shadow": "#000000",
+            "padding_top": 0,
+            "padding_bottom": 0,
+            "padding_left": 0,
+            "padding_right": 0
+          },
+          "blocks": {
+            "input_ryxFKU": {
+              "type": "_input",
+              "name": "t:names.input",
+              "settings": {
+                "show_label": true,
+                "label": "Name",
+                "label_type_preset": "paragraph",
+                "label_mb": 8,
+                "input_width": 100,
+                "input_type_preset": "paragraph",
+                "is_required": false,
+                "placeholder": "Please fill in this field",
+                "padding_left": 15,
+                "padding_right": 15,
+                "padding_top": 12,
+                "padding_bottom": 12,
+                "border_style": "all",
+                "input_border_width": 1,
+                "input_border_radius": 0,
+                "input_alignment": "left"
+              },
+              "blocks": {}
+            },
+            "input_H3et6t": {
+              "type": "_input",
+              "name": "t:names.input",
+              "settings": {
+                "show_label": true,
+                "label": "Phone",
+                "label_type_preset": "paragraph",
+                "label_mb": 8,
+                "input_width": 100,
+                "input_type_preset": "paragraph",
+                "is_required": false,
+                "placeholder": "Please fill in this field",
+                "padding_left": 15,
+                "padding_right": 15,
+                "padding_top": 12,
+                "padding_bottom": 12,
+                "border_style": "all",
+                "input_border_width": 1,
+                "input_border_radius": 0,
+                "input_alignment": "left"
+              },
+              "blocks": {}
+            },
+            "input_teWQG7": {
+              "type": "_input",
+              "name": "t:names.input",
+              "settings": {
+                "show_label": true,
+                "label": "Email",
+                "label_type_preset": "paragraph",
+                "label_mb": 8,
+                "input_width": 100,
+                "input_type_preset": "paragraph",
+                "is_required": false,
+                "placeholder": "Please fill in this field",
+                "padding_left": 15,
+                "padding_right": 15,
+                "padding_top": 12,
+                "padding_bottom": 12,
+                "border_style": "all",
+                "input_border_width": 1,
+                "input_border_radius": 0,
+                "input_alignment": "left"
+              },
+              "blocks": {}
+            },
+            "textarea_LgXWdQ": {
+              "type": "_textarea",
+              "name": "Textarea",
+              "settings": {
+                "show_label": true,
+                "label": "Comment",
+                "label_type_preset": "paragraph",
+                "label_mb": 8,
+                "text_area_height": 220,
+                "input_type_preset": "paragraph",
+                "is_required": false,
+                "placeholder": "Please fill in this field",
+                "padding_left": 15,
+                "padding_right": 15,
+                "padding_top": 12,
+                "padding_bottom": 12,
+                "border_style": "all",
+                "input_border_width": 1,
+                "input_border_radius": 0,
+                "input_alignment": "left"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "input_ryxFKU",
+            "input_H3et6t",
+            "input_teWQG7",
+            "textarea_LgXWdQ"
+          ]
+        }
       },
-      "block_order":["heading","body","button"],
-      "settings":{"content_direction":"column","horizontal_alignment":"flex-start","section_width":"page-width","color_scheme":"scheme-1","padding-block-start":64,"padding-block-end":64}
-    },
-    "handmade": {
-      "type":"section",
-      "blocks":{
-        "content":{"type":"image-with-content","settings":{"image_upload":"","content_direction":"row","text":"<h2>Made by hand, made to last</h2>","subtext":"<p>Every piece is made by hand, using time-honoured skills and thoughtful materials. Small variations are part of what makes handmade work special, and each object carries the character of the person who made it.</p>","image_ratio":"adapt","color":"#333333","color_subtext":"#333333"}}
-      },
-      "block_order":["content"],
-      "settings":{"content_direction":"column","section_width":"page-width","padding-block-start":64,"padding-block-end":64}
-    },
-    "values": {
-      "type":"section",
-      "blocks":{
-        "columns":{"type":"multicolumn","settings":{"layout_type":"grid","columns_grid":4,"tablet_columns_grid":2,"mobile_columns_grid":1,"column_gap":24,"vertical_gap":24,"padding-block-start":0,"padding-block-end":0},"blocks":{
-          "handcrafted":{"type":"group","blocks":{"text":{"type":"text","settings":{"text":"<h3>Handcrafted</h3><p>Made by skilled hands, not mass produced.</p>","type_preset":"rte","color":"#333333"}}}},
-          "natural":{"type":"group","blocks":{"text":{"type":"text","settings":{"text":"<h3>Natural materials</h3><p>Thoughtful, durable and close to nature.</p>","type_preset":"rte","color":"#333333"}}}},
-          "supporting":{"type":"group","blocks":{"text":{"type":"text","settings":{"text":"<h3>Supporting artisans</h3><p>Your purchase helps traditional makers thrive.</p>","type_preset":"rte","color":"#333333"}}}},
-          "everyday":{"type":"group","blocks":{"text":{"type":"text","settings":{"text":"<h3>Made for everyday life</h3><p>Useful designs with a sense of place.</p>","type_preset":"rte","color":"#333333"}}}}
-        },"block_order":["handcrafted","natural","supporting","everyday"]}
-      },
-      "block_order":["columns"],
-      "settings":{"content_direction":"column","section_width":"page-width","padding-block-start":64,"padding-block-end":64}
-    },
-    "promise": {
-      "type":"section",
-      "blocks":{"content":{"type":"image-with-content","settings":{"image_upload":"","content_direction":"row","text":"<h2>Our promise</h2>","subtext":"<p>We choose products for their story, craftsmanship and usefulness. We aim to describe them honestly, treat our makers with respect, and help you bring meaningful Indian craft into your home.</p>","image_ratio":"adapt","color":"#333333","color_subtext":"#333333"}}},
-      "block_order":["content"],
-      "settings":{"content_direction":"column","section_width":"page-width","padding-block-start":64,"padding-block-end":64}
-    },
-    "cta": {
-      "type":"section",
-      "blocks":{"heading":{"type":"text","settings":{"text":"<h2>Bring handmade home</h2><p>Explore considered pieces for the rooms and rituals of everyday life.</p>","type_preset":"rte","color":"#ffffff"}},"buttons":{"type":"group","settings":{"content_direction":"row","content_direction_mobile":"column","gap":12},"blocks":{"kitchen":{"type":"button","settings":{"label":"Kitchen & Dining","link":"/collections/kitchen-and-dining","style_class":"button","button_style":"default"}},"storage":{"type":"button","settings":{"label":"Storage & Packaging","link":"/collections/storage-and-packaging","style_class":"button","button_style":"default"}},"home":{"type":"button","settings":{"label":"Home & Living","link":"/collections/home-living","style_class":"button","button_style":"default"}}},"block_order":["kitchen","storage","home"]}},
-      "block_order":["heading","buttons"],
-      "settings":{"content_direction":"column","horizontal_alignment":"flex-start","section_width":"page-width","color_scheme":"scheme-1","padding-block-start":64,"padding-block-end":64}
+      "block_order": [
+        "contact_form_T8pKdi",
+        "contact_form_bF4zek"
+      ],
+      "name": "t:names.custom_section",
+      "settings": {
+        "content_direction": "column",
+        "content_direction_mobile": "column",
+        "wrap": "no-wrap",
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "page-width",
+        "page_width_custom": 1570,
+        "section_height": "",
+        "section_height_custom": 50,
+        "color_scheme": "",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_radius": 0,
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "image_behavior": "none",
+        "padding-block-start": 36,
+        "padding-block-end": 36,
+        "padding-inline-start": 0,
+        "padding-inline-end": 0
+      }
     }
   },
-  "order":["hero","handmade","values","promise","cta"]
+  "order": [
+    "main",
+    "section_trydQc"
+  ]
 }
