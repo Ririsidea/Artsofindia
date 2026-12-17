@@ -968,8 +968,8 @@
                   "type": "menu",
                   "name": "t:names.menu",
                   "settings": {
-                    "menu": "footer",
-                    "heading": "About",
+                    "menu": "footermenu2",
+                    "heading": "Account & Orders",
                     "margin-block-end": 10,
                     "content_direction": "column",
                     "content_direction_mobile": "column",
