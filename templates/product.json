@@ -322,6 +322,7 @@
             "product_countdown_KjGgKH": {
               "type": "product-countdown",
               "name": "t:names.countdown",
+              "disabled": true,
               "settings": {
                 "font_size": "1.2rem",
                 "case": "none",
@@ -368,6 +369,7 @@
             "customization_option_FWx7UY": {
               "type": "_customization-option",
               "name": "t:names.customization_option",
+              "disabled": true,
               "settings": {
                 "gap": 12,
                 "padding-block-start": 0,
