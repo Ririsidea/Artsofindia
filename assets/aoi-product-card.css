@@ -1,9 +1,14 @@
 /* AOI product card */
 
+.product-card-wrapper .card .card__inner .card__media,
 .product-card-wrapper .card__media,
 .product-card-wrapper .card__media .media,
 .product-card-wrapper .card--block-media,
-.product-card-wrapper .card--block-media > .ratio {
+.product-card-wrapper .card--block-media > .ratio,
+.product-card-wrapper .card__media::before,
+.product-card-wrapper .card__media::after,
+.product-card-wrapper .card__media .media::before,
+.product-card-wrapper .card__media .media::after {
   background: #f5f5f5;
   border: 0;
   outline: 0;
@@ -69,4 +74,48 @@
 .product-card-wrapper .variant-more,
 .product-card-wrapper [class*="swatch-more"] {
   color: #808080;
+}
+
+.product-card-wrapper > .card {
+  position: relative;
+}
+
+.product-card-wrapper > .card > .card__content > .card--block-button {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  opacity: 0;
+  transform: translateY(100%);
+  transition: opacity var(--duration-medium) ease-in-out, transform var(--duration-medium) ease-in-out;
+}
+
+.product-card-wrapper > .card > .card__content > .card--block-button .quick-add {
+  width: 100%;
+  margin: 0;
+}
+
+@media (hover: hover) and (min-width: 1025px) {
+  .product-card-wrapper:hover > .card > .card__content > .card--block-button {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1024px) {
+  .product-card-wrapper > .card > .card__content > .card--block-button {
+    opacity: 1;
+    transform: none;
+  }
+
+  .product-card-wrapper > .card > .card__content > .card--block-button .quick-add__submit--text {
+    width: 3.6rem;
+    min-width: 3.6rem;
+    height: 3.6rem;
+    min-height: 3.6rem;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 0;
+  }
 }

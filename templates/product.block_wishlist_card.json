@@ -102,27 +102,6 @@
               },
               "blocks": {}
             },
-            "card_product_button_flex_BQkb9w": {
-              "type": "_card-product-button-flex",
-              "settings": {
-                "product": "{{ closest.product }}",
-                "quick_add": "none",
-                "style_class": "button",
-                "corner_radius": 0,
-                "link_underline": false,
-                "font_size": "1.6rem",
-                "case": "none",
-                "width": "fill",
-                "custom_width": 100,
-                "width_mobile": "fill",
-                "custom_width_mobile": 100,
-                "height": "fit-content",
-                "custom_height": 100,
-                "padding_block": 0,
-                "padding_inline": 0
-              },
-              "blocks": {}
-            },
             "card_product_vendor_flex_jmdtdp": {
               "type": "_card-product-vendor-flex",
               "settings": {
@@ -201,7 +180,6 @@
           "block_order": [
             "card_product_media_flex_cWicVK",
             "spacer_LX3LHx",
-            "card_product_button_flex_BQkb9w",
             "card_product_vendor_flex_jmdtdp",
             "card_product_title_flex_tUyqwH",
             "card_product_price_flex_nEyw7U",

@@ -5692,36 +5692,12 @@
                 "card_product_title_flex_dcweXF",
                 "card_product_price_flex_CMtMbt"
               ]
-            },
-            "card_product_button_flex_YnDqDB": {
-              "type": "_card-product-button-flex",
-              "name": "t:names.product_button",
-              "settings": {
-                "product": "{{ closest.product }}",
-                "quick_add": "standard",
-                "style_class": "link",
-                "corner_radius": 0,
-                "link_underline": true,
-                "font_size": "1.6rem",
-                "case": "uppercase",
-                "weight": "",
-                "width": "fill",
-                "custom_width": 100,
-                "width_mobile": "fill",
-                "custom_width_mobile": 100,
-                "height": "fit-content",
-                "custom_height": 100,
-                "padding_block": 0,
-                "padding_inline": 0
-              },
-              "blocks": {}
             }
           },
           "block_order": [
             "card_product_media_flex_6gxAcd",
             "card_product_variant_flex_WCNf3h",
-            "card_product_information_fVg4WL",
-            "card_product_button_flex_YnDqDB"
+            "card_product_information_fVg4WL"
           ]
         }
       },
