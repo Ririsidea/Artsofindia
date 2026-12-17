@@ -446,8 +446,114 @@
                         "padding-inline-end": 0
                       },
                       "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "icon_jJA8t7",
+                    "text_UmzR8T"
+                  ]
+                },
+                "group_XJD4bk": {
+                  "type": "group",
+                  "settings": {
+                    "link": "",
+                    "open_in_new_tab": false,
+                    "hide_on_tablet": false,
+                    "hide_on_mobile": false,
+                    "content_direction": "row",
+                    "content_direction_mobile": "row",
+                    "wrap": "nowrap",
+                    "horizontal_alignment": "flex-start",
+                    "vertical_alignment": "center",
+                    "align_baseline": false,
+                    "horizontal_alignment_flex_direction_column": "flex-start",
+                    "vertical_alignment_flex_direction_column": "center",
+                    "horizontal_alignment_mobile": "flex-start",
+                    "vertical_alignment_mobile": "center",
+                    "horizontal_alignment_flex_direction_column_mobile": "flex-start",
+                    "vertical_alignment_flex_direction_column_mobile": "center",
+                    "gap": 12,
+                    "width": "fill",
+                    "custom_width": 100,
+                    "width_tablet": "fill",
+                    "custom_width_tablet": 100,
+                    "width_mobile": "fill",
+                    "custom_width_mobile": 100,
+                    "height": "fit",
+                    "custom_height": 100,
+                    "height_mobile": "fit",
+                    "custom_height_mobile": 100,
+                    "inherit_color_scheme": true,
+                    "scheme_background": "#ffffff",
+                    "scheme_background_gradient": "",
+                    "scheme_foreground_heading": "#000000",
+                    "scheme_foreground": "#000000",
+                    "scheme_primary": "#000f9f",
+                    "scheme_primary_hover": "#000000",
+                    "scheme_border": "#e6e6e6",
+                    "scheme_shadow": "#000000",
+                    "background_media": "none",
+                    "video_position": "cover",
+                    "background_image_position": "cover",
+                    "background_image_hover": "none",
+                    "content_overlay": false,
+                    "content_match_height": false,
+                    "image_ratio": "adapt",
+                    "image_ratio_mobile": "adapt",
+                    "border": "none",
+                    "border_width": 1,
+                    "border_opacity": 0,
+                    "border_radius": 0,
+                    "toggle_overlay": false,
+                    "overlay_color": "#00000026",
+                    "extend_left_overlay": false,
+                    "extend_right_overlay": false,
+                    "overlay_style": "solid",
+                    "gradient_direction": "to top",
+                    "enable_parallax": "none",
+                    "disable_parallax_mobile": false,
+                    "parallax_speed": 0.5,
+                    "horizontal_position": 0,
+                    "vertical_position": 0,
+                    "shadow_color": "rgba(0,0,0,0)",
+                    "shadow_horizontal_offset": 0,
+                    "shadow_vertical_offset": 0,
+                    "shadow_blur": 0,
+                    "spread_radius": 0,
+                    "margin-block-start": 0,
+                    "margin-block-start-mobile": 0,
+                    "margin-block-end": 0,
+                    "margin-block-end-mobile": 0,
+                    "margin-inline-start": 0,
+                    "margin-inline-start-mobile": 0,
+                    "margin-inline-end": 0,
+                    "margin-inline-end-mobile": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0,
+                    "collage_layout": ""
+                  },
+                  "blocks": {
+                    "icon_myEnNU": {
+                      "type": "icon",
+                      "settings": {
+                        "icon": "map_pin",
+                        "icon_custom": "svg",
+                        "svg_upload": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-labelledby=\"mail-title\"><title id=\"mail-title\">Mail</title><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"m3 7 9 6 9-6\"/></svg>",
+                        "svg_width": "fit-content",
+                        "custom_width": 80,
+                        "svg_height": "fit-content",
+                        "custom_height": 80,
+                        "link": "",
+                        "open_in_new_tab": false,
+                        "width": 16,
+                        "width_mb": 30,
+                        "animation_type": "none"
+                      },
+                      "blocks": {}
                     },
-                    "text_9TLeL7": {
+                    "text_zAwtqm": {
                       "type": "text",
                       "name": "t:names.text",
                       "settings": {
@@ -531,9 +637,8 @@
                     }
                   },
                   "block_order": [
-                    "icon_jJA8t7",
-                    "text_UmzR8T",
-                    "text_9TLeL7"
+                    "icon_myEnNU",
+                    "text_zAwtqm"
                   ]
                 },
                 "group_JCjqty": {
@@ -732,6 +837,7 @@
                 "logo_aLWt3f",
                 "text_PYrVnK",
                 "group_qUqcqe",
+                "group_XJD4bk",
                 "group_JCjqty"
               ]
             },
