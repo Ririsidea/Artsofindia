@@ -212,9 +212,23 @@
         "padding-inline-start": 0,
         "padding-inline-end": 0
       }
+    },
+    "page_pmQ78x": {
+      "type": "page",
+      "name": "t:names.page",
+      "settings": {
+        "page": "data-sharing-opt-out",
+        "heading_size": "h1",
+        "color_scheme": "",
+        "padding-block-start": 0,
+        "padding-block-end": 0,
+        "padding-inline-start": 0,
+        "padding-inline-end": 0
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "page_pmQ78x"
   ]
 }
