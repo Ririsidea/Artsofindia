@@ -917,7 +917,7 @@
                   "name": "t:names.menu",
                   "settings": {
                     "menu": "footer",
-                    "heading": "Shop",
+                    "heading": "INFORMATION",
                     "margin-block-end": 10,
                     "content_direction": "column",
                     "content_direction_mobile": "column",
