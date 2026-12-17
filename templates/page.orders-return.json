@@ -128,9 +128,23 @@
         "padding-inline-start": 0,
         "padding-inline-end": 0
       }
+    },
+    "page_faeVMB": {
+      "type": "page",
+      "name": "t:names.page",
+      "settings": {
+        "page": "orders-returns",
+        "heading_size": "h1",
+        "color_scheme": "",
+        "padding-block-start": 0,
+        "padding-block-end": 0,
+        "padding-inline-start": 0,
+        "padding-inline-end": 0
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "page_faeVMB"
   ]
 }
