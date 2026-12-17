@@ -768,7 +768,7 @@
                       "type": "text",
                       "name": "t:names.text",
                       "settings": {
-                        "text": "<p>We make things that work better and last longer. Our products solve real problems with clean design and honest materials.</p>",
+                        "text": "<p>Be the first to see new handcrafted arrivals, stories from our artisans and special offers, delivered to your inbox.</p>",
                         "collection_description_only": false,
                         "collapse_text": false,
                         "typing_text": false,
