@@ -490,7 +490,6 @@
         },
         "sticky-atc": {
           "type": "_sticky-add-to-cart",
-          "disabled": true,
           "static": true,
           "settings": {
             "style_class": "default",
