@@ -217,7 +217,7 @@
       "type": "page",
       "name": "t:names.page",
       "settings": {
-        "page": "your-privacy-choices",
+        "page": "data-sharing-opt-out",
         "heading_size": "h1",
         "color_scheme": "",
         "padding-block-start": 0,

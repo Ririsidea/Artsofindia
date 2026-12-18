@@ -1,17 +1,17 @@
 /* AOI pages */
 body.template-page .section-wrapper,
-body.template-page .section-page {
+body.template-page .section {
   color: #333;
 }
 
 body.template-page .section-wrapper > .page-width,
 body.template-page .section-wrapper .page-width,
-body.template-page .section-page > .page-width {
+body.template-page .section > .page-width {
   max-width: 1120px;
 }
 
 body.template-page .section-wrapper:nth-of-type(even),
-body.template-page .section-page:nth-of-type(even) {
+body.template-page .section:nth-of-type(even) {
   background: #f5f3ef;
 }
 
@@ -19,10 +19,10 @@ body.template-page .section-wrapper h1,
 body.template-page .section-wrapper h2,
 body.template-page .section-wrapper h3,
 body.template-page .section-wrapper h4,
-body.template-page .section-page h1,
-body.template-page .section-page h2,
-body.template-page .section-page h3,
-body.template-page .section-page h4,
+body.template-page .section h1,
+body.template-page .section h2,
+body.template-page .section h3,
+body.template-page .section h4,
 body.template-page .aoi-page h1,
 body.template-page .aoi-page h2,
 body.template-page .aoi-page h3,
@@ -31,14 +31,14 @@ body.template-page .aoi-page h4 {
 }
 
 body.template-page .section-wrapper .button,
-body.template-page .section-page .button {
+body.template-page .section .button {
   background: #2a6876;
   border-color: #2a6876;
   color: #fff;
 }
 
 body.template-page .section-wrapper .button:hover,
-body.template-page .section-page .button:hover {
+body.template-page .section .button:hover {
   background: #215461;
   border-color: #215461;
   color: #fff;
@@ -46,18 +46,18 @@ body.template-page .section-page .button:hover {
 
 body.template-page .section-wrapper .accordion,
 body.template-page .section-wrapper .multicolumn-list,
-body.template-page .section-page .rte {
+body.template-page .section .rte {
   width: min(100%, 820px);
   margin-inline: auto;
 }
 
-body.template-page .section-page .rte {
+body.template-page .section .rte {
   font-size: 1.6rem;
   line-height: 1.75;
 }
 
-body.template-page .section-page .rte h2,
-body.template-page .section-page .rte h3,
+body.template-page .section .rte h2,
+body.template-page .section .rte h3,
 body.template-page .aoi-page h2,
 body.template-page .aoi-page h3 {
   margin-block-start: 3.2rem;
@@ -65,24 +65,24 @@ body.template-page .aoi-page h3 {
   border-block-end: 1px solid #2a6876;
 }
 
-body.template-page .section-page .rte li::marker,
+body.template-page .section .rte li::marker,
 body.template-page .aoi-page li::marker {
   color: #2a6876;
 }
 
-body.template-page .section-page .rte a,
+body.template-page .section .rte a,
 body.template-page .aoi-page a {
   color: #2a6876;
 }
 
-body.template-page .section-page .rte table {
+body.template-page .section .rte table {
   display: block;
   max-width: 100%;
   overflow-x: auto;
   border-collapse: collapse;
 }
 
-body.template-page .section-page .rte tr:nth-child(even) {
+body.template-page .section .rte tr:nth-child(even) {
   background: #f5f3ef;
 }
 
@@ -105,7 +105,7 @@ body.template-page .aoi-page--card {
 
 @media screen and (max-width: 749px) {
   body.template-page .section-wrapper,
-  body.template-page .section-page {
+  body.template-page .section {
     padding-block-start: 32px;
     padding-block-end: 32px;
   }
@@ -113,15 +113,15 @@ body.template-page .aoi-page--card {
 
 
 /* Arts of India - legal pages (Privacy & Cookie Policy, Your Privacy Choices) */
-body.template-page .section-page .rte:has(.aoi-legal),
-body.template-page .section-page .rte:has(.aoi-optout) {
+body.template-page .section .rte:has(.aoi-legal),
+body.template-page .section .rte:has(.aoi-optout) {
   width: min(100%, 880px);
   min-width: 0;
   margin-inline: auto;
 }
 
-body.template-page .section-page .aoi-legal,
-body.template-page .section-page .aoi-optout {
+body.template-page .section .aoi-legal,
+body.template-page .section .aoi-optout {
   max-width: 880px;
   width: 100%;
   margin: 0 auto;
@@ -129,7 +129,7 @@ body.template-page .section-page .aoi-optout {
   box-sizing: border-box;
 }
 
-body.template-page .section-page .aoi-legal h2 {
+body.template-page .section .aoi-legal h2 {
   margin: 36px 0 12px;
   padding: 0 0 10px;
   border-bottom: 2px solid #e3eef1;
@@ -141,15 +141,15 @@ body.template-page .section-page .aoi-legal h2 {
   letter-spacing: .02em;
 }
 
-body.template-page .section-page .aoi-legal p,
-body.template-page .section-page .aoi-optout p {
+body.template-page .section .aoi-legal p,
+body.template-page .section .aoi-optout p {
   margin: 0 0 14px;
   font-size: 16px;
   line-height: 1.75;
   color: #3a3a3a;
 }
 
-body.template-page .section-page .aoi-legal ul {
+body.template-page .section .aoi-legal ul {
   margin: 0 0 16px;
   padding-left: 22px;
   font-size: 16px;
@@ -158,20 +158,20 @@ body.template-page .section-page .aoi-legal ul {
   list-style: disc;
 }
 
-body.template-page .section-page .aoi-legal li {
+body.template-page .section .aoi-legal li {
   margin: 0 0 6px;
 }
 
-body.template-page .section-page .aoi-legal li::marker {
+body.template-page .section .aoi-legal li::marker {
   color: #2a6876;
 }
 
-body.template-page .section-page .aoi-legal a {
+body.template-page .section .aoi-legal a {
   color: #2a6876;
   text-decoration: underline;
 }
 
-body.template-page .section-page .aoi-legal__table {
+body.template-page .section .aoi-legal__table {
   max-width: 100%;
   overflow-x: auto;
   margin: 0 0 18px;
@@ -179,7 +179,7 @@ body.template-page .section-page .aoi-legal__table {
   border-radius: 10px;
 }
 
-body.template-page .section-page .aoi-legal__table table {
+body.template-page .section .aoi-legal__table table {
   display: table;
   border-collapse: collapse;
   width: 100%;
@@ -187,7 +187,7 @@ body.template-page .section-page .aoi-legal__table table {
   margin: 0;
 }
 
-body.template-page .section-page .aoi-legal__table th {
+body.template-page .section .aoi-legal__table th {
   text-align: left;
   padding: 12px 14px;
   background: #2a6876;
@@ -196,7 +196,7 @@ body.template-page .section-page .aoi-legal__table th {
   border: 0;
 }
 
-body.template-page .section-page .aoi-legal__table td {
+body.template-page .section .aoi-legal__table td {
   padding: 11px 14px;
   border: 0;
   border-bottom: 1px solid #e3eef1;
@@ -207,19 +207,19 @@ body.template-page .section-page .aoi-legal__table td {
   vertical-align: top;
 }
 
-body.template-page .section-page .aoi-legal__table tr:nth-child(even) {
+body.template-page .section .aoi-legal__table tr:nth-child(even) {
   background: transparent;
 }
 
-body.template-page .section-page .aoi-legal__table tr:last-child td {
+body.template-page .section .aoi-legal__table tr:last-child td {
   border-bottom: 0;
 }
 
-body.template-page .section-page .aoi-optout {
+body.template-page .section .aoi-optout {
   max-width: 760px;
 }
 
-body.template-page .section-page .aoi-optout .aoi-eyebrow {
+body.template-page .section .aoi-optout .aoi-eyebrow {
   margin: 0 0 8px;
   font-size: 14px;
   color: #6a7f85;
@@ -227,7 +227,7 @@ body.template-page .section-page .aoi-optout .aoi-eyebrow {
   text-transform: uppercase;
 }
 
-body.template-page .section-page .aoi-optout .aoi-box {
+body.template-page .section .aoi-optout .aoi-box {
   box-sizing: border-box;
   background: #f3f8f9;
   border: 1px solid #dbe9ed;
@@ -236,11 +236,11 @@ body.template-page .section-page .aoi-optout .aoi-box {
   margin: 0 0 22px;
 }
 
-body.template-page .section-page .aoi-optout .aoi-box strong {
+body.template-page .section .aoi-optout .aoi-box strong {
   color: #2a6876;
 }
 
-body.template-page .section-page .aoi-optout #pc--optOutFormContainer {
+body.template-page .section .aoi-optout #pc--optOutFormContainer {
   box-sizing: border-box;
   background: #fff;
   border: 1px solid #dbe9ed;
@@ -249,8 +249,8 @@ body.template-page .section-page .aoi-optout #pc--optOutFormContainer {
   margin: 24px 0 0;
 }
 
-body.template-page .section-page .aoi-optout #pc--optOutFormContainer input[type=email],
-body.template-page .section-page .aoi-optout #pc--optOutFormContainer input[type=text] {
+body.template-page .section .aoi-optout #pc--optOutFormContainer input[type=email],
+body.template-page .section .aoi-optout #pc--optOutFormContainer input[type=text] {
   box-sizing: border-box;
   width: 100%;
   max-width: 100%;
@@ -260,8 +260,8 @@ body.template-page .section-page .aoi-optout #pc--optOutFormContainer input[type
   font-size: 16px;
 }
 
-body.template-page .section-page .aoi-optout #pc--optOutFormContainer button,
-body.template-page .section-page .aoi-optout #pc--optOutFormContainer input[type=submit] {
+body.template-page .section .aoi-optout #pc--optOutFormContainer button,
+body.template-page .section .aoi-optout #pc--optOutFormContainer input[type=submit] {
   background: #2a6876;
   color: #fff;
   border: 0;
@@ -273,19 +273,19 @@ body.template-page .section-page .aoi-optout #pc--optOutFormContainer input[type
   margin-top: 12px;
 }
 
-body.template-page .section-page .aoi-optout #pc--optOutFormContainer label {
+body.template-page .section .aoi-optout #pc--optOutFormContainer label {
   font-size: 15px;
   color: #3a3a3a;
 }
 
 @media (max-width: 749px) {
-  body.template-page .section-page .aoi-legal h2 {
+  body.template-page .section .aoi-legal h2 {
     font-size: 19px;
   }
 
-  body.template-page .section-page .aoi-legal p,
-  body.template-page .section-page .aoi-legal ul,
-  body.template-page .section-page .aoi-optout p {
+  body.template-page .section .aoi-legal p,
+  body.template-page .section .aoi-legal ul,
+  body.template-page .section .aoi-optout p {
     font-size: 15px;
   }
 }
