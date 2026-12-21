@@ -824,7 +824,7 @@
                 "unit": "percent",
                 "custom_width": 80,
                 "custom_width_pixel": 90,
-                "border": "none",
+                "border": "solid",
                 "border_width": 1,
                 "border_opacity": 100,
                 "border_radius": 0
