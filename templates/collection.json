@@ -170,6 +170,7 @@
                           "name": "Button group",
                           "settings": {
                             "product": "{{ closest.product }}",
+                            "show_always": false,
                             "show_wishlist": true,
                             "icon_position": "top_right",
                             "border_radius": 50,
@@ -185,11 +186,14 @@
                               "name": "Quick add",
                               "settings": {
                                 "product": "{{ closest.product }}",
+                                "icon_type": "cart",
                                 "quick_add": "standard",
                                 "style_class": "button",
                                 "corner_radius": 0,
                                 "link_underline": false,
+                                "font_size": "1.6rem",
                                 "case": "uppercase",
+                                "weight": "",
                                 "width": "fill",
                                 "custom_width": 100,
                                 "width_mobile": "fill",
@@ -315,33 +319,12 @@
               },
               "block_order": []
             },
-            "blog_post_sidebar_image_MPfpni": {
-              "type": "_blog-post-sidebar-image",
-              "name": "Image",
-              "settings": {
-                "collapse": false,
-                "collapse_default": "close",
-                "text": "",
-                "link": ""
-              },
-              "blocks": {}
-            },
-            "blog_post_sidebar_image_yNgcP9": {
-              "type": "_blog-post-sidebar-image",
-              "name": "Image",
-              "settings": {
-                "collapse": false,
-                "collapse_default": "close",
-                "text": "",
-                "link": ""
-              },
-              "blocks": {}
-            },
             "blog_post_sidebar_text_QgiPNy": {
               "type": "_blog-post-sidebar-text",
               "name": "Custom text",
+              "disabled": true,
               "settings": {
-                "collapse": true,
+                "collapse": false,
                 "collapse_default": "open",
                 "text": "<p>CUSTOM BLOCK</p>",
                 "content": "Custom CMS block displayed at the left sidebar on the Catalog Page. Put your own content here: text, html, images, media... or whatever you like.\n\nThere are many similar sample content placeholders across the store. All editable from admin panel."
@@ -364,8 +347,6 @@
           },
           "block_order": [
             "blog_post_sidebar_products_ggRB8x",
-            "blog_post_sidebar_image_MPfpni",
-            "blog_post_sidebar_image_yNgcP9",
             "blog_post_sidebar_text_QgiPNy"
           ]
         },
@@ -383,7 +364,6 @@
               "type": "_collection_header_image",
               "name": "Image",
               "settings": {
-                "image": "shopify://shop_images/handwoven-dining-set-on-a-light-wood-table.png",
                 "link": "",
                 "hide_on_mobile": false,
                 "image_ratio": "adapt",
@@ -443,13 +423,13 @@
                 "text_box_trim": false,
                 "enable_rotation": false,
                 "rotate": 0,
-                "width": "fit-content",
+                "width": "100%",
                 "unit": "percent",
                 "custom_width": 100,
                 "custom_width_pixel": 500,
-                "inherit_text_alignment": true,
+                "inherit_text_alignment": false,
                 "justify_alignment": false,
-                "alignment": "left",
+                "alignment": "center",
                 "width_tablet": "fit-content",
                 "unit_tablet": "percent",
                 "custom_width_tablet": 100,
@@ -525,13 +505,13 @@
                 "text_box_trim": false,
                 "enable_rotation": false,
                 "rotate": 0,
-                "width": "fit-content",
+                "width": "100%",
                 "unit": "percent",
                 "custom_width": 100,
                 "custom_width_pixel": 500,
-                "inherit_text_alignment": true,
+                "inherit_text_alignment": false,
                 "justify_alignment": false,
-                "alignment": "left",
+                "alignment": "center",
                 "width_tablet": "fit-content",
                 "unit_tablet": "percent",
                 "custom_width_tablet": 100,
@@ -621,7 +601,7 @@
               "settings": {
                 "width_option": "full",
                 "custom_width": 80,
-                "content_direction": "row",
+                "content_direction": "column",
                 "content_direction_mobile": "column",
                 "wrap": "nowrap",
                 "wrap_tablet": "wrap",
@@ -683,8 +663,8 @@
                   "settings": {
                     "product": "{{ closest.product }}",
                     "type_preset": "",
-                    "width": "fit-content",
-                    "alignment": "right",
+                    "width": "100%",
+                    "alignment": "left",
                     "width_mobile": "fit-content",
                     "alignment_mobile": "left",
                     "font": "var(--font-body--family)",
@@ -742,11 +722,14 @@
                       "name": "Quick add",
                       "settings": {
                         "product": "{{ closest.product }}",
+                        "icon_type": "cart",
                         "quick_add": "standard",
                         "style_class": "button",
                         "corner_radius": 0,
                         "link_underline": false,
+                        "font_size": "1.6rem",
                         "case": "uppercase",
+                        "weight": "",
                         "width": "fill",
                         "custom_width": 100,
                         "width_mobile": "fill",
@@ -828,20 +811,20 @@
       },
       "settings": {
         "layout_type": "grid",
-        "products_per_page": 16,
+        "products_per_page": 24,
         "product_card_size": "large",
         "color_scheme": "scheme-1",
         "product_grid_width": "centered",
         "full_width_on_mobile": true,
-        "columns_gap_horizontal": 30,
-        "columns_gap_vertical": 30,
+        "columns_gap_horizontal": 16,
+        "columns_gap_vertical": 24,
         "padding-inline-start": 0,
         "padding-inline-end": 0,
         "pagination_type": "pagination",
         "padding-block-start-pagination": 50,
         "padding-block-end-pagination": 0,
-        "padding_top": 36,
-        "padding_bottom": 75
+        "padding_top": 24,
+        "padding_bottom": 48
       }
     },
     "recently_viewed_products_gbb9dF": {
@@ -989,11 +972,14 @@
                       "name": "Quick add",
                       "settings": {
                         "product": "{{ closest.product }}",
+                        "icon_type": "cart",
                         "quick_add": "standard",
                         "style_class": "button",
                         "corner_radius": 0,
                         "link_underline": false,
+                        "font_size": "1.6rem",
                         "case": "uppercase",
+                        "weight": "",
                         "width": "fill",
                         "custom_width": 100,
                         "width_mobile": "fill",
@@ -1072,7 +1058,7 @@
               "settings": {
                 "width_option": "full",
                 "custom_width": 80,
-                "content_direction": "row",
+                "content_direction": "column",
                 "content_direction_mobile": "column",
                 "wrap": "nowrap",
                 "wrap_tablet": "wrap",
@@ -1134,8 +1120,8 @@
                   "settings": {
                     "product": "{{ closest.product }}",
                     "type_preset": "",
-                    "width": "fit-content",
-                    "alignment": "right",
+                    "width": "100%",
+                    "alignment": "left",
                     "width_mobile": "fit-content",
                     "alignment_mobile": "left",
                     "font": "var(--font-body--family)",
@@ -1171,9 +1157,9 @@
       },
       "name": "t:names.recently_viewed_products",
       "settings": {
-        "layout_type": "carousel",
+        "layout_type": "grid",
         "carousel_on_mobile": false,
-        "products_to_show": 8,
+        "products_to_show": 4,
         "columns_desktop": 4,
         "columns_gap": 12,
         "rows_gap": 24,
