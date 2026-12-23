@@ -131,6 +131,7 @@
             "show_promotion_banner": false,
             "image_border_thickness": 0,
             "image_corner_radius": 0,
+            "image_1": "shopify://shop_images/kitchen-and-dining.png",
             "link_url_1": "",
             "link_url_2": "",
             "show_brand": false,
