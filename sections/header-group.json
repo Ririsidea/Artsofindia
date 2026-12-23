@@ -122,7 +122,7 @@
         "mega_menu_2_AGJyYm": {
           "type": "mega_menu_2",
           "settings": {
-            "menu_item": "Collections",
+            "menu_item": "Home & Living",
             "grid": "5",
             "width": "page-width",
             "page_width_custom": 1570,
@@ -144,7 +144,7 @@
         "mega_menu_3_b9XnmH": {
           "type": "mega_menu_3",
           "settings": {
-            "menu_item": "Product",
+            "menu_item": "Storage & Packaging",
             "grid": "5",
             "width": "page-width",
             "page_width_custom": 1570,
@@ -169,7 +169,7 @@
           "type": "mega_menu_1",
           "settings": {
             "grid": "3",
-            "menu_item": "New In",
+            "menu_item": "Shop",
             "width": "page-width",
             "page_width_custom": 1570,
             "show_promotion_banner": true,
@@ -184,7 +184,7 @@
         "mega_menu_3_pb6MdF": {
           "type": "mega_menu_3",
           "settings": {
-            "menu_item": "Shop",
+            "menu_item": "Trend",
             "grid": "5",
             "width": "page-width",
             "page_width_custom": 1570,
@@ -208,7 +208,7 @@
         "mega_menu_2_A6GMW4": {
           "type": "mega_menu_2",
           "settings": {
-            "menu_item": "Trend",
+            "menu_item": "Blogs",
             "grid": "4",
             "width": "page-width",
             "page_width_custom": 1570,
@@ -249,7 +249,7 @@
         "reveal_logo_on_sticky": false,
         "logo_sticky_width": 100,
         "logo_sticky_width_mobile": 100,
-        "menu": "",
+        "menu": "menuhorizantal",
         "menu_position": "left",
         "menu_row": "bottom",
         "icon_type": "none",
