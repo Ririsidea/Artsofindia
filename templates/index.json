@@ -5376,6 +5376,7 @@
           ]
         }
       },
+      "disabled": true,
       "name": "Lookbook",
       "settings": {
         "content_direction": "row",
@@ -6221,6 +6222,7 @@
           ]
         }
       },
+      "disabled": true,
       "name": "Media gallery",
       "settings": {
         "content_direction": "column",
