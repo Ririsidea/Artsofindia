@@ -108,7 +108,7 @@
           "settings": {
             "grid": "5",
             "menu_item": "Kitchen & Dining",
-            "width": "page-width",
+            "width": "full",
             "page_width_custom": 1570,
             "show_promotion_banner": true,
             "promotion_banner_layout": "right",
