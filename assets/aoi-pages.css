@@ -1,0 +1,112 @@
+/* AOI pages */
+body.template-page .section-wrapper,
+body.template-page .section-page {
+  color: #333;
+}
+
+body.template-page .section-wrapper > .page-width,
+body.template-page .section-wrapper .page-width,
+body.template-page .section-page > .page-width {
+  max-width: 1120px;
+}
+
+body.template-page .section-wrapper:nth-of-type(even),
+body.template-page .section-page:nth-of-type(even) {
+  background: #f5f3ef;
+}
+
+body.template-page .section-wrapper h1,
+body.template-page .section-wrapper h2,
+body.template-page .section-wrapper h3,
+body.template-page .section-wrapper h4,
+body.template-page .section-page h1,
+body.template-page .section-page h2,
+body.template-page .section-page h3,
+body.template-page .section-page h4,
+body.template-page .aoi-page h1,
+body.template-page .aoi-page h2,
+body.template-page .aoi-page h3,
+body.template-page .aoi-page h4 {
+  color: #2a6876;
+}
+
+body.template-page .section-wrapper .button,
+body.template-page .section-page .button {
+  background: #2a6876;
+  border-color: #2a6876;
+  color: #fff;
+}
+
+body.template-page .section-wrapper .button:hover,
+body.template-page .section-page .button:hover {
+  background: #215461;
+  border-color: #215461;
+  color: #fff;
+}
+
+body.template-page .section-wrapper .accordion,
+body.template-page .section-wrapper .multicolumn-list,
+body.template-page .section-page .rte {
+  width: min(100%, 820px);
+  margin-inline: auto;
+}
+
+body.template-page .section-page .rte {
+  font-size: 1.6rem;
+  line-height: 1.75;
+}
+
+body.template-page .section-page .rte h2,
+body.template-page .section-page .rte h3,
+body.template-page .aoi-page h2,
+body.template-page .aoi-page h3 {
+  margin-block-start: 3.2rem;
+  padding-block-end: 0.8rem;
+  border-block-end: 1px solid #2a6876;
+}
+
+body.template-page .section-page .rte li::marker,
+body.template-page .aoi-page li::marker {
+  color: #2a6876;
+}
+
+body.template-page .section-page .rte a,
+body.template-page .aoi-page a {
+  color: #2a6876;
+}
+
+body.template-page .section-page .rte table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+body.template-page .section-page .rte tr:nth-child(even) {
+  background: #f5f3ef;
+}
+
+body.template-page .aoi-page--band {
+  background: #2a6876;
+  color: #fff;
+}
+
+body.template-page .aoi-page--band h2,
+body.template-page .aoi-page--band h3 {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+body.template-page .aoi-page--card {
+  padding: 2.4rem;
+  background: #f5f3ef;
+  border-block-start: 3px solid #2a6876;
+}
+
+@media screen and (max-width: 749px) {
+  body.template-page .section-wrapper,
+  body.template-page .section-page {
+    padding-block-start: 32px;
+    padding-block-end: 32px;
+  }
+}

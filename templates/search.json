@@ -165,7 +165,7 @@
                     "custom_width": 100,
                     "custom_width_pixel": 500,
                     "alignment": "left",
-                    "clamp": false,
+                    "clamp": true,
                     "clamp_row": 2,
                     "type_preset": "custom",
                     "font": "var(--font-body--family)",
@@ -232,26 +232,40 @@
                   "settings": {
                     "product": "{{ closest.product }}",
                     "border_radius": 50,
-                    "alignment": "center",
-                    "padding-block-start": 8,
-                    "padding-block-end": 16,
-                    "padding-inline-start": 8,
-                    "padding-inline-end": 8
+                    "alignment": "right",
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0,
+                    "show_wishlist": true,
+                    "icon_position": "top_right"
                   },
                   "blocks": {
-                    "aoi_card_quick_add": {
+                    "card_product_button_flex_aoi": {
                       "type": "_card-product-button-flex",
+                      "name": "Quick add",
                       "settings": {
                         "product": "{{ closest.product }}",
                         "quick_add": "standard",
                         "style_class": "button",
                         "corner_radius": 0,
-                        "link_underline": false
+                        "link_underline": false,
+                        "case": "uppercase",
+                        "width": "fill",
+                        "custom_width": 100,
+                        "width_mobile": "fill",
+                        "custom_width_mobile": 100,
+                        "height": "fit-content",
+                        "custom_height": 100,
+                        "padding_block": 10,
+                        "padding_inline": 16
                       },
                       "blocks": {}
                     }
                   },
-                  "block_order": ["aoi_card_quick_add"]
+                  "block_order": [
+                    "card_product_button_flex_aoi"
+                  ]
                 }
               },
               "block_order": [
@@ -312,8 +326,7 @@
             }
           },
           "block_order": [
-            "card_product_information_kEqtHN",
-            "card_product_button_flex_mDAUXw"
+            "card_product_information_kEqtHN"
           ]
         },
         "static-blog-post-block": {

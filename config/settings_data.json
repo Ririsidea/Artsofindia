@@ -98,7 +98,7 @@
     "padding_top": 2,
     "padding_bottom": 2,
     "cart_type": "drawer",
-    "show_vendor": true,
+    "show_vendor": false,
     "show_cart_note": true,
     "show_cart_estimate_shipping": true,
     "show_cart_coupon": true,
@@ -118,7 +118,7 @@
     "enable_price_percent": true,
     "enable_wishlist": true,
     "enable_quick_view": true,
-    "enable_compare": true,
+    "enable_compare": false,
     "quick_add_type": "text",
     "card_color_scheme": "scheme-2",
     "show_product_marquee": true,
@@ -671,7 +671,8 @@
           "pagination_active_color": "#232323"
         }
       }
-    }
+    },
+    "swatch": "Color"
   },
   "presets": {
     "Classic": {

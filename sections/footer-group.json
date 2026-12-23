@@ -187,7 +187,7 @@
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "<p>685 Market Street<br/>San Francisco, CA 94105,<br/>United States</p>",
+                    "text": "<p>SANSKRITI, X-101, Purva Fairmont, 24th Main, Sector-2, HSR Layout, Bangalore, INDIA 560034<br/></p>",
                     "collection_description_only": false,
                     "collapse_text": false,
                     "typing_text": false,
@@ -365,10 +365,11 @@
                       },
                       "blocks": {}
                     },
-                    "text_aW7tCT": {
+                    "text_UmzR8T": {
                       "type": "text",
+                      "name": "t:names.text",
                       "settings": {
-                        "text": "<p>123 Main St, Anytown, USA</p>",
+                        "text": "<p>+91 (988) 002-7443</p>",
                         "collection_description_only": false,
                         "collapse_text": false,
                         "typing_text": false,
@@ -449,10 +450,10 @@
                   },
                   "block_order": [
                     "icon_jJA8t7",
-                    "text_aW7tCT"
+                    "text_UmzR8T"
                   ]
                 },
-                "group_bQaTq7": {
+                "group_XJD4bk": {
                   "type": "group",
                   "settings": {
                     "link": "",
@@ -534,12 +535,12 @@
                     "collage_layout": ""
                   },
                   "blocks": {
-                    "icon_ekqUYw": {
+                    "icon_myEnNU": {
                       "type": "icon",
                       "settings": {
-                        "icon": "chat_bubble",
+                        "icon": "map_pin",
                         "icon_custom": "svg",
-                        "svg_upload": "<svg width=\"20\" height=\"15\" viewBox=\"0 0 20 15\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M0.00724858 4.20405C0.878067 4.78425 1.72072 5.34487 2.56337 5.90706C4.45054 7.16612 6.3377 8.42596 8.22408 9.68501C9.38283 10.4586 10.6151 10.4594 11.7801 9.68266C14.4833 7.88021 17.185 6.07541 19.8874 4.27217C19.9132 4.25495 19.9414 4.24085 19.9891 4.21345C19.993 4.29175 19.9985 4.35282 19.9993 4.41389C19.9993 7.31176 20.0009 10.2096 19.9993 13.1075C19.9993 14.1708 19.2169 14.9702 18.1497 14.9961C17.8438 15.0039 17.5379 14.9976 17.2319 14.9976C12.1424 14.9976 7.05204 14.9976 1.96248 14.9976C1.06663 14.9976 0.369503 14.5341 0.106614 13.7527C0.0471513 13.5765 0.00490136 13.3854 0.00411895 13.2007C-0.0013579 10.2441 0.000206917 7.28827 0.000206917 4.33168C0.000206917 4.30036 0.00411895 4.26904 0.00724858 4.20405Z\" fill=\"#232323\"/>\n<path d=\"M19.9986 1.96081C19.9751 2.48933 19.7068 2.98418 19.1833 3.33418C17.6373 4.36695 16.0905 5.39893 14.5437 6.43092C13.3974 7.1959 12.2512 7.96089 11.1034 8.72353C10.3539 9.22151 9.63329 9.21446 8.88609 8.7157C6.20322 6.92577 3.51956 5.13898 0.838253 3.34905C0.220152 2.93642 -0.0834222 2.35465 0.0198555 1.61707C0.134087 0.794927 0.623874 0.271104 1.42819 0.0573465C1.57684 0.0174138 1.73646 0.0033199 1.89137 0.0025369C7.29389 0.000187919 12.6964 -0.00137807 18.0997 0.00175391C19.1802 0.00175391 20.0002 0.815285 19.9986 1.96081Z\" fill=\"#232323\"/>\n</svg>",
+                        "svg_upload": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-labelledby=\"mail-title\"><title id=\"mail-title\">Mail</title><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"m3 7 9 6 9-6\"/></svg>",
                         "svg_width": "fit-content",
                         "custom_width": 80,
                         "svg_height": "fit-content",
@@ -552,11 +553,11 @@
                       },
                       "blocks": {}
                     },
-                    "text_PxkNVN": {
+                    "text_zAwtqm": {
                       "type": "text",
                       "name": "t:names.text",
                       "settings": {
-                        "text": "<p>9112223686</p>",
+                        "text": "<p><a href=\"mailto:info@artsofindia.in\">info@artsofindia.in</a></p>",
                         "collection_description_only": false,
                         "collapse_text": false,
                         "typing_text": false,
@@ -636,8 +637,8 @@
                     }
                   },
                   "block_order": [
-                    "icon_ekqUYw",
-                    "text_PxkNVN"
+                    "icon_myEnNU",
+                    "text_zAwtqm"
                   ]
                 },
                 "group_JCjqty": {
@@ -836,7 +837,7 @@
                 "logo_aLWt3f",
                 "text_PYrVnK",
                 "group_qUqcqe",
-                "group_bQaTq7",
+                "group_XJD4bk",
                 "group_JCjqty"
               ]
             },
@@ -917,7 +918,7 @@
                   "name": "t:names.menu",
                   "settings": {
                     "menu": "footer",
-                    "heading": "Shop",
+                    "heading": "INFORMATION",
                     "margin-block-end": 10,
                     "content_direction": "column",
                     "content_direction_mobile": "column",
@@ -968,60 +969,8 @@
                   "type": "menu",
                   "name": "t:names.menu",
                   "settings": {
-                    "menu": "footer",
-                    "heading": "About",
-                    "margin-block-end": 10,
-                    "content_direction": "column",
-                    "content_direction_mobile": "column",
-                    "width": "fill",
-                    "custom_width": 100,
-                    "width_tablet": "fill",
-                    "custom_width_tablet": 100,
-                    "width_mobile": "fill",
-                    "custom_width_mobile": 100,
-                    "menu_spacing": 12,
-                    "accordion_item_dividers": false,
-                    "show_as_accordion": true,
-                    "accordion_icon": "caret",
-                    "accordion_heading_dividers": false,
-                    "inherit_color_scheme": true,
-                    "scheme_background": "#ffffff",
-                    "scheme_background_gradient": "",
-                    "scheme_foreground_heading": "#000000",
-                    "scheme_foreground": "#000000",
-                    "scheme_primary": "#000f9f",
-                    "scheme_primary_hover": "#000000",
-                    "scheme_border": "#e6e6e6",
-                    "scheme_shadow": "#000000",
-                    "heading_preset": "h5",
-                    "font_size": "1.6rem",
-                    "font": "var(--font-body--family)",
-                    "weight": "",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "details_content_preset": "default",
-                    "details_content_font_size": "1.6rem",
-                    "details_content_font": "var(--font-body--family)",
-                    "details_content_weight": "",
-                    "details_content_line_height": "normal",
-                    "details_content_letter_spacing": "normal",
-                    "details_content_case": "none",
-                    "details_content_wrap": "pretty",
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                },
-                "menu_98FqpX": {
-                  "type": "menu",
-                  "name": "t:names.menu",
-                  "settings": {
                     "menu": "footermenu2",
-                    "heading": "Info",
+                    "heading": "Account & Orders",
                     "margin-block-end": 10,
                     "content_direction": "column",
                     "content_direction_mobile": "column",
@@ -1071,8 +1020,7 @@
               },
               "block_order": [
                 "menu_QGmLew",
-                "menu_98nBDG",
-                "menu_98FqpX"
+                "menu_98nBDG"
               ]
             },
             "footer_column_frKGRf": {
@@ -1546,7 +1494,7 @@
               "type": "text",
               "name": "t:names.text",
               "settings": {
-                "text": "<p>© 2023 Ella Demo. Powered By Shopify. Shopify Themes <a href=\"https://halothemes.net/\" target=\"_blank\" title=\"https://halothemes.net/\">By Halothemes.net</a></p>",
+                "text": "<p>© 2026 Arts of India. Powered By Shopify. Shopify Themes <a href=\"https://halothemes.net/\" target=\"_blank\" title=\"https://halothemes.net/\">By Halothemes.net</a></p>",
                 "collection_description_only": false,
                 "collapse_text": false,
                 "typing_text": false,
@@ -1651,7 +1599,7 @@
         "horizontal_alignment_flex_direction_column": "flex-start",
         "vertical_alignment_flex_direction_column": "center",
         "gap": 15,
-        "section_width": "page-width",
+        "section_width": "full-width",
         "page_width_custom": 1570,
         "section_height": "large",
         "animation_type": "none",
@@ -1659,10 +1607,10 @@
         "background_media": "none",
         "video_position": "cover",
         "background_image_position": "cover",
-        "padding-block-start": 0,
-        "padding-block-end": 0,
-        "padding-inline-start": 0,
-        "padding-inline-end": 0
+        "padding-block-start": 15,
+        "padding-block-end": 15,
+        "padding-inline-start": 15,
+        "padding-inline-end": 15
       }
     }
   },

@@ -183,12 +183,57 @@
                       "name": "Product media",
                       "settings": {
                         "product": "{{ closest.product }}",
-                        "image_ratio": "adapt",
+                        "image_ratio": "square",
                         "show_secondary_image": true,
                         "width_option": "full",
                         "custom_width": 50
                       },
-                      "blocks": {}
+                      "blocks": {
+                        "card_product_group_button_aoi": {
+                          "type": "_card-product-group-button",
+                          "name": "Button group",
+                          "settings": {
+                            "product": "{{ closest.product }}",
+                            "show_wishlist": true,
+                            "icon_position": "top_right",
+                            "border_radius": 50,
+                            "alignment": "right",
+                            "padding-block-start": 0,
+                            "padding-block-end": 0,
+                            "padding-inline-start": 0,
+                            "padding-inline-end": 0
+                          },
+                          "blocks": {
+                            "card_product_button_flex_aoi": {
+                              "type": "_card-product-button-flex",
+                              "name": "Quick add",
+                              "settings": {
+                                "product": "{{ closest.product }}",
+                                "quick_add": "standard",
+                                "style_class": "button",
+                                "corner_radius": 0,
+                                "link_underline": false,
+                                "case": "uppercase",
+                                "width": "fill",
+                                "custom_width": 100,
+                                "width_mobile": "fill",
+                                "custom_width_mobile": 100,
+                                "height": "fit-content",
+                                "custom_height": 100,
+                                "padding_block": 10,
+                                "padding_inline": 16
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "card_product_button_flex_aoi"
+                          ]
+                        }
+                      },
+                      "block_order": [
+                        "card_product_group_button_aoi"
+                      ]
                     },
                     "card_product_information_xCcdYY": {
                       "type": "_card-product-information",
@@ -246,7 +291,9 @@
                             "padding-block-start": 0,
                             "padding-block-end": 0,
                             "padding-inline-end": 0,
-                            "padding-inline-start": 0
+                            "padding-inline-start": 0,
+                            "clamp": true,
+                            "clamp_row": 2
                           },
                           "blocks": {}
                         },
