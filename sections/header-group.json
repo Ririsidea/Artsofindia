@@ -128,7 +128,7 @@
             "width": "page-width",
             "page_width_custom": 1570,
             "megamenu_submenu": "",
-            "show_promotion_banner": false,
+            "show_promotion_banner": true,
             "image_border_thickness": 0,
             "image_corner_radius": 0,
             "image_1": "shopify://shop_images/cosy-handcrafted-indian-home-still-life.png",
