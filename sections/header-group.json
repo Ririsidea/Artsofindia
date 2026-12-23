@@ -106,7 +106,7 @@
         "mega_menu_1_mDeNwB": {
           "type": "mega_menu_1",
           "settings": {
-            "grid": "5",
+            "grid": "2",
             "menu_item": "Kitchen & Dining",
             "width": "page-width",
             "page_width_custom": 1570,
