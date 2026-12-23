@@ -124,7 +124,7 @@
           "type": "mega_menu_2",
           "settings": {
             "menu_item": "Home & Living",
-            "grid": "5",
+            "grid": "3",
             "width": "page-width",
             "page_width_custom": 1570,
             "megamenu_submenu": "",
