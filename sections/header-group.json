@@ -114,6 +114,7 @@
             "promotion_banner_layout": "right",
             "image_border_thickness": 1,
             "image_corner_radius": 0,
+            "image_1": "shopify://shop_images/kitchen-and-dining.png",
             "link_url_1": "",
             "link_url_2": "",
             "link_url_3": ""
