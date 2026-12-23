@@ -108,7 +108,7 @@
           "settings": {
             "grid": "5",
             "menu_item": "Kitchen & Dining",
-            "width": "full",
+            "width": "page-width",
             "page_width_custom": 1570,
             "show_promotion_banner": true,
             "promotion_banner_layout": "right",
@@ -125,7 +125,7 @@
           "settings": {
             "menu_item": "Home & Living",
             "grid": "4",
-            "width": "full",
+            "width": "page-width",
             "page_width_custom": 1570,
             "megamenu_submenu": "",
             "show_promotion_banner": true,
@@ -149,7 +149,7 @@
           "settings": {
             "menu_item": "Storage & Packaging",
             "grid": "5",
-            "width": "full",
+            "width": "page-width",
             "page_width_custom": 1570,
             "megamenu_submenu": "",
             "product_collection": "storage-and-packaging",
@@ -174,7 +174,7 @@
           "settings": {
             "grid": "3",
             "menu_item": "Shop",
-            "width": "full",
+            "width": "page-width",
             "page_width_custom": 1570,
             "show_promotion_banner": true,
             "promotion_banner_layout": "right",
@@ -190,7 +190,7 @@
           "settings": {
             "menu_item": "Trend",
             "grid": "5",
-            "width": "full",
+            "width": "page-width",
             "page_width_custom": 1570,
             "megamenu_submenu": "",
             "product_collection": "",
@@ -214,7 +214,7 @@
           "settings": {
             "menu_item": "Blogs",
             "grid": "4",
-            "width": "full",
+            "width": "page-width",
             "page_width_custom": 1570,
             "megamenu_submenu": "",
             "show_promotion_banner": true,
