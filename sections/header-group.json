@@ -155,7 +155,7 @@
             "product_collection": "storage-and-packaging",
             "product_limit": 4,
             "product_columns": 4,
-            "product_direction": "column",
+            "product_direction": "row",
             "horizontal_alignment": "flex-start",
             "vertical_alignment_flex_direction_column": "justify-start",
             "show_promotion_banner": true,
