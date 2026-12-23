@@ -190,7 +190,7 @@
           "settings": {
             "menu_item": "Trend",
             "grid": "5",
-            "width": "page-width",
+            "width": "full",
             "page_width_custom": 1570,
             "megamenu_submenu": "",
             "product_collection": "",
