@@ -364,6 +364,7 @@
               "type": "_collection_header_image",
               "name": "Image",
               "settings": {
+                "image": "shopify://shop_images/kitchen-and-dining-banner-proposal.png",
                 "link": "",
                 "hide_on_mobile": false,
                 "image_ratio": "adapt",
