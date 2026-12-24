@@ -24113,8 +24113,8 @@ scroll-showcase:not(.is-ready) .scroll-showcase__cluster {
   }
 }
 /* 
-/* Mega menu css */
 /* 
+Mega menu css
 @media(min-width:1025px){
 .mega-menu>.mega-menu__content:has(>.list-menu--wrapper){
 background:#fff;border-top:1px solid #eee;box-shadow:0 14px 28px #00000014;padding-block:28px;margin-top:0;z-index:4;
@@ -24130,4 +24130,5 @@ background:#fff;border-top:1px solid #eee;box-shadow:0 14px 28px #00000014;paddi
 & .collage__item--image .media{aspect-ratio:4/3;height:auto}
 & .collage__item--image img{width:100%;height:100%;object-fit:cover;border:0;border-radius:8px}
 }
-} */
+} 
+/*  */
