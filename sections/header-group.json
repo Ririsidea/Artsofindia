@@ -111,7 +111,7 @@
             "width": "page-width",
             "page_width_custom": 1570,
             "show_promotion_banner": true,
-            "promotion_banner_layout": "right",
+            "promotion_banner_layout": "left",
             "image_border_thickness": 0,
             "image_corner_radius": 0,
             "image_1": "shopify://shop_images/kitchen-and-dining.png",
