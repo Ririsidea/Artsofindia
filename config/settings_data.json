@@ -46,7 +46,7 @@
     "countdown_border_radius": 0,
     "countdown_border_color": "#a9a9a9",
     "enable_multi_tab_layout_mobile": false,
-    "show_wishlist": true,
+    "show_wishlist": false,
     "show_hot_stock": false,
     "show_floating_icons": false,
     "floating_icons": "✧,❀,happy,new, year,2026,❀,✧",
@@ -245,7 +245,7 @@
     "blocks": {
       "6253068888790801667": {
         "type": "shopify://apps/favo-wishlist/blocks/favo-extension/019db332-c039-7d83-bc2d-218d85c4867f",
-        "disabled": true,
+        "disabled": false,
         "settings": {}
       }
     },
