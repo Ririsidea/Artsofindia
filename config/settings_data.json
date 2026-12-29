@@ -105,6 +105,7 @@
     "gift_wrap_product": "gift-wrapping",
     "enable_purchase_conditions": true,
     "purchase_conditions_popup_page": "terms-and-conditions",
+    "swatch": "Color",
     "swatch_type": "color",
     "variant_swatch_size": 24,
     "enable_combined_products_listing": true,
@@ -241,6 +242,13 @@
       }
     },
     "content_for_index": [],
+    "blocks": {
+      "6253068888790801667": {
+        "type": "shopify://apps/favo-wishlist/blocks/favo-extension/019db332-c039-7d83-bc2d-218d85c4867f",
+        "disabled": true,
+        "settings": {}
+      }
+    },
     "color_schemes": {
       "scheme-1": {
         "settings": {
@@ -671,8 +679,7 @@
           "pagination_active_color": "#232323"
         }
       }
-    },
-    "swatch": "Color"
+    }
   },
   "presets": {
     "Classic": {
