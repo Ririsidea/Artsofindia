@@ -15200,12 +15200,7 @@
   "platform_customizations": {
     "custom_css": [
       "[class*=\"badge\"] {border: none !important; outline: none !important; box-shadow: none !important;}",
-      "[class*=\"badge\"][class*=\"new\"] {background: #2a6876 !important; color: #fff !important;}",
-      ".favo-wishlist-btn {width: 32px !important; height: 32px !important; padding: 0 !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; background: #ffffff !important; border: 1px solid #e5e5e5 !important; border-radius: 50% !important; box-shadow: none !important; cursor: pointer; z-index: 3;}",
-      ".favo-wishlist-btn svg {width: 18px !important; height: 18px !important;}",
-      ".favo-wishlist-btn svg path {fill: none !important; stroke: #000000 !important; stroke-width: 1.5px !important;}",
-      ".favo-wishlist-btn.favo-saved svg path {fill: #2a6876 !important; stroke: #2a6876 !important;}",
-      ".favo-wishlist-btn:hover svg path {stroke: #2a6876 !important;}"
+      "[class*=\"badge\"][class*=\"new\"] {background: #2a6876 !important; color: #fff !important;}"
     ]
   }
 }
