@@ -245,7 +245,7 @@
     "blocks": {
       "6253068888790801667": {
         "type": "shopify://apps/favo-wishlist/blocks/favo-extension/019db332-c039-7d83-bc2d-218d85c4867f",
-        "disabled": false,
+        "disabled": true,
         "settings": {}
       }
     },
