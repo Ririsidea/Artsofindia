@@ -126,7 +126,7 @@
           "settings": {
             "menu_item": "Home & Living",
             "grid": "4",
-            "width": "full",
+            "width": "page-width",
             "page_width_custom": 1570,
             "megamenu_submenu": "",
             "show_promotion_banner": true,
