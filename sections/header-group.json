@@ -125,24 +125,24 @@
           "type": "mega_menu_2",
           "settings": {
             "menu_item": "Home & Living",
-            "grid": "3",
-            "width": "page-width",
+            "grid": "4",
+            "width": "full",
             "page_width_custom": 1570,
             "megamenu_submenu": "",
             "show_promotion_banner": true,
             "image_border_thickness": 0,
             "image_corner_radius": 0,
-            "image_1": "shopify://shop_images/Layer_12.avif",
-            "link_url_1": "",
-            "image_2": "shopify://shop_images/Layer_11furndemo_them_e.avif",
-            "link_url_2": "",
+            "image_1": "shopify://shop_images/cosy-indian-living-room-corner-with-handwoven-decor.jpg",
+            "link_url_1": "shopify://collections/home-living",
+            "image_2": "shopify://shop_images/handwoven-storage-baskets-on-a-stone-floor.jpg",
+            "link_url_2": "shopify://collections/storage-and-packaging",
             "show_brand": false,
             "brand_title": "All Brands A-Z",
             "brand_text": "See All Brands",
             "brand_url": "",
             "divider": false,
             "inherit_color_scheme": false,
-            "color_scheme": "scheme-1"
+            "color_scheme": "scheme-8"
           }
         },
         "mega_menu_3_b9XnmH": {
