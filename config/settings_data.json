@@ -117,7 +117,7 @@
     "variant_pills_shadow_blur": 0,
     "card_image_padding": 0,
     "enable_price_percent": true,
-    "enable_wishlist": true,
+    "enable_wishlist": false,
     "enable_quick_view": true,
     "enable_compare": false,
     "quick_add_type": "text",
