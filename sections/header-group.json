@@ -149,11 +149,11 @@
           "type": "mega_menu_3",
           "settings": {
             "menu_item": "Storage & Packaging",
-            "grid": "3",
+            "grid": "4",
             "width": "page-width",
             "page_width_custom": 1570,
             "megamenu_submenu": "",
-            "product_collection": "",
+            "product_collection": "storage-and-packaging",
             "product_limit": 4,
             "product_columns": 4,
             "product_direction": "row",
