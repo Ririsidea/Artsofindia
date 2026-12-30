@@ -25,7 +25,7 @@
 
 <link rel="stylesheet" href="{{ 'component-card.css' | asset_url }}"  media="print" onload="this.media='all'">
 <link rel="stylesheet" href="{{ 'aoi-product-card.css' | asset_url }}"  media="print" onload="this.media='all'">
-{%- if template.name == 'page' -%}
+{%- if template.name == 'page' or template.name == 'policy' -%}
   <link rel="stylesheet" href="{{ 'aoi-pages.css' | asset_url }}"  media="print" onload="this.media='all'">
   {{ 'custom-page.css' | asset_url | stylesheet_tag }}
 {%- endif -%}
@@ -53,7 +53,7 @@
 
   <link rel="stylesheet" href="{{ 'component-card.css' | asset_url }}">
   <link rel="stylesheet" href="{{ 'aoi-product-card.css' | asset_url }}">
-  {%- if template.name == 'page' -%}
+  {%- if template.name == 'page' or template.name == 'policy' -%}
     <link rel="stylesheet" href="{{ 'aoi-pages.css' | asset_url }}">
     {{ 'custom-page.css' | asset_url | stylesheet_tag }}
   {%- endif -%}

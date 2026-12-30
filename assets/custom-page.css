@@ -299,6 +299,46 @@
 
 @media (max-width: 989px) { .aoi__grid--2 { grid-template-columns: 1fr; } }
 
+/* ===== Shopify policy pages ===== */
+.aoi-legal,
+.shopify-policy__container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 8px 15px 48px;
+  color: #404040;
+  font-size: 16px;
+  line-height: 1.75;
+}
+.aoi-legal h1,
+.aoi-legal h2,
+.shopify-policy__container h1,
+.shopify-policy__container h2 {
+  color: #2a6876;
+  line-height: 1.3;
+  text-transform: none;
+}
+.aoi-legal h1,
+.shopify-policy__container h1 {
+  margin: 0 0 22px;
+}
+.aoi-legal h2,
+.shopify-policy__container h2 {
+  margin: 28px 0 10px;
+}
+.aoi-legal a,
+.shopify-policy__container a {
+  color: #2a6876;
+  text-decoration: underline;
+}
+.aoi-legal p,
+.shopify-policy__body.rte p {
+  margin: 0 0 14px;
+}
+.shopify-policy__body.rte {
+  color: #404040;
+  line-height: 1.75;
+}
+
 
 /* ===== Your Privacy Choices page ===== */
 .aoi-optout { max-width: 900px; margin: 0 auto; padding: 8px 15px 48px; color: #404040; font-size: 16px; line-height: 1.75; text-align: left; }
