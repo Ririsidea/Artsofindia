@@ -15200,8 +15200,7 @@
   "platform_customizations": {
     "custom_css": [
       "[class*=\"badge\"] {border: none !important; outline: none !important; box-shadow: none !important;}",
-      "[class*=\"badge\"][class*=\"new\"] {background: #2a6876 !important; color: #fff !important;}",
-      "/* */"
+      "[class*=\"badge\"][class*=\"new\"] {background: #2a6876 !important; color: #fff !important;}"
     ]
   }
 }
