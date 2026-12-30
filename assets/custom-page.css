@@ -298,3 +298,39 @@
 }
 
 @media (max-width: 989px) { .aoi__grid--2 { grid-template-columns: 1fr; } }
+
+
+/* ===== Your Privacy Choices page ===== */
+.aoi-optout { max-width: 900px; margin: 0 auto; padding: 8px 15px 48px; color: #404040; font-size: 16px; line-height: 1.75; text-align: left; }
+.aoi-optout p { margin: 0 0 16px; }
+.aoi-optout__lead { font-size: 18px; line-height: 1.75; }
+
+.aoi-optout__notice { margin: 24px 0; padding: 18px 22px; background: #eef5f6; border-left: 4px solid #2a6876; border-radius: 6px; }
+.aoi-optout__notice strong { display: block; margin-bottom: 6px; color: #2a6876; font-size: 17px; }
+.aoi-optout__notice p { margin: 0; }
+
+.aoi-optout__form { margin-top: 28px; padding: 24px 26px; background: #f8f8f8; border: 1px solid #e5e5e5; border-radius: 8px; }
+.aoi-optout__title { margin: 0 0 14px; padding-bottom: 8px; border-bottom: 2px solid #F16623; font-size: 22px; font-weight: 600; color: #2a6876; text-transform: none; }
+.aoi-optout__form #pc--optOutFormContainer { font-size: 16px; color: #404040; }
+.aoi-optout__form #pc--optOutFormContainer p { margin: 0 0 14px; }
+
+.aoi-optout__form label { display: block; margin: 0 0 6px; font-weight: 600; }
+.aoi-optout__form input[type="email"],
+.aoi-optout__form input[type="text"] { width: 100%; max-width: 420px; height: 44px; padding: 0 14px; border: 1px solid #cfcfcf; border-radius: 6px; background: #fff; font-size: 16px; color: #404040; box-sizing: border-box; }
+.aoi-optout__form input[type="email"]:focus,
+.aoi-optout__form input[type="text"]:focus { outline: none; border-color: #2a6876; box-shadow: 0 0 0 2px rgba(42,104,118,.15); }
+.aoi-optout__form input[type="checkbox"] { margin-right: 8px; accent-color: #2a6876; }
+
+.aoi-optout__form button,
+.aoi-optout__form input[type="submit"] { display: inline-block; margin-top: 14px; padding: 0 28px; height: 44px; border: 0; border-radius: 6px; background: #2a6876; color: #fff; font-size: 16px; font-weight: 500; cursor: pointer; transition: background .2s ease; }
+.aoi-optout__form button:hover,
+.aoi-optout__form input[type="submit"]:hover { background: #1f4f5a; }
+
+@media (max-width: 599px) {
+  .aoi-optout { font-size: 15px; }
+  .aoi-optout__lead { font-size: 16px; }
+  .aoi-optout__form { padding: 18px; }
+  .aoi-optout__title { font-size: 19px; }
+  .aoi-optout__form input[type="email"],
+  .aoi-optout__form input[type="text"] { max-width: 100%; }
+}
