@@ -314,7 +314,7 @@
         "search_underline_opacity": 0,
         "search_button_gap": 0,
         "search_button_border_radius": 24,
-        "search_width": "custom",
+        "search_width": "fit-content",
         "search_width_custom": 640,
         "search_height": 44,
         "search_position": "center",
