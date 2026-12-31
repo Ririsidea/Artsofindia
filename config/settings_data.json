@@ -9,7 +9,7 @@
  */
 {
   "current": {
-    "logo": "shopify://shop_images/banner-2-1064x192.webp",
+    "logo": "shopify://shop_images/logo.webp",
     "sale_badge_color": "#ffffff",
     "sale_badge_background": "#b5121b",
     "sold_out_badge_color": "#FFFFFF",
@@ -15199,7 +15199,8 @@
   },
   "platform_customizations": {
     "custom_css": [
-      "/* [class*=\"badge\"] {border: none !important; outline: none !important; box-shadow: none !important;}[class*=\"badge\"][class*=\"new\"] {background: #2a6876 !important; color: #fff !important;} */"
+      "[class*=\"badge\"] {border: none !important; outline: none !important; box-shadow: none !important;}",
+      "[class*=\"badge\"][class*=\"new\"] {background: #2a6876 !important; color: #fff !important;}"
     ]
   }
 }
