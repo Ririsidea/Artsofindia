@@ -166,6 +166,7 @@
                 "logo_aLWt3f": {
                   "type": "logo",
                   "name": "t:names.logo",
+                  "disabled": true,
                   "settings": {
                     "inverse": false,
                     "font": "heading",
