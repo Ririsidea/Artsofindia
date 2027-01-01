@@ -342,7 +342,7 @@
         "link_44gGkw": {
           "type": "link",
           "settings": {
-            "icon": "<svg aria-hidden=\"true\" focusable=\"false\" data-prefix=\"fal\" data-icon=\"home-lg-alt\" role=\"img\" xmlns=\"http://www.w3.org/2000/svg\" viewbox=\"0 0 576 512\" class=\"svg-inline--fa fa-home-lg-alt fa-w-18 fa-3x\"><path fill=\"currentColor\" d=\"M573.48 219.91L310.6 8a35.85 35.85 0 0 0-45.19 0L2.53 219.91a6.71 6.71 0 0 0-1 9.5l14.2 17.5a6.82 6.82 0 0 0 9.6 1L64 216.72V496a16 16 0 0 0 16 16h416a16 16 0 0 0 16-16V216.82l38.8 31.29a6.83 6.83 0 0 0 9.6-1l14.19-17.5a7.14 7.14 0 0 0-1.11-9.7zM240 480V320h96v160zm240 0H368V304a16 16 0 0 0-16-16H224a16 16 0 0 0-16 16v176H96V190.92l187.71-151.4a6.63 6.63 0 0 1 8.4 0L480 191z\" class=\"\"></path></svg>",
+            "icon": "<svg aria-hidden=\"true\" focusable=\"false\" data-prefix=\"fal\" data-icon=\"home-lg-alt\" role=\"img\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 576 512\" class=\"svg-inline--fa fa-home-lg-alt fa-w-18 fa-3x\"><path fill=\"currentColor\" d=\"M573.48 219.91L310.6 8a35.85 35.85 0 0 0-45.19 0L2.53 219.91a6.71 6.71 0 0 0-1 9.5l14.2 17.5a6.82 6.82 0 0 0 9.6 1L64 216.72V496a16 16 0 0 0 16 16h416a16 16 0 0 0 16-16V216.82l38.8 31.29a6.83 6.83 0 0 0 9.6-1l14.19-17.5a7.14 7.14 0 0 0-1.11-9.7zM240 480V320h96v160zm240 0H368V304a16 16 0 0 0-16-16H224a16 16 0 0 0-16 16v176H96V190.92l187.71-151.4a6.63 6.63 0 0 1 8.4 0L480 191z\" class=\"\"></path></svg>",
             "title": "Home",
             "link": "/"
           }
@@ -350,7 +350,7 @@
         "search_LRriqE": {
           "type": "search",
           "settings": {
-            "icon": "<svg style=\"transform: scale(1.2);\" xmlns=\"http://www.w3.org/2000/svg\" viewbox=\"0 0 32 32\" class=\"icon icon-search\"><path d=\"M 19 3 C 13.488281 3 9 7.488281 9 13 C 9 15.394531 9.839844 17.589844 11.25 19.3125 L 3.28125 27.28125 L 4.71875 28.71875 L 12.6875 20.75 C 14.410156 22.160156 16.605469 23 19 23 C 24.511719 23 29 18.511719 29 13 C 29 7.488281 24.511719 3 19 3 Z M 19 5 C 23.429688 5 27 8.570313 27 13 C 27 17.429688 23.429688 21 19 21 C 14.570313 21 11 17.429688 11 13 C 11 8.570313 14.570313 5 19 5 Z\"></path></svg>",
+            "icon": "<svg style=\"transform: scale(1.2);\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" class=\"icon icon-search\"><path d=\"M 19 3 C 13.488281 3 9 7.488281 9 13 C 9 15.394531 9.839844 17.589844 11.25 19.3125 L 3.28125 27.28125 L 4.71875 28.71875 L 12.6875 20.75 C 14.410156 22.160156 16.605469 23 19 23 C 24.511719 23 29 18.511719 29 13 C 29 7.488281 24.511719 3 19 3 Z M 19 5 C 23.429688 5 27 8.570313 27 13 C 27 17.429688 23.429688 21 19 21 C 14.570313 21 11 17.429688 11 13 C 11 8.570313 14.570313 5 19 5 Z\"></path></svg>",
             "title": "Search",
             "action_type": "drawer"
           }
@@ -1241,7 +1241,7 @@
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "<p>We’ve handpicked a few styles we think you’ll love. Use code STYLE20 for 20% OFF your order today.</p>",
+                    "text": "<p>We have handpicked a few styles we think you will love.</p>",
                     "collection_description_only": false,
                     "collapse_text": false,
                     "typing_text": false,
@@ -1312,29 +1312,6 @@
                     "heading_only": false,
                     "heading_effect": "none",
                     "animation_repeat": false,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                },
-                "input_promotion_code_Mjt8g6": {
-                  "type": "_input_promotion_code",
-                  "settings": {
-                    "promotion_popup_discount_code_text": "STYLE20",
-                    "border_style": "all",
-                    "input_border_width": 1,
-                    "input_border_radius": 50,
-                    "input_alignment": "center",
-                    "input_type_preset": "paragraph",
-                    "style_class": "button",
-                    "icon_size_desktop": 22,
-                    "icon_size_mobile": 22,
-                    "width": "custom",
-                    "custom_width": 55,
-                    "width_mobile": "fill",
-                    "custom_width_mobile": 100,
                     "padding-block-start": 0,
                     "padding-block-end": 0,
                     "padding-inline-start": 0,
@@ -1441,7 +1418,7 @@
                               "settings": {
                                 "product": "{{ closest.product }}",
                                 "show_always": false,
-                                "show_wishlist": true,
+                                "show_wishlist": false,
                                 "icon_position": "top_right",
                                 "border_radius": 50,
                                 "alignment": "right",
@@ -1644,7 +1621,6 @@
               "block_order": [
                 "text_Uem3Wq",
                 "text_fgQC6W",
-                "input_promotion_code_Mjt8g6",
                 "product_grid_4X8Faa",
                 "button_TWAfhN"
               ]
