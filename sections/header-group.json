@@ -149,7 +149,7 @@
           "type": "mega_menu_3",
           "settings": {
             "menu_item": "Storage & Packaging",
-            "grid": "4",
+            "grid": "6",
             "width": "page-width",
             "page_width_custom": 1570,
             "megamenu_submenu": "",
