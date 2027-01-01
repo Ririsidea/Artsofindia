@@ -149,7 +149,7 @@
           "type": "mega_menu_3",
           "settings": {
             "menu_item": "Storage & Packaging",
-            "grid": "6",
+            "grid": "3",
             "width": "page-width",
             "page_width_custom": 1570,
             "megamenu_submenu": "",
@@ -161,7 +161,7 @@
             "vertical_alignment_flex_direction_column": "justify-start",
             "show_promotion_banner": true,
             "banner_row": "top",
-            "image_1": "shopify://shop_images/Layer_12.avif",
+            "image_1": "shopify://shop_images/Layer_10.avif",
             "image_border_thickness": 0,
             "image_corner_radius": 0,
             "link_url_1": "",
