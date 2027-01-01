@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -243,6 +252,8 @@
                     "gap": 12,
                     "width": "fill",
                     "custom_width": 100,
+                    "unit": "percent",
+                    "custom_width_pixel": 300,
                     "height": "fit-content",
                     "padding-block-start": 10,
                     "padding-block-end": 0,
@@ -273,6 +284,7 @@
                           "name": "Button group",
                           "settings": {
                             "product": "{{ closest.product }}",
+                            "show_always": false,
                             "show_wishlist": true,
                             "icon_position": "top_right",
                             "border_radius": 50,
@@ -288,11 +300,14 @@
                               "name": "Quick add",
                               "settings": {
                                 "product": "{{ closest.product }}",
+                                "icon_type": "cart",
                                 "quick_add": "standard",
                                 "style_class": "button",
                                 "corner_radius": 0,
                                 "link_underline": false,
+                                "font_size": "1.6rem",
                                 "case": "uppercase",
+                                "weight": "",
                                 "width": "fill",
                                 "custom_width": 100,
                                 "width_mobile": "fill",
@@ -360,6 +375,7 @@
                             "type_preset": "rte",
                             "font": "var(--font-body--family)",
                             "font_size": "1.6rem",
+                            "font_weight": "default",
                             "letter_spacing": "normal",
                             "case": "none",
                             "wrap": "pretty",
@@ -405,6 +421,8 @@
                             "type_preset": "",
                             "width": "fit-content",
                             "alignment": "left",
+                            "width_mobile": "fit-content",
+                            "alignment_mobile": "left",
                             "font": "var(--font-body--family)",
                             "font_size": "1.6rem",
                             "font_weight": "default",
@@ -511,7 +529,7 @@
           "type": "_blog-post-card",
           "static": true,
           "settings": {
-            "layout_type": "classic",
+            "layout_type": "simple",
             "blog_post_card_gap": 30,
             "blog_post_card_gap_mobile": 10,
             "content_direction": "column",
@@ -528,7 +546,7 @@
               "type": "_blog-post-image",
               "static": true,
               "settings": {
-                "image_ratio": "adapt",
+                "image_ratio": "landscape",
                 "width": "custom",
                 "unit": "percent",
                 "custom_width": 100,
@@ -542,10 +560,10 @@
                 "custom_width_mobile": 100,
                 "custom_width_mobile_pixel": 100,
                 "animation_type": "none",
-                "border": "none",
+                "border": "solid",
                 "border_width": 0,
                 "border_opacity": 100,
-                "border_radius": 0,
+                "border_radius": 12,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
@@ -559,7 +577,7 @@
               "settings": {
                 "type_preset": "custom",
                 "font": "var(--font-body--family)",
-                "font_size": "3.0rem",
+                "font_size": "2.0rem",
                 "font_weight": "700",
                 "line_height": "normal",
                 "letter_spacing": "normal",
@@ -581,7 +599,7 @@
               "type": "_blog-post-description",
               "static": true,
               "settings": {
-                "truncatewords": 30,
+                "truncatewords": 20,
                 "type_preset": "rte",
                 "font": "var(--font-body--family)",
                 "font_size": "1rem",
@@ -602,7 +620,7 @@
               "settings": {
                 "show_date": true,
                 "show_author": true,
-                "show_comments": true,
+                "show_comments": false,
                 "type_preset": "",
                 "alignment": "left",
                 "show_alignment": true,
@@ -613,12 +631,11 @@
             },
             "button": {
               "type": "_blog-post-button",
-              "disabled": true,
               "static": true,
               "settings": {
                 "label": "Read more",
                 "open_in_new_tab": false,
-                "style_class": "button",
+                "style_class": "link",
                 "button_style": "default",
                 "button_border_width": 1,
                 "button_border_radius": 100,
@@ -658,9 +675,9 @@
         "section_width": "page-width",
         "page_width_custom": 1170,
         "columns_gap": 30,
-        "limit_blog_posts": 7,
-        "blog_post_gap": 80,
-        "blog_post_gap_mobile": 50,
+        "limit_blog_posts": 12,
+        "blog_post_gap": 32,
+        "blog_post_gap_mobile": 32,
         "pagination_alignment": "center",
         "pagination_icons_type": "arrows",
         "border": "none",
